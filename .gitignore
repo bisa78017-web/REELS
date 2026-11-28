@@ -1,0 +1,4 @@
+node_modules/
+.gl-flag
+ENV-REPORT.md
+pack/Stick3D-Pack/sfx/
