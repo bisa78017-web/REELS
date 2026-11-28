@@ -5,10 +5,14 @@ export interface SubChunk {
   text: string;
   startFrame: number;
   endFrame: number;
-  highlight?: string; // optional substring rendered in warm yellow!
+  highlight?: string; // optional keyword highlighted in bright warm gold!
+  yPct?: number;      // optional vertical override (default 79.5% — safe below characters & above platform UI!)
 }
 
-export const Subtitles: React.FC<{ chunks: SubChunk[] }> = ({ chunks }) => {
+export const Subtitles: React.FC<{ chunks: SubChunk[]; defaultYPct?: number }> = ({
+  chunks,
+  defaultYPct = 79.5,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -18,9 +22,10 @@ export const Subtitles: React.FC<{ chunks: SubChunk[] }> = ({ chunks }) => {
   const pop = spring({
     frame: frame - active.startFrame,
     fps,
-    config: { damping: 14, stiffness: 260, mass: 0.45 },
+    config: { damping: 15, stiffness: 280, mass: 0.42 },
   });
-  const scale = 0.86 + 0.14 * pop;
+  const scale = 0.88 + 0.12 * pop;
+  const yPct = active.yPct ?? defaultYPct;
 
   const renderText = () => {
     if (!active.highlight) return active.text;
@@ -44,31 +49,41 @@ export const Subtitles: React.FC<{ chunks: SubChunk[] }> = ({ chunks }) => {
         position: 'absolute',
         left: 0,
         right: 0,
-        top: '71.5%',
+        top: `${yPct}%`,
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
         pointerEvents: 'none',
-        padding: '0 64px',
-        zIndex: 50,
+        padding: '0 72px',
+        zIndex: 60,
       }}
     >
+      {/* High-contrast dark pill badge — crystal clear readability, NEVER covers characters! */}
       <div
         style={{
-          fontFamily: '"Arial Rounded MT Bold", "Montserrat", "Segoe UI", Arial, sans-serif',
-          fontWeight: 900,
-          fontSize: 64,
-          lineHeight: 1.12,
-          textAlign: 'center',
-          color: '#ffffff',
           transform: `scale(${scale})`,
-          WebkitTextStroke: '14px #1f1a17',
-          paintOrder: 'stroke fill',
-          textShadow: '0px 8px 18px rgba(0, 0, 0, 0.48)',
-          letterSpacing: '-0.5px',
+          backgroundColor: 'rgba(16, 14, 13, 0.86)',
+          border: '3px solid rgba(255, 255, 255, 0.16)',
+          borderRadius: 24,
+          padding: '14px 32px',
+          boxShadow: '0px 10px 28px rgba(0, 0, 0, 0.48)',
+          maxWidth: '92%',
         }}
       >
-        {renderText()}
+        <div
+          style={{
+            fontFamily: '"Arial Rounded MT Bold", "Montserrat", "Segoe UI", Arial, sans-serif',
+            fontWeight: 900,
+            fontSize: 56,
+            lineHeight: 1.15,
+            textAlign: 'center',
+            color: '#ffffff',
+            letterSpacing: '-0.4px',
+            textShadow: '0px 3px 6px rgba(0, 0, 0, 0.55)',
+          }}
+        >
+          {renderText()}
+        </div>
       </div>
     </div>
   );

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render Ref01CienMil out/Ref01CienMil.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "render": "remotion render Ep01RobbersCave out/Ep01RobbersCave.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
     "stills": "node scripts/render_stills.mjs"
   },
   "dependencies": {

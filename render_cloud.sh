@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-COMP="${1:-Ref01CienMil}"
+COMP="${1:-Ep01RobbersCave}"
 OUT_DIR="out"
 OUT_FILE="${OUT_DIR}/${COMP}.mp4"
 mkdir -p "${OUT_DIR}"
