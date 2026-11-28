@@ -1,0 +1,20 @@
+{
+  "name": "reels-studio-2d",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Ref01CienMil out/Ref01CienMil.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "stills": "node scripts/render_stills.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.250",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.250"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.31",
+    "typescript": "5.5.4"
+  }
+}
