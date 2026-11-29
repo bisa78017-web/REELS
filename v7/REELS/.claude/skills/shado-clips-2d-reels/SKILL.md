@@ -199,3 +199,10 @@ Reglas V7 aprendidas:
 - **Túnel en perspectiva + cámara flotante** (A19v3): anillos de arco proyectados `VP + (x,y)/z` dibujados de lejos a cerca, agua con plano cercano hasta z≈0.3 (si no, queda negro abajo), objeto que se aleja (`z` crece), cámara con `rot` alternado. La única luz es la rejilla de la calle.
 - **Plano aéreo** (A23v3): tejados a cuatro aguas (`Roof`: 4 caras con valores según la luz), piscinas, copas `Canopy` vistas desde arriba, charcos de luz de farolas; dron con `rot` progresivo (banqueo).
 - **Inclinación de los curiosos a la rejilla** (A31v3): siluetas de espaldas (`sil`) a escala ≤0.48 dejando libre el objetivo; el tilt baja de lo que todos miran a lo que nadie vio.
+
+### 9.3 Cierre Ep06 — verificación final obligatoria (comandos)
+- `ffprobe` (1080×1920, 30 fps, nb_frames = duración×30, AAC 48 kHz estéreo) + `ffmpeg -v error -i out.mp4 -f null -` (0 errores).
+- Negros: `ffmpeg -i out.mp4 -vf blackdetect=d=0.1:pix_th=0.08 -an -f null -` → solo el fundido final permitido.
+- Cortes de audio: `-af silencedetect=n=-50dB:d=1.2` → sin silencios largos; loudness con `ebur128` (≈ -14.5 LUFS).
+- Hoja de contacto: 1 still por plano desde la composición final (`render_stills.mjs` con la lista de frames a mitad de cada plano).
+- Render ~3 fps medio en 4 núcleos con V7 (Ep06: 4827 frames ≈ 30-40 min con `render_cloud.sh`).

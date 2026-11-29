@@ -1,6 +1,12 @@
 # HANDOFF — SHADO CLIPS V7 · Ep06 "Banco Río" (art test)
 
-## LOTE 2 (A09, A16, A19, A23, A31) — HECHO, esperando aprobación para RENDER FINAL
+## ✅ Ep06 FINAL ENTREGADO (lotes 1 y 2 aprobados)
+- `out/Ep06BancoRio.mp4` (render_cloud.sh): h264 1080×1920 30 fps, 4827 frames, AAC 48 kHz estéreo, 160.96 s, -14.7 LUFS, 0 errores, sin negros (solo fundido final 0.1 s), sin silencios >1.2 s.
+- Hoja de contacto: `out/Ep06_hoja_de_contacto_final.jpg`. Versión ligera: `v7/REELS_V7_lite_ep06.zip` (sin node_modules ni renders pesados).
+- Pendiente menor conocido: en A30 las siluetas del público en primer plano se leen como círculos oscuros (no se tocó en fase de render).
+- SIGUIENTE EPISODIO: partir del ZIP ligero, `npm install`, leer CLAUDE.md §3 y skill §9.
+
+## LOTE 2 (A09, A16, A19, A23, A31) — aprobado
 - `ScenesPass3.tsx` (A09v3 contraplano/grúa, A16v3 contrapicado+reflejo, A19v3 túnel flotante, A23v3 aéreo, A31v3 curiosos→rejilla), conectado en `Ep06BancoRio.tsx`.
 - Comparativa: `out/pass3/Ep06_lote2_antes_despues.jpg` · Preview: `out/pass3/Ep06_lote2_preview.mp4`.
 - Siguiente acción exacta tras aprobación: `npx remotion render Ep06BancoRio out/Ep06BancoRio_v2.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --concurrency=4 --browser-executable=/opt/pw-browsers/chromium_headless_shell` (~40-60 min) + ffprobe + hoja de contacto.
