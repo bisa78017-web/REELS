@@ -164,3 +164,38 @@ Lo más escalofriante del caso de Mademoiselle X no era el pánico, sino la calm
 ### Referencias históricas clínicas verificadas
 - **Fuentes:** Dr. Jules Cotard, *Du délire hypochondriaque dans une forme grave de la mélancolie anxieuse* (París, 1880) y *Du délire des négations*, *Archives de Neurologie* (1882); Dr. Jules Séglas, *Le délire des négations: sémiologie et diagnostic* (París, 1897).
 - **Etiqueta IA:** Ilustración animada y narración asistidas con IA (marcar casilla correspondiente en YouTube/TikTok).
+
+
+---
+
+## EPISODIO 05 — Juliane Koepcke: «Sigue el agua» (Perú, 1971)
+- **Archivo de video:** `02_videos/Ep05JulianeKoepcke.mp4` (`1080×1920`, `30 fps`, `216.00 s` / `3:36`)
+- **Portada 9:16 (Reels / Shorts):** `03_portadas/ep05_juliane_portada_9x16.png`
+- **Portada 3:4 (TikTok):** `03_portadas/ep05_juliane_portada_tiktok_3x4.png`
+- **Título principal:** `Cayó desde 3.000 metros a la Amazonía y sobrevivió 11 días sola: la historia real de Juliane Koepcke 🌿✈️`
+- **Título alternativo (corto):** `«Sigue el agua»: la lección de su padre que salvó a la única sobreviviente del vuelo LANSA 508 (Perú, 1971)`
+- **Texto de portada:** `SIGUE EL AGUA · 11 DÍAS SOLA EN LA AMAZONÍA`
+
+### Descripción universal (copiar y pegar en TikTok, YouTube Shorts y Facebook Reels)
+```text
+Cuando Juliane abrió los ojos, estaba sola en la Amazonía. Tenía 17 años, una sola sandalia y apenas podía ver. Unas horas antes había caído desde 3.000 metros de altura. 🌿✈️
+
+El 24 de diciembre de 1971, Juliane Koepcke viajaba con su madre desde Lima hacia Pucallpa en el vuelo LANSA 508. Una tormenta partió el avión en pleno vuelo. De las 92 personas a bordo, Juliane —todavía atada a una fila de tres asientos— fue la única sobreviviente.
+
+Pero sobrevivir a la caída fue apenas el comienzo. Con la clavícula fracturada, sin lentes y con solo una bolsa de caramelos, recordó la lección que su padre le había enseñado en la estación científica Panguana: los arroyos llevan a ríos, y los ríos llevan hacia comunidades humanas.
+
+Durante 11 días siguió el agua hasta encontrar una cabaña de trabajadores peruanos que la rescataron. Años después, se convirtió en bióloga y regresó a Panguana para dedicar su vida a la misma selva. 🌊
+
+¿Qué enseñanza de tu familia crees que nunca olvidarías en un momento límite? Te leo abajo 👇
+
+#julianekoepcke #amazonia #peru #supervivencia #historiareal #panguana #documental #sigueelagua #shorts #reels
+```
+
+### Comentario para fijar (debate y retención)
+```text
+Sobrevivir a la caída pudo depender de la suerte. Sobrevivir 11 días en la Amazonía dependió de lo que había aprendido de su padre: «sigue el agua». 🌊 ¿Conocías la historia real de Juliane Koepcke? 👇
+```
+
+### Referencias históricas verificadas
+- **Fuentes:** Juliane Koepcke (Juliane Diller), *Als ich vom Himmel fiel* (*Cuando caí del cielo*, 2011); registro histórico del Vuelo LANSA 508 (Lima–Pucallpa, 24 de diciembre de 1971, 1 sobreviviente de 92 personas); Estación Biológica Panguana (Huánuco, Perú), fundada por Hans-Wilhelm Koepcke y Maria Koepcke.
+- **Etiqueta IA:** Ilustración animada y narración asistidas con IA (marcar casilla correspondiente en YouTube/TikTok).

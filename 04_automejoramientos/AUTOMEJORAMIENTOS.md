@@ -64,3 +64,16 @@ MEJORAS/REELS/
 - **Ambientación París 1880 (`EnvironmentV5.tsx` + `MaterialsV5.tsx`):** Arquitectura haussmanniana en perspectiva oblicua con techos mansardados, balcones de hierro forjado, adoquines húmedos con reflejos, faroles de gas, carruaje *fiacre*, grabados anatómicos de época, lámparas de aceite con claroscuro real y folio editorial *Archives de Neurologie · 1882*.
 - **Actuación Contenida (`RigV5.tsx`):** Parpadeo ultra-lento (`blinkMod = 190`) y párpados serenos en Mademoiselle X para transmitir calma racional inquietante; perfiles reales y planos sobre el hombro rompiendo frontalidad; cuerpo completo en primer plano (`behindFurniture={false}`) para que nunca queden torsos flotantes sobre muebles.
 - **Audio O(N) Instantáneo (`tools/mix_ep04_audio.py`):** Sidechain ducking vectorizado con `np.cumsum` (<4 s), música de cámara minimalista en 5 actos, tictac de reloj de bolsillo que se detiene en la eternidad y silencio clínico absoluto en la muerte por inanición.
+
+
+---
+
+## V6 — MOTOR DE PROFUNDIDAD VISUAL EN 3 CAPAS + CÁMARA NARRATIVA (`Ep05JulianeKoepcke`)
+- **Regla estructural obligatoria (`src/v6/DepthStageV6.tsx`):** Toda escena se construye sobre tres planos reales (`DepthBG` `depth ~0.35`, `DepthMG` `depth = 1.00`, `DepthFG` `depth ~1.58`) separados por escala, superposición parcial, contraste tonal (perspectiva atmosférica en el fondo) y **parallax real tanto en paneo como en zoom (`zoomParallax`)**.
+- **Integración del personaje dentro del entorno (`src/v6/RigV6.tsx` + `src/v6/EnvironmentsV6.tsx`):**
+  - El Rig Maestro conserva su identidad 2D intacta (proporciones, cabeza redonda, cel shading, trazo limpio), pero el personaje ahora **vive dentro del espacio**: los elementos de `DepthFG` (hojas gigantes, troncos oscuros, respaldos de asientos, nubes/lluvia) ocultan parcialmente bordes y base; ondas de agua envuelven tobillos (`inWater`), apoyabrazos anclan la cintura en la cabina, y sombras de contacto fijan los pies al suelo.
+  - **Cero fondos planos ni árboles repetidos:** La selva amazónica se construye con capas orgánicas irregulares en neblina, palmeras emergentes en perspectiva atmosférica, troncos curvos con ramas/musgo y túneles vegetales asimétricos.
+- **Coreografía de cámara narrativa (`buildNarrativeCam` en `src/components/Camera2D.tsx`):**
+  - Easing por segmento (`outCubic` → `linear`) que elimina pausas robóticas entre keyframes.
+  - Patrón narrativo por corte: **zoom cerrado al rostro/detalle clave → pull-back medido → recorrido lineal lógico por el frame** siguiendo el orden exacto del guion.
+- **Auditoría visual previa con 5 Stills Clave (`Ep05DepthQA5`):** Antes de cerrar las 20 escenas se inspeccionaron los 5 escenarios base y se corrigieron de inmediato las copas circulares del fondo de Panguana, el anclaje de asientos de cabina, la asimetría del túnel del río y la riqueza del dosel aéreo bajo el avión.
