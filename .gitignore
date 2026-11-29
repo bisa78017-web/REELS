@@ -3,3 +3,7 @@
 *.log
 out/
 dist/
+work/
+01_audios/*.wav
+01_audios/*.mp3
+02_videos/*.mp4

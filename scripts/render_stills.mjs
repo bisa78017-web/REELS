@@ -23,6 +23,9 @@ const composition = await selectComposition({ serveUrl, id: compId, browserExecu
 for (let i = 0; i < frames.length; i++) {
   const f = frames[i];
   const outPath = path.join(outDir, `s${String(i + 1).padStart(2, '0')}_f${String(f).padStart(4, '0')}.jpg`);
+  if (fs.existsSync(outPath) && fs.statSync(outPath).size > 2000) {
+    continue;
+  }
   await renderStill({
     composition,
     serveUrl,
