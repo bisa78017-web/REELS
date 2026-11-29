@@ -315,8 +315,9 @@ export const CrossSection: React.FC<{ f: number; boatX?: number | null; ringO?: 
       {Array.from({ length: 26 }, (_, i) => <path key={i} d={`M${-800 + i * 120 + flow},${1966 + (i % 3) * 26} q30,-8 60,0`} stroke="#6fa0b4" strokeWidth={4} fill="none" opacity={0.6} />)}
       {boatX !== null && boatX !== undefined ? (
         <g transform={`translate(${boatX},${1952 + Math.sin(f * 0.2) * 4})`} opacity={0.9}>
-          <path d="M-110,0 C-100,30 100,30 120,0 L110,-24 L-104,-24 Z" fill="#3a3a30" stroke={INK7} strokeWidth={5} />
-          <path d="M-104,-24 C-96,-40 100,-40 110,-24" fill="none" stroke="#5a5a48" strokeWidth={10} />
+          <path d="M-110,0 C-100,30 100,30 120,0 L110,-24 L-104,-24 Z" fill="#7a7a6a" stroke={INK7} strokeWidth={5} />
+          <path d="M-104,-24 C-96,-40 100,-40 110,-24" fill="none" stroke="#9a9a86" strokeWidth={12} />
+          <path d="M-90,-30 C-40,-36 40,-36 90,-30" fill="none" stroke="#c9c9b4" strokeWidth={3} opacity={0.6} />
         </g>
       ) : null}
       <rect x={-800} y={1760} width={2700} height={320} fill="#000" opacity={0.25} />

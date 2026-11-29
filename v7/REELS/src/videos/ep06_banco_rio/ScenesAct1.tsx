@@ -212,7 +212,7 @@ export const A07: React.FC = () => {
   const chair = (x: number) => <g><rect x={x - 90} y={1250} width={180} height={24} rx={6} fill="#3a4a6a" stroke={INK7} strokeWidth={4} /><rect x={x - 80} y={1080} width={160} height={170} rx={20} fill="#34425f" stroke={INK7} strokeWidth={4} /><path d={`M${x - 70},1274 L${x - 80},1500 M${x + 70},1274 L${x + 80},1500`} stroke="#555" strokeWidth={10} /></g>;
   const custPose = (lean: number) => ({ ...P_CHAIR, headTilt: P_CHAIR.headTilt + lean * 10, shL: [P_CHAIR.shL[0] - lean * 20, P_CHAIR.shL[1] + lean * 30] as [number, number], shR: [P_CHAIR.shR[0] - lean * 20, P_CHAIR.shR[1] + lean * 30] as [number, number], headAt: [P_CHAIR.headAt[0] - lean * 30, P_CHAIR.headAt[1] + lean * 30] as [number, number] });
   return (
-    <Shot p={p} keys={[{ f: 0, x: 520, y: 1100, zoom: 1.22 }, { f: hit, x: 560, y: 1090, zoom: 1.3, ease: 'linear' }, { f: 109, x: 560, y: 1060, zoom: 1.42, ease: 'outCubic' }]}
+    <Shot p={p} keys={[{ f: 0, x: 440, y: 1110, zoom: 1.16 }, { f: hit, x: 500, y: 1095, zoom: 1.24, ease: 'linear' }, { f: 109, x: 560, y: 1060, zoom: 1.42, ease: 'outCubic' }]}
       kicks={[{ f: hit, amp: 14, dur: 12 }]}
       bg={<HallBG p={p} />}
       mg={<g>

@@ -31,7 +31,9 @@ A34 149.60 callback: entran al banco · A35 155.50 bajo la mesa, push a los ojos
 - [x] `src/v7/SetsInteriorV7.tsx`: bóveda, juicio, oficina (tablero/evidencias/plano), cocina; LightPool/Shaft/Dim
 - [x] Escenas A01–A35 (`ScenesAct1/2/3.tsx`, `Cast.tsx`, `ShotKit.tsx`) + composición `Ep06BancoRio` (`Ep06BancoRio.tsx`, tabla EP06_SHOTS con transiciones cut/fade/dip/whip) + QA `Ep06QA` (1 still por plano)
 - [x] Mezcla `python3 -I tools/mix_ep06_audio.py` → `public/audio/ep06_robo_mix.mp3` (score sintetizado 5 actos, ambientes por plano, SFX escasos, ducking cumsum, -14.7 LUFS, pico -3.4 dBFS)
-- [ ] QA stills, hoja de contacto, preview 10 s, render final
+- [x] QA stills (Ep06QA) + hoja de contacto `out/Ep06_hoja_de_contacto.jpg` + preview `out/Ep06_preview_10s.mp4` (28–38 s)
+- [ ] Render final `out/Ep06BancoRio.mp4` (lanzado en segundo plano; log en /tmp/claude-0/ep06_full.log). Si se cortó: `npx remotion render Ep06BancoRio out/Ep06BancoRio.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --concurrency=4` (+ `--browser-executable=/opt/pw-browsers/chromium_headless_shell` en la nube)
+- Mejoras reutilizables documentadas en la skill (sección 9, Motor V7)
 
 ## Archivos creados / modificados
 - `src/v7/GeometryV7.tsx` (nuevo): tubos orgánicos Catmull-Rom `[x,y,r]` con sombra de forma calculada desde la dirección de luz (`tubeShade`), rim de luz, componente `Tube`, filtros DOF/soft/grano (`DefsV7`, `MatteGrain`).

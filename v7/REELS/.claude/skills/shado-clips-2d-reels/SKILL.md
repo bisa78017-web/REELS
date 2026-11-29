@@ -162,3 +162,24 @@ MEJORAS/REELS/
 | Fallback de color de pelo en `view="back"` (Ep05) | Definir rama explícita de vista trasera para cada tipo de peinado en el Rig. |
 | `spawn EFTYPE` al llamar `remotion still` en bucle en Windows (Ep05) | Usar siempre `node scripts/render_stills.mjs` con `browserExecutable` local. |
 | Datos, fechas o citas inventadas (Ep03–Ep05) | Verificar estrictamente cada nombre, fecha y cifra contra fuentes primarias. |
+
+---
+
+## 9. Motor V7 (Ep06 Banco Río) — rig orgánico + luz coherente (REUTILIZABLE)
+
+| Archivo | Qué aporta |
+|---|---|
+| `src/v7/GeometryV7.tsx` | `tubePath`/`tubeShade`/`Tube`: extremidades como tubos Catmull-Rom `[x,y,r]` con sombra de forma calculada desde el vector de luz (`L` apunta HACIA la luz). `DefsV7(p)`: filtros `_dof2/_dof5/_dof9/_soft/_soft4/_sil/_silBlue/_glow/_grain`. |
+| `src/v7/RigV7.tsx` | `Head7` 3/4 (flip), capas `back`/`front`, sombras diseñadas por plano (`lit: near/far`), ojos con párpado (`blink`), boca hablando (`talk`), `wet`, expresiones `worried/calmConcern/downcast/neutral/startled/moved/listen/resolve`; peinados `mariaWavy/husbandGrey/employeeShort/bun/bob/cap`; `SeatedPerson` (manos `clasp/kneeRest/hang/free`, slot `front`). |
+| `src/v7/RigV7Motion.tsx` | `blinkAt`, `breathAt`, `talkAt`, `breathePose`, `lerpPose`, `ik2` (IK 2 huesos), `walkPhase(dist)` (sin deslizamiento), `StandingPerson` (caminata, IK de manos, `hold`, silueta `sil`), reparto y generador de multitudes `crowdLook/crowdPose/crowdExpr`. |
+| `src/v7/SetsStreetV7.tsx` | Calle porteña (mañana/tarde/anochecer), fachada de banco genérica, TVs CRT, kiosco, tipas orgánicas (`Canopy` multi-lóbulo), coches 2006, cerco policial, `PoliceGlow`, `CrossSection` (superficie/subsuelo/desagüe). |
+| `src/v7/SetsInteriorV7.tsx` | Bóveda (`VaultBG` con apertura por caja), sala de juicio (`CourtBG` + slot `judges`), oficina (tablero, evidencias, plano que se reconstruye), cocina; luces `LightPool`, `Shaft`, `Dim`. |
+| `src/videos/ep06_banco_rio/ShotKit.tsx` | `Shot` (DepthStageV6 + DefsV7 + capas), `TransIn` (cut/fade/dip/flash/whip), `Dust`. |
+
+Reglas V7 aprendidas:
+- `mix-blend-mode` dentro de un `<g filter>` queda aislado → blend y filtro en el MISMO grupo.
+- Iluminación: ambiente con `multiply` (`Dim`), luz local con `soft-light` (`LightPool`), emisivos con `screen`. Evitar capas `screen` grandes (neblina lechosa) y no depender de franjas de persiana en toda la composición.
+- Un `filter="url(#X)"` que apunta a un id inexistente hace que el grupo NO se dibuje: cada prefijo de set necesita su `DefsV7`.
+- El parallax del FG (depth 1.58) desplaza bordes de mobiliario al inclinar la cámara: si un objetivo debe quedar visible (reloj de A10), ponerlo en el MISMO plano que su marco.
+- Plano QA rápido: composición `Ep06QA` (frame k = plano k en un frame local) + `scripts/render_stills.mjs` → 35 stills en ~20 s.
+- Rendimiento CPU 4 núcleos: ~2.2 fps a 1080×1920 (episodio de 161 s ≈ 36 min).

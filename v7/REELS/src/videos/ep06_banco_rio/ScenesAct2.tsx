@@ -181,8 +181,8 @@ export const A18: React.FC = () => {
 export const A19: React.FC = () => {
   const f = useCurrentFrame(), p = 'a19';
   return (
-    <Shot p={p} keys={[{ f: 0, x: 640, y: 1930, zoom: 1.7 }, { f: 75, x: 420, y: 1940, zoom: 1.82, ease: 'linear' }]} vignette={0.55} defs={<StreetDefs tod="dusk" />}
-      mg={<CrossSection f={f} boatX={900 - f * 15} />}
+    <Shot p={p} keys={[{ f: 0, x: 620, y: 1960, zoom: 2.5 }, { f: 75, x: 380, y: 1965, zoom: 2.7, ease: 'linear' }]} vignette={0.55} defs={<StreetDefs tod="dusk" />}
+      mg={<CrossSection f={f} boatX={760 - f * 9} />}
     />
   );
 };
@@ -198,7 +198,7 @@ export const A20: React.FC = () => {
         <StreetMG tod="dusk" f={f} tvScreen />
         <StreetLamps tod="dusk" xs={[-420, 360]} />
         <LightPool id={`${p}_tv`} cx={0} cy={1100} rx={420} ry={300} c="#9fc8ff" o={0.6} mode="screen" />
-        {[[-150, 1500, 0.5], [120, 1520, 0.52], [330, 1490, 0.46]].map(([x, y, s], i) => (
+        {[[-300, 1560, 0.42], [250, 1580, 0.44], [420, 1550, 0.38]].map(([x, y, s], i) => (
           <StandingPerson key={i} id={`${p}_v${i}`} x={x} y={y} s={s} L={crowdLook(i + 2).L} O={crowdLook(i + 2).O} expr="listen" light={L_DUSK} headFlip={i === 0} sil={`${p}_sil`} f={f} seed={i} />
         ))}
       </g>}
