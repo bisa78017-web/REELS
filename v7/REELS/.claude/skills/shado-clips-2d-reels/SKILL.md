@@ -1,0 +1,164 @@
+---
+name: shado-clips-2d-reels
+description: Sistema maestro unificado de producción de Reels/Shorts/TikTok virales en 2D y 2.5D (Remotion + SVG + Parallax) consolidando los motores V1–V6, correcciones históricas y automejoramientos de los 5 episodios del repositorio REELS (Ep01 Robbers Cave, Ep02 Dunning-Kruger, Ep03 María Elena Moyano, Ep04 Síndrome de Cotard, Ep05 Juliane Koepcke). Activar cuando el usuario pida crear, editar, mejorar, auditar visualmente, mezclar audio, generar portadas o renderizar episodios 2D/2.5D en este repositorio.
+---
+
+# SHADO CLIPS — SKILL MAESTRA DE REELS VIRALES 2D & 2.5D (V1 → V6)
+
+Esta skill concentra **todos los motores, reglas visuales, correcciones reales y automejoramientos** desarrollados en los 5 episodios del estudio 2D/2.5D (`MEJORAS/REELS`). **Aplica exclusivamente al sistema 2D/2.5D en Remotion + SVG** (no incluye proyectos 3D externos).
+
+---
+
+## 0. Regla de Oro: Evolución Acumulativa y Modo Render Rápido
+
+- **NO reinicies desde cero** ni borres ni rompas episodios anteriores (`Ep01`–`Ep05`).
+- **Modo Render Rápido (cuando el usuario solo pide renderizar un episodio ya aprobado):**
+  - NO modifiques `src/` ni `public/`.
+  - Ejecuta únicamente:
+    ```bash
+    bash render_cloud.sh <CompositionId>
+    ```
+  - Verifica salida con `ffprobe` (`1080×1920`, `30 fps`, audio sincronizado, 0 errores).
+
+---
+
+## 1. Arquitectura de Carpetas y Mapa de Motores (Ep01 → Ep05)
+
+```text
+MEJORAS/REELS/
+├── 01_audios/                  # Voces limpias (.wav) y copias de mezclas (.mp3)
+├── 02_videos/                  # MP4 finales + DESCRIPCIONES.md (FB Reels, TikTok, YT Shorts)
+├── 03_portadas/                # Portadas duales obligatorias: 9:16 (1080x1920) y 3:4 TikTok (1080x1440)
+├── 04_automejoramientos/       # Memoria artística permanente (ART_DIRECTION, VISUAL_QA_V2, AUTOMEJORAMIENTOS.md, etc.)
+├── public/audio/               # Mezclas activas que lee Remotion vía staticFile('audio/...')
+├── scripts/render_stills.mjs   # Renderizador rápido de stills QA (1 solo bundle + Chrome local)
+├── tools/mix_ep01..05_audio.py # Mezcladores de audio 5 actos con sidechain ducking O(N)
+├── render_cloud.sh             # Script 1-clic de render final (h264, crf=18, yuv420p)
+└── src/
+    ├── Root.tsx                # Registro de todas las composiciones + composiciones QA
+    ├── components/
+    │   ├── Camera2D.tsx        # Living Camera Engine v2 + Narrative Cam + Pan/Zoom Parallax
+    │   ├── RigV2.tsx           # Base cinemática inversa real (solve2BoneIK, rotPt)
+    │   └── Subtitles.tsx       # Tipo SubChunk y subtítulos dinámicos
+    ├── v3/                     # Ep02 (Dunning-Kruger): RigV3, MaterialTextures, OrganicTreeV3, L0–L6
+    ├── v4/                     # Ep03 (María Elena Moyano): RigV31 (4 vistas), EnvironmentV2, CrowdEngineV1, DocumentarySubtitles
+    ├── v5/                     # Ep04 (Síndrome de Cotard): RigV5 (actuación psicológica), EnvironmentV5, MaterialsV5 (París 1880)
+    ├── v6/                     # Ep05 (Juliane Koepcke): DepthStageV6 (3 capas BG/MG/FG), EnvironmentsV6, RigV6
+    └── videos/                 # ep01_robbers_cave .. ep05_juliane
+```
+
+### Qué motor elegir según el episodio
+| Tono / Género | Motores base recomendados | Referencia en el repo |
+|---|---|---|
+| **Psicología / Humor sobrio / Experimento** | `Camera2D` + `v3` (`MaterialTextures`, `CharacterRigV3`) + `v6/DepthStageV6` | `ep02_dunning_kruger` |
+| **Documental histórico / Multitudes / Biografía** | `Camera2D` + `v4` (`RigV31`, `CrowdEngineV1`, `DocumentarySubtitles`, `DocPlaqueSVG`) + `v6/DepthStageV6` | `ep03_maria_elena` |
+| **Psicología oscura / Caso clínico / Época** | `Camera2D` + `v5` (`RigV5`, `MaterialsV5`, metáforas no gráficas) + `v6/DepthStageV6` | `ep04_cotard` |
+| **Supervivencia / Naturaleza / Aventura 2.5D** | `Camera2D` (`buildNarrativeCam`) + `v6` (`DepthStageV6`, `EnvironmentsV6`, `RigV6`) | `ep05_juliane` |
+
+---
+
+## 2. Motor de Profundidad Visual 2.5D en 3 Capas (`src/v6/DepthStageV6.tsx`)
+
+**Regla obligatoria en TODA escena nueva:** Ninguna escena debe sentirse plana ni usar fondos vacíos o árboles/formas repetidas idénticas. Toda escena vive dentro de `<DepthStageV6>` con 3 planos reales:
+
+1. **Fondo (`<DepthBG depth={0.34–0.42} zoomParallax={0.24}>`):**
+   - Aporta contexto y perspectiva profunda (líneas de fuga reales, cielo, selva distante, horizonte, pasillo convergente).
+   - Aplica **perspectiva atmosférica**: menor contraste, colores más desaturados hacia la neblina/bruma y velos translúcidos (`mistVeil`, `stormMist`).
+2. **Plano Medio (`<DepthMG>` — `depth = 1.0`):**
+   - Donde viven el personaje principal y la acción narrativa.
+   - **El personaje debe estar DENTRO del entorno, nunca pegado encima:**
+     - Sombras de contacto en el suelo bajo los pies.
+     - Si camina en agua (`inWater`), ondas y reflejos rodean sus tobillos.
+     - Si está sentado detrás de escritorio/asiento (`behindFurniture` / `behindDesk`), piernas ocultas y apoyabrazos/borde de mueble superpuestos al frente.
+     - Luz direccional / rayos de sol / claroscuro bañando el plano medio.
+3. **Primer Plano (`<DepthFG depth={1.55–1.62} zoomParallax={0.30}>`):**
+   - **Siempre** al menos un elemento cercano en bordes o base (hojas grandes oscuras, troncos gruesos en sombra, lianas arriba, respaldos curvos de asientos, ramas, nubes/lluvia).
+   - Mayor escala, valor tonal más oscuro y **oclusión parcial** sobre el plano medio.
+   - Evitar simetría espejo artificial entre izquierda y derecha.
+4. **Regla anti-barras negras:** Todo `<svg viewBox="0 0 1080 1920">` dentro de `Camera2D` debe llevar `style={{ display: 'block', overflow: 'visible' }}` y extender sus fondos más allá del viewport (`x={-300} y={-300} width={1680} height={2520}`).
+
+---
+
+## 3. Motor de Cámara Viva y Coreografía Narrativa (`src/components/Camera2D.tsx`)
+
+- **CERO planos congelados ni zooms tímidos (`1.04 → 1.10`).**
+- **Patrón de Coreografía Narrativa (`buildNarrativeCam`):**
+  1. **Entrada con zoom cerrado** al rostro o detalle emocional clave (`faceZoom: 1.78–1.95`).
+  2. **Pull-back medido (`ease: 'outCubic'`)** que abre contexto sin irse de golpe a un plano plano/estático (`pullZoom: 1.32–1.44`).
+  3. **Recorrido lineal y lógico por el frame (`ease: 'linear'`)** guiando la mirada según el orden exacto del guion (rostro → objeto/acción → entorno/horizonte), sin pausas robóticas entre segmentos.
+- **Parallax óptico real:** `<ParallaxLayer>` combina desplazamiento `(dx, dy)` con escala por zoom (`zoomParallax > 0`) para que el primer plano crezca y cruce la lente mientras el fondo retrocede.
+- **Micro-vida y énfasis:** `livingDrift` (`0.35` en modo narrativo, `1.0` en modo dinámico), `ZoomPunch` elástico con `spring()` en revelaciones e `ImpactKick` en golpes físicos o turbulencia.
+
+---
+
+## 4. Rig Maestro 2D & Character Acting Engine (`RigV2` → `RigV6`)
+
+- **Identidad 2D preservada:** Cabeza redonda/ovalada con *cel-shading*, contorno limpio (`#1f1916` / `#211915`), extremidades con cinemática inversa real de 2 huesos (`solve2BoneIK`), manos limpias y gestos legibles.
+- **Romper frontalidad (4 vistas reales):** Alternar `front`, `threeQuarter`, `profile` (perfil real) y `back` (espaldas / sobre el hombro).
+- **Reglas obligatorias de Rig aprendidas:**
+  - **Cero clones ni piel única:** Cada personaje tiene paleta de piel, peinado, proporción y vestuario propios (y etapas de edad si la historia abarca años).
+  - **Clamp de pupilas:** Limitar `px`/`py` (`±6.5px` / `±5px`) para que la pupila jamás se pegue al borde negro del ojo ni desaparezca tras lentes.
+  - **Parpadeo con `seed`:** Usar `seed` distintos por personaje para evitar ojos congelados cerrados en stills clave; en calma psicológica inquietante (Ep04) usar parpadeo lento (`blinkMod = 190`).
+  - **Vista trasera completa:** Implementar `view === 'back'` para **todos** los tipos de peinado (incluyendo moños/cabello rubio) para evitar fallbacks de color erróneos.
+  - **Cero torsos flotantes:** Usar `behindFurniture={true}` solo cuando haya un mueble/borde cubriendo la cintura; en primer plano libre usar cuerpo completo anclado (`behindFurniture={false}`).
+  - **Dignidad y sobriedad:** Cero gore, cero violencia gráfica, cero caricatura grotesca en historias reales; lesiones o tragedias se narran con respeto y metáfora visual.
+
+---
+
+## 5. Pipeline de Audio, Transcripción y Subtítulos
+
+1. **Auditoría obligatoria del audio bruto con Whisper (`faster-whisper`):**
+   - Transcribir `01_audios/<ep>.wav` con `word_timestamps=True` ANTES de animar.
+   - Buscar palabras sospechosas de etiquetas emocionales leídas accidentalmente por TTS (`whispers`, `tension`, `serio`, `absorbente`, `excitado`, etc.). Si aparece alguna, recortarla quirúrgicamente con FFmpeg antes de sincronizar.
+2. **Generación de subtítulos (`words.ts`) + `DocumentarySubtitles`:**
+   - Bloques de 4–7 palabras (máx. 2 líneas), sincronizados al frame (`30 fps`), en zona segura inferior (`y = 79.5%–81%`), cápsula oscura translúcida y palabra clave en dorado (`#f2cf66`).
+   - Revisar correcciones ortográficas con contexto completo (nunca usar regex globales ciegos que rompan palabras válidas como `"abrirlo."` vs `"seguirlo."`).
+   - Placas editoriales sobrias (`DocPlaqueSVG`) en zona superior segura (`y = 150–210`), verificando que no se recorten en el pico máximo de zoom.
+3. **Mezcla sonora en 5 actos (`tools/mix_epXX_audio.py`):**
+   - Score original libre de derechos + diseño sonoro ambiental coherente con la época/lugar + pausas de silencio dramático en momentos clave.
+   - **Sidechain ducking vectorizado `O(N)` con `np.cumsum`** (termina en <5 segundos incluso en videos de 3–4 minutos).
+   - Normalizar a **`-14.5 LUFS`** (`TP=-1.5`), guardar en `public/audio/<ep>_mix.mp3` y archivar copia en `01_audios/`.
+
+---
+
+## 6. Protocolo de Visual QA Obligatorio (Cero Render a Ciegas)
+
+1. **Verificación de tipos:** `npx tsc --noEmit` debe salir con **0 errores**.
+2. **Stills de validación previos al episodio completo:**
+   - Crear composición QA de los 5–10 escenarios clave (ej. `Ep05DepthQA5`, `Ep04QA10`).
+   - Renderizar SIEMPRE vía `scripts/render_stills.mjs` (bundlea 1 sola vez y usa Chrome del sistema, evitando el error `spawn EFTYPE` en Windows):
+     ```bash
+     node scripts/render_stills.mjs <QACompId> work/qa 0.5 "0,1,2,3,4"
+     ```
+   - Unir en hoja de contacto con `ffmpeg hstack`/`vstack` en `out/` e **inspeccionar visualmente cada imagen**. Si un fondo se ve plano, geométrico, simétrico o mal anclado, corregirlo en el motor antes de continuar.
+3. **Auditoría completa de escenas:**
+   - Renderizar 1 frame representativo por escena de la composición final (`out/<ep>_sheet_1.jpg`, `out/<ep>_sheet_2.jpg`) e inspeccionar visualmente: profundidad `BG/MG/FG`, subtítulos sin typos, placas legibles, vistas traseras, parpadeos y continuidad de vestuario.
+4. **Pausa de aprobación:**
+   - Commitear en Git local (`main`), presentar enlaces clicables a las hojas de contacto y portadas al usuario, y **NO hacer `git push` ni render final hasta aprobación visual**.
+
+---
+
+## 7. Portadas Duales y Metadatos de Publicación
+
+- **Portadas duales obligatorias en `03_portadas/` (verificadas con `ffprobe`):**
+  - `9:16` (`1080×1920` PNG) para YouTube Shorts y Facebook Reels.
+  - `3:4` (`1080×1440` PNG) para la cuadrícula de TikTok.
+  - Título limpio en zona segura superior, cero textos recortados, cero gore, coherencia directa con la estética 2D del episodio.
+- **Metadatos en `02_videos/DESCRIPCIONES.md`:** Títulos (principal y corto), texto de portada, descripción universal lista para copiar/pegar en TikTok/Shorts/Reels, comentario para fijar, fuentes históricas verificadas y nota de etiqueta IA.
+
+---
+
+## 8. Memoria Consolidada de Errores Prohibidos (Ep01 → Ep05)
+
+| Error detectado en producción | Solución permanente obligatoria |
+|---|---|
+| Fondos planos / árboles triangulares repetidos (Ep01) | 3 capas reales `DepthBG`/`DepthMG`/`DepthFG` + siluetas orgánicas variadas sin clones. |
+| Cámara tímida o con pausas robóticas entre keyframes (Ep01–Ep04) | `buildNarrativeCam` con easing por segmento (`outCubic` → `linear`) + `zoomParallax`. |
+| Etiquetas TTS leídas en voz alta (`"Serio,"`, `"tensión"`) (Ep02–Ep03) | Auditoría obligatoria palabra por palabra con `faster-whisper` antes de sincronizar. |
+| Piernas visibles sobre mesas / torsos flotantes (Ep02, Ep04) | `behindFurniture`/`behindDesk` solo detrás de muebles con borde superpuesto; cuerpo completo en primer plano. |
+| Pupilas pegadas al borde negro del ojo (Ep02) | Clamp estricto en `lookX`/`lookY`. |
+| Copas de árboles como círculos geométricos / túnel simétrico (Ep05 QA5) | Curvas Bezier orgánicas irregulares en neblina y follaje FG asimétrico. |
+| Regex global corrompiendo palabra válida en subtítulos (`abrirlo.` → `seguirlo.`) (Ep05) | Reemplazos contextuales específicos + lectura visual de subtítulos en hojas de contacto. |
+| Fallback de color de pelo en `view="back"` (Ep05) | Definir rama explícita de vista trasera para cada tipo de peinado en el Rig. |
+| `spawn EFTYPE` al llamar `remotion still` en bucle en Windows (Ep05) | Usar siempre `node scripts/render_stills.mjs` con `browserExecutable` local. |
+| Datos, fechas o citas inventadas (Ep03–Ep05) | Verificar estrictamente cada nombre, fecha y cifra contra fuentes primarias. |
