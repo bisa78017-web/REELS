@@ -17,7 +17,8 @@ export const BlindBeams: React.FC<{ y0: number; n: number; h: number; gap: numbe
 );
 
 // ============================================================ SHOT A — under the desk
-export const UnderDeskBG: React.FC<{ p: string }> = ({ p }) => (
+export const UnderDeskBG: React.FC<{ p: string; clock?: number; sun?: number; feet?: number }> = ({ p, clock, sun = 0, feet }) => (
+  <g>
   <g filter={`url(#${p}_dof5)`}>
     <defs>
       <linearGradient id={`${p}_aWall`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7d8796" /><stop offset="1" stopColor="#5d6574" /></linearGradient>
@@ -54,11 +55,32 @@ export const UnderDeskBG: React.FC<{ p: string }> = ({ p }) => (
     <path d="M440,880 L452,790 L528,790 L540,880 Z" fill="#8a5a3c" />
     {[-60, -30, 0, 30, 60].map((a, i) => <path key={i} d={`M490,792 C${490 + a},${720 - Math.abs(a)} ${490 + a * 1.6},${650} ${490 + a * 2},${640 + (i % 2) * 30}`} stroke="#3f6a46" strokeWidth={14} strokeLinecap="round" fill="none" />)}
     {/* daylight on the far floor */}
-    <BlindBeams y0={880} n={4} h={40} gap={36} slope={90} color="#ffd59a" o={0.9} blend="screen" x0={300} x1={1400} />
+    <BlindBeams y0={880 + sun * 120} n={4} h={40} gap={36} slope={90 + sun * 80} color="#ffd59a" o={0.9 - sun * 0.4} blend="screen" x0={300 - sun * 200} x1={1400} />
+    {feet !== undefined ? (
+      <g>
+        {[0, 1, 2, 3].map((k) => {
+          const x = -200 + ((feet * 9 + k * 330) % 1500), step = Math.sin(feet * 0.35 + k * 1.7);
+          return <g key={k} transform={`translate(${x},860)`} opacity={0.85}>
+            <path d={`M-30,0 L-24,-150 M30,0 L${24 + step * 14},-150`} stroke={k % 2 ? '#3a2e3a' : '#2a3040'} strokeWidth={26} strokeLinecap="round" />
+            <path d={`M-46,0 L-6,0 L-10,-14 L-40,-16 Z M${14 + step * 20},${-Math.max(0, step) * 16} l40,0 l-4,-14 l-30,-2 z`} fill="#141016" />
+          </g>;
+        })}
+      </g>
+    ) : null}
+  </g>
+    {clock !== undefined ? (
+      <g transform="translate(700,430)">
+        <circle r={62} fill="#f4f1e8" stroke="#2f2a26" strokeWidth={9} />
+        {Array.from({ length: 12 }, (_, i) => <path key={i} d="M0,-52 L0,-42" stroke="#2f2a26" strokeWidth={5} transform={`rotate(${i * 30})`} />)}
+        <path d="M0,0 L0,-36" stroke="#2f2a26" strokeWidth={7} strokeLinecap="round" transform={`rotate(${clock * 30})`} />
+        <path d="M0,0 L0,-50" stroke="#2f2a26" strokeWidth={4} strokeLinecap="round" transform={`rotate(${clock * 360})`} />
+        <circle r={6} fill="#2f2a26" />
+      </g>
+    ) : null}
   </g>
 );
 
-export const UnderDeskFG: React.FC<{ p: string }> = ({ p }) => (
+export const UnderDeskFG: React.FC<{ p: string; legs?: boolean }> = ({ p, legs = true }) => (
   <g>
     <defs>
       <linearGradient id={`${p}_aUnder`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1b1416" /><stop offset="1" stopColor="#3a2b26" /></linearGradient>
@@ -77,8 +99,10 @@ export const UnderDeskFG: React.FC<{ p: string }> = ({ p }) => (
     </g>
     <g filter={`url(#${p}_dof5)`}>
       {/* near desk leg (left) + far desk leg (right) */}
+      {legs ? <>
       <rect x={150} y={330} width={92} height={1700} fill={`url(#${p}_aLeg)`} stroke={INK7} strokeWidth={6} />
       <rect x={930} y={350} width={58} height={1700} fill={`url(#${p}_aLeg)`} stroke={INK7} strokeWidth={5} opacity={0.95} />
+      </> : null}
       {/* curly phone cord hanging */}
       <path d={Array.from({ length: 22 }, (_, i) => `${i === 0 ? 'M' : 'L'}${276 + Math.sin(i * 1.4) * 14},${360 + i * 20}`).join(' ')} stroke="#25262b" strokeWidth={7} fill="none" />
       {/* office chair base in the near corner */}
@@ -89,7 +113,7 @@ export const UnderDeskFG: React.FC<{ p: string }> = ({ p }) => (
 );
 
 /** Ambient + localized light for shot A (applied above BG+MG, below FG). */
-export const UnderDeskLight: React.FC<{ p: string }> = ({ p }) => (
+export const UnderDeskLight: React.FC<{ p: string; shift?: number; beam?: number }> = ({ p, shift = 0, beam = 1 }) => (
   <g>
     <defs>
       <linearGradient id={`${p}_aDim`} x1="0" y1="0" x2="0" y2="1">
@@ -102,8 +126,8 @@ export const UnderDeskLight: React.FC<{ p: string }> = ({ p }) => (
     </defs>
     <rect x={-300} y={-300} width={1680} height={2520} fill={`url(#${p}_aDim)`} style={{ mixBlendMode: 'multiply' }} />
     {/* warm daylight slicing under the desk through the blinds (from the right) */}
-    <BlindBeams y0={690} n={3} h={50} gap={52} slope={150} color="#ffc983" o={0.95} blend="soft-light" x0={260} x1={1380} blur={`url(#${p}_soft4)`} />
-    <BlindBeams y0={690} n={3} h={50} gap={52} slope={150} color="#ffb86e" o={0.1} blend="screen" x0={260} x1={1380} blur={`url(#${p}_soft4)`} />
+    <BlindBeams y0={690 + shift} n={3} h={50} gap={52} slope={150} color="#ffc983" o={0.95 * beam} blend="soft-light" x0={260} x1={1380} blur={`url(#${p}_soft4)`} />
+    <BlindBeams y0={690 + shift} n={3} h={50} gap={52} slope={150} color="#ffb86e" o={0.1 * beam} blend="screen" x0={260} x1={1380} blur={`url(#${p}_soft4)`} />
     <rect x={-300} y={-300} width={1680} height={2520} fill={`url(#${p}_aGlow)`} style={{ mixBlendMode: 'soft-light' }} />
     {/* dust in the beam */}
     {Array.from({ length: 26 }, (_, i) => {
@@ -204,7 +228,7 @@ export const HallCounter: React.FC<{ p: string }> = ({ p }) => (
   </g>
 );
 
-export const HallLight: React.FC<{ p: string }> = ({ p }) => (
+export const HallLight: React.FC<{ p: string; stripes?: number }> = ({ p, stripes = 1 }) => (
   <g>
     <defs>
       <linearGradient id={`${p}_bDim`} x1="1" y1="0" x2="0" y2="0">
@@ -215,8 +239,8 @@ export const HallLight: React.FC<{ p: string }> = ({ p }) => (
     </defs>
     <rect x={-300} y={-300} width={1680} height={2520} fill={`url(#${p}_bDim)`} style={{ mixBlendMode: 'multiply' }} />
     {/* blind stripes falling from the left windows across the counter, people and floor */}
-    <BlindBeams y0={760} n={6} h={42} gap={46} slope={-260} color="#ffcb86" o={0.8} blend="soft-light" x0={1380} x1={-300} blur={`url(#${p}_soft4)`} />
-    <BlindBeams y0={760} n={6} h={42} gap={46} slope={-260} color="#ffbe78" o={0.07} blend="screen" x0={1380} x1={-300} blur={`url(#${p}_soft4)`} />
+    <BlindBeams y0={760} n={6} h={42} gap={46} slope={-260} color="#ffcb86" o={0.8 * stripes} blend="soft-light" x0={1380} x1={-300} blur={`url(#${p}_soft4)`} />
+    <BlindBeams y0={760} n={6} h={42} gap={46} slope={-260} color="#ffbe78" o={0.07 * stripes} blend="screen" x0={1380} x1={-300} blur={`url(#${p}_soft4)`} />
   </g>
 );
 

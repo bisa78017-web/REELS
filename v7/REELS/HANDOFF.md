@@ -1,8 +1,37 @@
 # HANDOFF — SHADO CLIPS V7 · Ep06 "Banco Río" (art test)
 
 ## Objetivo actual
-Prueba artística V7 (2 fotogramas, 1080×1920) antes de animar el episodio. **Estado: entregada, ESPERANDO aprobación visual del usuario.**
-No animar escenas ni renderizar el video hasta recibir esa aprobación.
+**Prueba artística APROBADA.** Fase actual: producción completa de Ep06 (160.90 s = 4827 frames, 1080×1920, 30 fps) con el rig V7.
+Composición final: `Ep06BancoRio`. Entregables: MP4 final, hoja de contacto, preview de ~10 s.
+
+## Plan de planos (35) — tiempos en segundos (inicio)
+A01 0.00 hall: policía entra (siluetas a contraluz), rehenes · A02 3.70 bóveda vacía · A03 6.10 exterior cerco (grúa + push)
+A04 11.95 corte transversal: cerco arriba / vacío abajo · A05 19.50 calle mañana + placa fecha · A06 24.10 María+marido caminan (placa nombre)
+A07 28.00 escritorio con empleado, "de pronto" 30.84 · A08 31.45 los tres bajo la mesa · A09 35.05 juicio: María declara
+A10 39.00 reloj visto desde abajo (tiempo) · A11 42.10 primer plano María escuchando · A12 45.85 detalle manos
+A13 49.30 travelling rehenes (23) · A14 55.40 exterior operativo · A15 57.95 POV suelo, rendija de puerta
+A16 63.10 cerco al atardecer · A17 65.15 cajas de seguridad abriéndose · A18 72.30 agentes con linternas en bóveda vacía
+A19 76.70 desagüe: bote vacío se aleja · A20 79.20 vidriera de TVs · A21 82.20 corte transversal vertical
+A22 85.55 oficina investigadores · A23 94.40 travelling lejos del banco · A24 97.55 Alicia declara (cocina)
+A25 105.05 mesa de evidencias + flash · A26 113.05 víctima reconoce medalla · A27 117.00 match cut caja → bolsa de evidencia
+A28 122.50 juicio: testigos (travelling) · A29 131.05 plano del banco se reconstruye · A30 135.35 tribunal
+A31 137.85 calle atardecer → boca de tormenta · A32 141.95 tríptico de rostros · A33 146.40 kiosco "EL ROBO DEL SIGLO"
+A34 149.60 callback: entran al banco · A35 155.50 bajo la mesa, push a los ojos, fundido
+
+## Transcripción / subtítulos
+- `work/ep06/ep06_words.json` (faster-whisper medium, word timestamps). Generador: `python3 -I tools/make_ep06_subs.py` → `src/videos/ep06_banco_rio/words.ts` (EP06_SUBTITLES + EP06_WORDS).
+- Correcciones contextuales: asaltanques→asaltantes, hora→horas, testimonia→testimonio, Ditulio→Di Tullio, "a bajo tierra"→"bajo tierra".
+- Red: entorno personal "REELS (Whisper/HF)" con hosts de Hugging Face; usar `HF_HUB_DISABLE_XET=1`.
+
+## Progreso de producción (actualizar en cada avance)
+- [x] Transcripción + subtítulos (words.ts)
+- [x] Rig V7 ampliado: blink/talk/expr (neutral, startled, moved, listen, resolve), peinados bun/bob/cap, `front` slot
+- [x] `src/v7/RigV7Motion.tsx`: blinkAt/breathAt/talkAt, ik2, walkPhase (sin deslizamiento), StandingPerson, HandMitt, reparto (policía, investigador, Alicia, víctima, oficial), crowdLook/crowdPose
+- [x] `src/v7/SetsStreetV7.tsx`: calle (mañana/tarde/anochecer, cerco, TVs, kiosco), CrossSection (subsuelo + desagüe)
+- [x] `src/v7/SetsInteriorV7.tsx`: bóveda, juicio, oficina (tablero/evidencias/plano), cocina; LightPool/Shaft/Dim
+- [x] Escenas A01–A35 (`ScenesAct1/2/3.tsx`, `Cast.tsx`, `ShotKit.tsx`) + composición `Ep06BancoRio` (`Ep06BancoRio.tsx`, tabla EP06_SHOTS con transiciones cut/fade/dip/whip) + QA `Ep06QA` (1 still por plano)
+- [x] Mezcla `python3 -I tools/mix_ep06_audio.py` → `public/audio/ep06_robo_mix.mp3` (score sintetizado 5 actos, ambientes por plano, SFX escasos, ducking cumsum, -14.7 LUFS, pico -3.4 dBFS)
+- [ ] QA stills, hoja de contacto, preview 10 s, render final
 
 ## Archivos creados / modificados
 - `src/v7/GeometryV7.tsx` (nuevo): tubos orgánicos Catmull-Rom `[x,y,r]` con sombra de forma calculada desde la dirección de luz (`tubeShade`), rim de luz, componente `Tube`, filtros DOF/soft/grano (`DefsV7`, `MatteGrain`).

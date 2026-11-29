@@ -6,8 +6,8 @@ import React from 'react';
 import { INK7, P2, TP, Tube } from './GeometryV7';
 
 export type Lit = 'near' | 'far';
-export type Expr = 'worried' | 'calmConcern' | 'downcast';
-export type HairStyle = 'mariaWavy' | 'husbandGrey' | 'employeeShort';
+export type Expr = 'worried' | 'calmConcern' | 'downcast' | 'neutral' | 'startled' | 'moved' | 'listen' | 'resolve';
+export type HairStyle = 'mariaWavy' | 'husbandGrey' | 'employeeShort' | 'bun' | 'bob' | 'cap';
 
 export interface Look7 {
   skin: string; skinShade: string; skinDeep: string; skinLight: string; blush: string; lip: string;
@@ -162,6 +162,69 @@ const Hair: React.FC<{ L: Look7; part: 'back' | 'front'; lit: Lit; id: string }>
       </g>
     );
   }
+  if (L.hair === 'bun') {
+    // older woman: grey hair swept back into a low bun (bun sits behind the crown)
+    if (part === 'back') return (
+      <g>
+        <circle cx={150} cy={-150} r={78} fill={L.hairBase} stroke={INK7} strokeWidth={6} />
+        <path d="M100,-200 C140,-230 200,-200 214,-150" fill="none" stroke={L.hairLight} strokeWidth={7} strokeLinecap="round" opacity={0.8} />
+        <path d="M110,-120 C150,-100 190,-110 214,-140" fill="none" stroke={L.hairShade} strokeWidth={5} strokeLinecap="round" />
+      </g>
+    );
+    const d = 'M-142,-40 C-176,-150 -110,-246 -6,-250 C92,-254 170,-210 178,-118 C182,-80 176,-50 166,-30 C150,-80 120,-118 70,-142 C20,-156 -40,-150 -90,-120 C-112,-104 -128,-76 -142,-40 Z';
+    return (
+      <g>
+        <clipPath id={`${id}_hf`}><path d={d} /></clipPath>
+        <path d={d} fill={L.hairBase} />
+        <g clipPath={`url(#${id}_hf)`}>
+          {['M-120,-110 C-60,-190 40,-230 150,-180', 'M-100,-80 C-40,-160 60,-200 160,-130', 'M-60,-140 C0,-200 80,-220 140,-200'].map((dd, i) => <path key={i} d={dd} fill="none" stroke={L.hairShade} strokeWidth={4} strokeLinecap="round" opacity={0.8} />)}
+          <path d={sheenNear ? 'M20,-240 C90,-236 150,-200 172,-140 C130,-190 80,-214 24,-220 Z' : 'M-140,-120 C-110,-200 -50,-236 6,-244 C-50,-220 -100,-180 -126,-110 Z'} fill={L.hairLight} opacity={0.9} />
+        </g>
+        <path d={d} fill="none" stroke={INK7} strokeWidth={6} strokeLinejoin="round" />
+      </g>
+    );
+  }
+  if (L.hair === 'bob') {
+    // chin-length bob with a side-swept fringe
+    if (part === 'back') {
+      const db = 'M-160,-150 C-196,-60 -196,60 -176,150 C-170,176 -140,184 -116,172 L120,172 C150,186 196,178 206,146 C226,60 226,-60 196,-140 C160,-232 -110,-240 -160,-150 Z';
+      return (
+        <g>
+          <path d={db} fill={L.hairBase} stroke={INK7} strokeWidth={6} strokeLinejoin="round" />
+          <path d="M-176,40 C-170,100 -160,140 -150,170 M196,30 C200,90 198,130 190,160" fill="none" stroke={L.hairShade} strokeWidth={6} strokeLinecap="round" />
+          <path d="M200,-60 C214,0 212,60 204,120" fill="none" stroke={L.hairLight} strokeWidth={7} strokeLinecap="round" opacity={sheenNear ? 0.8 : 0.3} />
+        </g>
+      );
+    }
+    const d = 'M-158,20 C-182,-60 -168,-190 -60,-250 C30,-280 150,-240 196,-150 C214,-100 208,-50 190,-20 C170,-60 146,-90 110,-104 ' +
+      'C70,-92 30,-90 -6,-96 C-40,-84 -74,-60 -100,-30 C-120,-6 -140,10 -158,20 Z';
+    return (
+      <g>
+        <clipPath id={`${id}_hf`}><path d={d} /></clipPath>
+        <path d={d} fill={L.hairBase} />
+        <g clipPath={`url(#${id}_hf)`}>
+          <path d="M-200,0 C-120,-80 0,-120 120,-110 L210,-40 L210,40 L-200,40 Z" fill={L.hairShade} opacity={0.6} />
+          {['M80,-246 C20,-200 -60,-140 -130,-20', 'M120,-236 C60,-190 0,-140 -40,-96', 'M150,-210 C120,-170 110,-130 110,-104'].map((dd, i) => <path key={i} d={dd} fill="none" stroke={L.hairShade} strokeWidth={4.5} strokeLinecap="round" opacity={0.85} />)}
+          <path d={sheenNear ? 'M40,-250 C110,-246 170,-200 190,-140 C150,-190 100,-220 44,-228 Z' : 'M-150,-110 C-120,-200 -60,-240 0,-250 C-56,-226 -104,-180 -134,-100 Z'} fill={L.hairLight} opacity={0.9} />
+        </g>
+        <path d={d} fill="none" stroke={INK7} strokeWidth={6.5} strokeLinejoin="round" />
+      </g>
+    );
+  }
+  if (L.hair === 'cap') {
+    // police service cap (visor projects toward the face side) over short hair
+    if (part === 'back') return null;
+    return (
+      <g>
+        <path d="M150,-60 C170,-40 172,0 160,20 C150,0 146,-20 140,-40 Z" fill={L.hairBase} stroke={INK7} strokeWidth={4} />
+        <path d="M-170,-120 C-176,-200 -100,-262 0,-262 C100,-262 180,-214 186,-130 L190,-108 L-168,-108 Z" fill="#1f2a44" stroke={INK7} strokeWidth={6} strokeLinejoin="round" />
+        <path d="M-168,-120 L190,-120 L190,-96 L-168,-96 Z" fill="#11182b" stroke={INK7} strokeWidth={5} />
+        <path d="M-150,-104 C-200,-100 -236,-86 -244,-70 C-200,-74 -150,-80 -100,-86 Z" fill="#0d1220" stroke={INK7} strokeWidth={5} strokeLinejoin="round" />
+        <path d="M-40,-200 L-24,-170 L-40,-150 L-56,-170 Z" fill="#d9b24a" stroke={INK7} strokeWidth={3} />
+        <path d={sheenNear ? 'M30,-250 C100,-246 160,-210 178,-150' : 'M-150,-150 C-120,-220 -60,-250 0,-254'} fill="none" stroke="#6a7aa6" strokeWidth={8} strokeLinecap="round" opacity={0.7} />
+      </g>
+    );
+  }
   // employeeShort
   if (part === 'back') return null;
   const d = 'M-150,-96 C-170,-170 -110,-250 -6,-252 C96,-254 176,-206 176,-110 C178,-64 168,-30 158,-18 C150,-52 136,-80 112,-96 C100,-90 90,-86 80,-84 C72,-100 56,-110 36,-112 C24,-104 12,-100 2,-98 C-8,-110 -28,-118 -50,-114 C-80,-108 -104,-96 -120,-76 C-130,-64 -138,-52 -144,-40 C-152,-56 -152,-78 -150,-96 Z';
@@ -181,18 +244,22 @@ const Hair: React.FC<{ L: Look7; part: 'back' | 'front'; lit: Lit; id: string }>
 
 export const Head7: React.FC<{
   id: string; L: Look7; expr: Expr; look?: P2; lit: Lit; flip?: boolean; neck?: string; neckShade?: string; layer?: 'back' | 'front' | 'all';
-}> = ({ id, L, expr, look = [-6, 0], lit, flip, neck, neckShade, layer = 'all' }) => {
+  blink?: number; talk?: number; wet?: boolean;
+}> = ({ id, L, expr, look = [-6, 0], lit, flip, neck, neckShade, layer = 'all', blink = 0, talk = 0, wet }) => {
   const showBack = layer !== 'front', showFront = layer !== 'back';
   const shadow = lit === 'near' ? SHADOW_NEAR_LIT : SHADOW_FAR_LIT;
-  const lid = expr === 'downcast' ? 0.42 : expr === 'calmConcern' ? 0.18 : 0.04;
-  // brows: worried = inner ends lifted, calmConcern = slight knit, downcast = soft & low
-  const bIn = expr === 'worried' ? -76 : expr === 'calmConcern' ? -64 : -60;
-  const bOut = expr === 'worried' ? -54 : expr === 'calmConcern' ? -62 : -50;
-  const browC = L.hair === 'husbandGrey' ? '#7a6f66' : L.hair === 'employeeShort' ? '#1c110d' : '#2e1a13';
+  const baseLid = ({ downcast: 0.42, calmConcern: 0.18, neutral: 0.1, startled: 0, moved: 0.22, listen: 0.06, resolve: 0.2, worried: 0.04 } as Record<Expr, number>)[expr];
+  const lid = Math.min(1, baseLid + (1 - baseLid) * blink);
+  // brows: worried/moved = inner ends lifted, startled = both high, resolve = level & low
+  const bIn = ({ worried: -76, moved: -78, startled: -84, listen: -70, calmConcern: -64, resolve: -60, neutral: -64, downcast: -60 } as Record<Expr, number>)[expr];
+  const bOut = ({ worried: -54, moved: -52, startled: -76, listen: -60, calmConcern: -62, resolve: -60, neutral: -60, downcast: -50 } as Record<Expr, number>)[expr];
+  const browC = L.hair === 'husbandGrey' || L.hair === 'bun' ? '#7a6f66' : L.hair === 'employeeShort' || L.hair === 'cap' ? '#1c110d' : L.hair === 'bob' ? '#5a2e1c' : '#2e1a13';
   const mouth = expr === 'worried'
     ? 'M-70,114 C-56,108 -36,106 -16,108 C-6,109 2,112 8,117'
     : expr === 'calmConcern'
       ? 'M-66,112 C-48,110 -26,110 -2,111 C4,112 8,113 10,116'
+      : expr === 'startled' ? 'M-46,112 C-40,104 -26,104 -20,112 C-26,122 -40,122 -46,112 Z'
+      : expr === 'resolve' || expr === 'neutral' || expr === 'listen' ? 'M-62,114 C-46,113 -26,112 -6,113 C0,113 4,114 8,116'
       : 'M-64,116 C-48,112 -30,111 -12,113 C-4,114 2,117 6,121';
   return (
     <g transform={`${flip ? 'scale(-1,1) ' : ''}scale(1.03,0.97)`}>
@@ -253,7 +320,13 @@ export const Head7: React.FC<{
       {expr !== 'downcast' ? <path d={`M-30,${bIn + 2} C-26,${bIn + 14} -24,${bIn + 22} -22,${bIn + 30}`} fill="none" stroke={L.skinDeep} strokeWidth={3} strokeLinecap="round" opacity={0.6} /> : null}
       {/* mouth */}
       {L.mustache ? null : <path d="M-62,122 C-44,132 -20,134 -2,126 C-14,140 -46,142 -62,122 Z" fill={L.lip} opacity={0.55} />}
-      <path d={mouth} fill="none" stroke={INK7} strokeWidth={5} strokeLinecap="round" />
+      {talk > 0.06 ? (
+        <g>
+          <path d={`M-62,112 C-44,${108 - talk * 4} -16,${108 - talk * 4} 4,114 C-6,${114 + talk * 26} -48,${114 + talk * 26} -62,112 Z`} fill="#4a1e22" stroke={INK7} strokeWidth={4.5} strokeLinejoin="round" />
+          <path d={`M-48,${116 + talk * 16} C-36,${112 + talk * 10} -20,${112 + talk * 10} -10,${116 + talk * 16}`} fill="#b45a5c" opacity={0.8} />
+        </g>
+      ) : <path d={mouth} fill={expr === 'startled' ? '#4a1e22' : 'none'} stroke={INK7} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />}
+      {wet ? <g><path d="M10,12 C30,20 54,20 72,10" fill="none" stroke="#ffffff" strokeWidth={4} opacity={0.75} strokeLinecap="round" /><path d="M-104,10 C-94,15 -80,15 -70,10" fill="none" stroke="#ffffff" strokeWidth={3} opacity={0.65} strokeLinecap="round" /></g> : null}
       <path d="M-50,136 C-38,142 -24,142 -14,138" fill="none" stroke={L.skinDeep} strokeWidth={3.5} strokeLinecap="round" opacity={0.7} />
       {L.mustache ? (
         <g>
@@ -309,7 +382,7 @@ export const RestHand: React.FC<{ x: number; y: number; rot?: number; s?: number
   </g>
 );
 
-const Shoe: React.FC<{ x: number; y: number; c: string; sh: string; flip?: boolean; w?: number }> = ({ x, y, c, sh, flip, w = 1 }) => (
+export const Shoe: React.FC<{ x: number; y: number; c: string; sh: string; flip?: boolean; w?: number }> = ({ x, y, c, sh, flip, w = 1 }) => (
   <g transform={`translate(${x},${y}) scale(${(flip ? -1 : 1) * w},1)`}>
     <path d="M-34,-40 C-40,-12 -40,0 -30,6 L44,8 C62,8 70,-4 64,-16 C56,-30 30,-36 10,-44 C-6,-50 -26,-50 -34,-40 Z" fill={c} />
     <path d="M-36,-6 C0,-2 40,-2 66,-10 L64,0 C60,8 48,10 40,10 L-30,8 Z" fill={sh} />
@@ -331,14 +404,14 @@ export interface Pose7 {
   hipL: P2; hipR: P2; kneeL: P2; kneeR: P2; ankleL: P2; ankleR: P2;
   shL: P2; shR: P2; elL: P2; elR: P2; wrL: P2; wrR: P2;
   headAt: P2; headTilt: number; lean?: number;
-  hands: 'clasp' | 'kneeRest' | 'hang' | 'none';
+  hands: 'clasp' | 'kneeRest' | 'hang' | 'none' | 'free';
   armRBehind?: boolean; // right arm passes behind (around a partner)
 }
 
 export const SeatedPerson: React.FC<{
   id: string; x: number; y: number; s: number; L: Look7; O: Outfit7; pose: Pose7; expr: Expr; look?: P2;
-  light: P2; headFlip?: boolean; afterTorso?: React.ReactNode;
-}> = ({ id, x, y, s, L, O, pose, expr, look, light, headFlip, afterTorso }) => {
+  light: P2; headFlip?: boolean; afterTorso?: React.ReactNode; blink?: number; talk?: number; wet?: boolean; front?: React.ReactNode;
+}> = ({ id, x, y, s, L, O, pose, expr, look, light, headFlip, afterTorso, blink = 0, talk = 0, wet, front }) => {
   const p = pose;
   const lit: Lit = ((light[0] < 0) !== !!headFlip) ? 'far' : 'near';
   const sw = 5.5;
@@ -387,7 +460,7 @@ export const SeatedPerson: React.FC<{
       {afterTorso}
       {/* face + front hair over the neckline */}
       <g transform={`translate(${p.headAt[0]},${p.headAt[1]}) rotate(${p.headTilt}) scale(0.9)`}>
-        <Head7 id={id} L={L} expr={expr} look={look} lit={lit} flip={headFlip} layer="front" />
+        <Head7 id={id} L={L} expr={expr} look={look} lit={lit} flip={headFlip} layer="front" blink={blink} talk={talk} wet={wet} />
       </g>
       {/* collar over the neck base */}
       {/* blouse neckline edge */}
@@ -407,6 +480,11 @@ export const SeatedPerson: React.FC<{
       {p.hands === 'clasp' ? <ClaspedHands x={(p.wrL[0] + p.wrR[0]) / 2} y={(p.wrL[1] + p.wrR[1]) / 2 + 10} rot={-4} {...skinHand} /> : null}
       {p.hands === 'hang' ? <ClaspedHands x={(p.wrL[0] + p.wrR[0]) / 2} y={(p.wrL[1] + p.wrR[1]) / 2 + 30} rot={84} s={0.95} {...skinHand} /> : null}
       {p.hands === 'kneeRest' ? <RestHand x={p.wrL[0]} y={p.wrL[1] + 6} rot={-20} {...skinHand} /> : null}
+      {p.hands === 'free' ? <>
+        <RestHand x={p.wrL[0]} y={p.wrL[1]} rot={(Math.atan2(p.wrL[1] - p.elL[1], p.wrL[0] - p.elL[0]) * 180) / Math.PI - 90} s={0.78} {...skinHand} />
+        <RestHand x={p.wrR[0]} y={p.wrR[1]} rot={(Math.atan2(p.wrR[1] - p.elR[1], p.wrR[0] - p.elR[0]) * 180) / Math.PI - 90} s={0.78} {...skinHand} />
+      </> : null}
+      {front}
     </g>
   );
 };

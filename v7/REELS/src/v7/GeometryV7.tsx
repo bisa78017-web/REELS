@@ -116,6 +116,14 @@ export const DefsV7: React.FC<{ p: string }> = ({ p }) => (
     <filter id={`${p}_dof9`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9" /></filter>
     <filter id={`${p}_soft`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14" /></filter>
     <filter id={`${p}_soft4`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" /></filter>
+    {/* flat silhouette (backlit figures) */}
+    <filter id={`${p}_sil`} x="-10%" y="-10%" width="120%" height="120%">
+      <feFlood floodColor="#151018" result="c" /><feComposite in="c" in2="SourceAlpha" operator="in" />
+    </filter>
+    <filter id={`${p}_silBlue`} x="-10%" y="-10%" width="120%" height="120%">
+      <feFlood floodColor="#1b2438" result="c" /><feComposite in="c" in2="SourceAlpha" operator="in" />
+    </filter>
+    <filter id={`${p}_glow`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18" /></filter>
     <filter id={`${p}_grain`} x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n" />
       <feColorMatrix type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.45  0 0 0 0 0.4  0 0 0 0.55 0" />
