@@ -1,6 +1,9 @@
 # HANDOFF — SHADO CLIPS V7 · Ep06 "Banco Río" (art test)
 
 ## Objetivo actual
+**ESTADO: Ep06 ENTREGADO (MP4 final + hoja de contacto + preview 10 s). Esperando feedback del usuario.**
+**Siguiente acción:** aplicar cambios que pida el usuario solo en los planos afectados (re-render parcial con `--frames=a-b` y reemplazo por concat) y, si lo pide, portadas duales 9:16 / 3:4 y DESCRIPCIONES.md.
+
 **Prueba artística APROBADA.** Fase actual: producción completa de Ep06 (160.90 s = 4827 frames, 1080×1920, 30 fps) con el rig V7.
 Composición final: `Ep06BancoRio`. Entregables: MP4 final, hoja de contacto, preview de ~10 s.
 
@@ -32,7 +35,7 @@ A34 149.60 callback: entran al banco · A35 155.50 bajo la mesa, push a los ojos
 - [x] Escenas A01–A35 (`ScenesAct1/2/3.tsx`, `Cast.tsx`, `ShotKit.tsx`) + composición `Ep06BancoRio` (`Ep06BancoRio.tsx`, tabla EP06_SHOTS con transiciones cut/fade/dip/whip) + QA `Ep06QA` (1 still por plano)
 - [x] Mezcla `python3 -I tools/mix_ep06_audio.py` → `public/audio/ep06_robo_mix.mp3` (score sintetizado 5 actos, ambientes por plano, SFX escasos, ducking cumsum, -14.7 LUFS, pico -3.4 dBFS)
 - [x] QA stills (Ep06QA) + hoja de contacto `out/Ep06_hoja_de_contacto.jpg` + preview `out/Ep06_preview_10s.mp4` (28–38 s)
-- [ ] Render final `out/Ep06BancoRio.mp4` (lanzado en segundo plano; log en /tmp/claude-0/ep06_full.log). Si se cortó: `npx remotion render Ep06BancoRio out/Ep06BancoRio.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --concurrency=4` (+ `--browser-executable=/opt/pw-browsers/chromium_headless_shell` en la nube)
+- [x] Render final `out/Ep06BancoRio.mp4` VERIFICADO: h264 1080×1920 30 fps, 4827 frames, AAC 48 kHz estéreo, 160.96 s, -14.7 LUFS, pico -3.4 dBFS, 0 errores de decodificación. (Comando para re-render:) Si se cortó: `npx remotion render Ep06BancoRio out/Ep06BancoRio.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --concurrency=4` (+ `--browser-executable=/opt/pw-browsers/chromium_headless_shell` en la nube)
 - Mejoras reutilizables documentadas en la skill (sección 9, Motor V7)
 
 ## Archivos creados / modificados
