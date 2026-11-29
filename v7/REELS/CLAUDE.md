@@ -1,6 +1,8 @@
-# CLAUDE.md — SHADO CLIPS 2D & 2.5D REELS STUDIO (V1 → V6)
+# CLAUDE.md — SHADO CLIPS 2D & 2.5D REELS STUDIO (V1 → V7)
 
-Este repositorio pertenece al estudio **SHADO CLIPS** de Reels/Shorts/TikTok virales en **2D y 2.5D** (Remotion + SVG + Parallax real en 3 capas), consolidado a lo largo de los episodios `Ep01`–`Ep05`.
+Este repositorio pertenece al estudio **SHADO CLIPS** de Reels/Shorts/TikTok virales en **2D y 2.5D** (Remotion + SVG + Parallax real en 3 capas), consolidado a lo largo de los episodios `Ep01`–`Ep06`.
+
+**Motor vigente: V7** (`src/v7/*` — rig orgánico con luz coherente, IK, parpadeo/respiración/habla, sets V7) sobre la profundidad V6 y `Camera2D`. Episodio de referencia: `src/videos/ep06_banco_rio/` (composición `Ep06BancoRio`, QA `Ep06QA`/`Ep06QA2`). Estado y siguiente acción: **`HANDOFF.md`**.
 
 ## 1. Skill Maestra Unificada
 Toda la arquitectura de motores (`Camera2D`, `RigV2`–`RigV6`, `DepthStageV6`, `EnvironmentsV6`, `CrowdEngineV1`, `DocumentarySubtitles`), el pipeline de audio/Whisper, las reglas de cámara narrativa, el protocolo de Visual QA y el historial completo de correcciones viven en una sola skill:
@@ -17,3 +19,10 @@ Cuando el usuario pida **solo renderizar** un episodio ya aprobado:
   bash render_cloud.sh <CompositionId>
   ```
 - Verifica con `ffprobe` (`1080×1920`, `30 fps`, audio sincronizado, 0 errores) y entrega el MP4 final.
+
+## 3. Flujo V7 para un episodio nuevo (resumen; detalle en la skill §9)
+1. Transcribir con faster-whisper (`word_timestamps=True`) → generador de subtítulos estilo `tools/make_ep06_subs.py`.
+2. Plan de planos ligado a palabras → `ScenesActN.tsx` con `Shot` (`ShotKit.tsx`) + sets V7; un recurso de cámara distinto por plano y solo cuando aporte.
+3. QA: composición de 1 still por plano + `scripts/render_stills.mjs` (en la nube: `CHROME_EXE=/opt/pw-browsers/chromium_headless_shell`).
+4. Mezcla: `tools/mix_epXX_audio.py` (score sintetizado, ambientes por plano, ducking cumsum, -14.5 LUFS).
+5. Render: `bash render_cloud.sh <CompositionId>` + ffprobe + hoja de contacto.
