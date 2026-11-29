@@ -1,5 +1,10 @@
 # HANDOFF — SHADO CLIPS V7 · Ep06 "Banco Río" (art test)
 
+## SEGUNDA PASADA ARTÍSTICA (en curso, esperando validación)
+- Planos rehechos (ScenesPass2.tsx, ya conectados en Ep06BancoRio.tsx): A01v2, A02v2, A15v2, A25v2, A29v2. A04/A19/A21 mejorados vía `Underground`. Árboles variados. Viñeta ×0.6 y Dust ×0.45 globales.
+- QA: composición `Ep06QA2`. Comparativa: `out/pass2/Ep06_antes_despues.jpg`. Preview: `out/pass2/Ep06_pass2_preview.mp4` (tramos 0-182, 430-585, 1733-1892, 3146-3330).
+- NO se re-renderizó el episodio completo (esperar aprobación). Siguiente: si aprueba, siguiente lote de escenas débiles (candidatas: A09, A16, A19, A23, A31) y luego render completo (~36 min+).
+
 ## Objetivo actual
 **ESTADO: Ep06 ENTREGADO (MP4 final + hoja de contacto + preview 10 s). Esperando feedback del usuario.**
 **Siguiente acción:** aplicar cambios que pida el usuario solo en los planos afectados (re-render parcial con `--frames=a-b` y reemplazo por concat) y, si lo pide, portadas duales 9:16 / 3:4 y DESCRIPCIONES.md.

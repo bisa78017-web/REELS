@@ -13,7 +13,7 @@ export const Shot: React.FC<{
   defs?: React.ReactNode; bg?: React.ReactNode; bgDepth?: number; mg: React.ReactNode; fg?: React.ReactNode; fgDepth?: number; overlay?: React.ReactNode;
 }> = ({ p, keys, kicks, punches, vignette = 0.3, tint, drift = 0.3, defs, bg, bgDepth = 0.4, mg, fg, fgDepth = 1.58, overlay }) => (
   <AbsoluteFill>
-    <DepthStageV6 idPrefix={p} keys={keys} kicks={kicks} punches={punches} livingDrift={drift} vignette={vignette} tint={tint}>
+    <DepthStageV6 idPrefix={p} keys={keys} kicks={kicks} punches={punches} livingDrift={drift} vignette={vignette * 0.6} tint={tint}>
       <DefsV7 p={p} />
       {defs}
       {bg ? <DepthBG depth={bgDepth}>{bg}</DepthBG> : null}
@@ -46,7 +46,7 @@ export const smooth = (f: number, a: number, b: number) => { const t = ramp(f, a
 /** Dust motes drifting through a light volume. */
 export const Dust: React.FC<{ f: number; x: number; y: number; w: number; h: number; n?: number; c?: string; seed?: number }> = ({ f, x, y, w, h, n = 30, c = '#fff1d6', seed = 1 }) => (
   <g>
-    {Array.from({ length: n }, (_, i) => {
+    {Array.from({ length: Math.round(n * 0.45) }, (_, i) => {
       const r1 = Math.abs(Math.sin(i * 12.9898 + seed) * 43758.5) % 1, r2 = Math.abs(Math.sin(i * 78.233 + seed) * 43758.5) % 1;
       const px = x + ((r1 * w + f * (0.4 + r2 * 0.6)) % w), py = y + ((r2 * h - f * 0.25 * (0.5 + r1)) % h + h) % h;
       return <circle key={i} cx={px} cy={py} r={1.5 + r1 * 2.2} fill={c} opacity={0.25 + 0.4 * Math.abs(Math.sin(f * 0.05 + i))} />;

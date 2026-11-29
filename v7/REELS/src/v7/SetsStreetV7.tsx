@@ -236,7 +236,7 @@ export const StreetMG: React.FC<{ tod: TimeOfDay; f: number; cordon?: boolean; t
         {Array.from({ length: 8 }, (_, i) => <rect key={i} x={-80 + i * 21} y={2} width={10} height={20} fill="#4a4a50" />)}
       </g>
       {/* trees */}
-      {[-700, 180, 1150, 2050].map((tx, i) => <Tipa key={i} x={tx} base={1440} h={560} seed={i * 7 + 3} tod={tod} />)}
+      {[[-700, 600], [180, 520], [1150, 610], [2050, 470]].map(([tx, h], i) => <Tipa key={i} x={tx} base={1440} h={h} seed={i * 13 + 5} tod={tod} />)}
       {/* parked cars */}
       {!cordon ? <><Car2006 x={-500} y={1640} c="#9a2f2f" /><Car2006 x={1700} y={1640} c="#3a5a7a" flip /></> : null}
       {cordon ? (
@@ -266,6 +266,53 @@ export const StreetLamps: React.FC<{ tod: TimeOfDay; xs?: number[] }> = ({ tod, 
 );
 
 // ------------------------------------------------------------------- CROSS-SECTION (surface / underground)
+const wavy = (y: number, amp: number, seed: number, x0 = -800, x1 = 1900) => {
+  const pts: string[] = [];
+  for (let k = 0; k <= 36; k++) {
+    const x = x0 + ((x1 - x0) * k) / 36;
+    const yy = y + Math.sin(k * 0.55 + seed) * amp + Math.sin(k * 1.7 + seed * 3) * amp * 0.35 + (sr(seed * 11 + k) - 0.5) * amp * 0.4;
+    pts.push(`${x.toFixed(0)},${yy.toFixed(1)}`);
+  }
+  return pts;
+};
+const Stone: React.FC<{ x: number; y: number; r: number; seed: number; c: string }> = ({ x, y, r, seed, c }) => {
+  const n = 6 + Math.floor(sr(seed) * 3);
+  const d = Array.from({ length: n }, (_, k) => { const a = (k / n) * Math.PI * 2; const rr = r * (0.7 + sr(seed + k) * 0.45); return `${(x + Math.cos(a) * rr * 1.3).toFixed(1)},${(y + Math.sin(a) * rr).toFixed(1)}`; });
+  return <g><polygon points={d.join(' ')} fill={c} stroke="#2a1c14" strokeWidth={3} /><path d={`M${x - r * 0.5},${y - r * 0.4} q${r * 0.4},${-r * 0.3} ${r * 0.8},0`} stroke="#ffffff" strokeOpacity={0.18} strokeWidth={4} fill="none" /></g>;
+};
+/** Organic soil: wavy strata bands, stones, tree roots reaching down, buried services with clamps. */
+export const Underground: React.FC<{ f: number }> = ({ f }) => {
+  const bands = [[946, 0, '#4d4a4c'], [990, 10, '#7a5a40'], [1110, 22, '#6a4a33'], [1290, 30, '#5a3d2a'], [1520, 34, '#4a3122'], [2140, 40, '#33231a'], [2500, 40, '#21160f']] as const;
+  return (
+    <g>
+      <rect x={-800} y={900} width={2700} height={46} fill="#3a3a40" stroke={INK7} strokeWidth={5} />
+      <rect x={-800} y={940} width={2700} height={2500} fill="#5a3d2a" />
+      {bands.map(([y, amp, c], i) => {
+        const top = wavy(y, amp, i + 2), next = i + 1 < bands.length ? wavy(bands[i + 1][0], bands[i + 1][1], i + 3) : ['1900,3400', '-800,3400'];
+        return <polygon key={i} points={[...top, ...[...next].reverse()].join(' ')} fill={c} />;
+      })}
+      {bands.slice(1).map(([y, amp], i) => <polyline key={`l${i}`} points={wavy(y, amp, i + 3).join(' ')} fill="none" stroke="#2a1c14" strokeWidth={3} opacity={0.5} />)}
+      {Array.from({ length: 46 }, (_, i) => <Stone key={i} x={-760 + sr(i * 3) * 2600} y={1000 + sr(i * 5 + 1) * 2200} r={8 + sr(i + 9) * 26} seed={i * 7} c={['#8a7460', '#6f6052', '#9a8a74', '#5f5248'][i % 4]} />)}
+      {/* tree roots from the street trees */}
+      {[-560, 1520].map((x, k) => (
+        <g key={x} stroke="#3a2618" fill="none" strokeLinecap="round">
+          {Array.from({ length: 7 }, (_, j) => {
+            const dx = (j - 3) * 70 + (sr(j + k * 9) - 0.5) * 40, L = 220 + sr(j + k) * 260;
+            return <path key={j} d={`M${x},946 C${x + dx * 0.3},${1000 + L * 0.3} ${x + dx},${1000 + L * 0.6} ${x + dx * 1.6},${946 + L}`} strokeWidth={14 - j % 3 * 4} />;
+          })}
+        </g>
+      ))}
+      {/* water main + gas line with clamps */}
+      <path d="M-800,1336 C-200,1330 400,1346 1900,1334" stroke="#4a4f56" strokeWidth={26} fill="none" />
+      <path d="M-800,1328 C-200,1322 400,1338 1900,1326" stroke="#8a9098" strokeWidth={4} fill="none" />
+      {[-500, 0, 500, 1000, 1500].map((x) => <rect key={x} x={x - 10} y={1318} width={20} height={36} fill="#2f3338" />)}
+      <circle cx={-200} cy={1140} r={36} fill="#c9a23a" stroke={INK7} strokeWidth={5} /><circle cx={-200} cy={1140} r={18} fill="#2a2c30" />
+      <circle cx={1300} cy={1190} r={44} fill="#5a5f66" stroke={INK7} strokeWidth={5} /><circle cx={1300} cy={1190} r={22} fill="#2a2c30" />
+      {void f}
+    </g>
+  );
+};
+
 /** World: surface line at y=900. Bank & cordon above; strata, pipes and a storm drain below (water flows). */
 export const CrossSection: React.FC<{ f: number; boatX?: number | null; ringO?: number }> = ({ f, boatX, ringO = 1 }) => {
   const on = Math.floor(f / 6) % 2 === 0;
@@ -298,15 +345,7 @@ export const CrossSection: React.FC<{ f: number; boatX?: number | null; ringO?: 
         <ellipse cx={540} cy={900} rx={520} ry={70} fill="none" stroke="#f2d22a" strokeWidth={12} strokeDasharray="40 26" />
         {[90, 260, 820, 990].map((x) => <rect key={x} x={x - 6} y={790} width={12} height={110} fill="#d9dce0" />)}
       </g>
-      {/* ground + strata */}
-      <rect x={-800} y={900} width={2700} height={46} fill="#3a3a40" stroke={INK7} strokeWidth={5} />
-      <rect x={-800} y={946} width={2700} height={2400} fill="url(#cs_earth)" />
-      {[1040, 1240, 1520, 2300].map((y, i) => <path key={y} d={`M-800,${y} C-300,${y - 30} 300,${y + 30} 900,${y} C1400,${y - 24} 1700,${y + 20} 1900,${y}`} stroke={['#7a583e', '#5a3f2c', '#3a281c', '#2a1c14'][i]} strokeWidth={22} fill="none" opacity={0.8} />)}
-      {Array.from({ length: 70 }, (_, i) => <ellipse key={i} cx={-760 + sr(i) * 2600} cy={980 + sr(i + 5) * 2000} rx={10 + sr(i + 2) * 20} ry={7 + sr(i + 3) * 12} fill="#8a6a50" opacity={0.35} />)}
-      {/* utility pipes */}
-      <circle cx={-200} cy={1120} r={36} fill="#5a5f66" stroke={INK7} strokeWidth={5} /><circle cx={-200} cy={1120} r={18} fill="#2a2c30" />
-      <circle cx={1300} cy={1180} r={44} fill="#5a5f66" stroke={INK7} strokeWidth={5} /><circle cx={1300} cy={1180} r={22} fill="#2a2c30" />
-      <path d="M-800,1340 L1900,1340" stroke="#4a4f56" strokeWidth={24} /><path d="M-800,1334 L1900,1334" stroke="#7a8088" strokeWidth={4} />
+      <Underground f={f} />
       {/* storm drain (longitudinal section) */}
       <rect x={-800} y={1760} width={2700} height={320} fill="#2a2e34" stroke={INK7} strokeWidth={8} />
       <rect x={-800} y={1780} width={2700} height={280} fill="#1a1d22" />
@@ -320,6 +359,7 @@ export const CrossSection: React.FC<{ f: number; boatX?: number | null; ringO?: 
           <path d="M-90,-30 C-40,-36 40,-36 90,-30" fill="none" stroke="#c9c9b4" strokeWidth={3} opacity={0.6} />
         </g>
       ) : null}
+      {Array.from({ length: 2 }, (_, r) => Array.from({ length: 40 }, (_, c) => <rect key={`${r}-${c}`} x={-800 + c * 70 + (r % 2) * 35} y={1764 + r * 26} width={66} height={22} fill="#3a3530" stroke="#25201c" strokeWidth={2} />))}
       <rect x={-800} y={1760} width={2700} height={320} fill="#000" opacity={0.25} />
       {/* faint light falling from the curb inlet */}
       <path d="M1180,946 L1260,946 L1300,1760 L1140,1760 Z" fill="#ffd08a" opacity={0.08} />

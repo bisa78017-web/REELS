@@ -183,3 +183,12 @@ Reglas V7 aprendidas:
 - El parallax del FG (depth 1.58) desplaza bordes de mobiliario al inclinar la cámara: si un objetivo debe quedar visible (reloj de A10), ponerlo en el MISMO plano que su marco.
 - Plano QA rápido: composición `Ep06QA` (frame k = plano k en un frame local) + `scripts/render_stills.mjs` → 35 stills en ~20 s.
 - Rendimiento CPU 4 núcleos: ~2.2 fps a 1080×1920 (episodio de 161 s ≈ 36 min).
+
+### 9.1 Segunda pasada artística (Ep06) — técnicas reutilizables (`src/videos/ep06_banco_rio/ScenesPass2.tsx`)
+- **Perspectiva de un punto** (`HallPerspective`): techo/paredes/suelo como polígonos hacia un VP; ventanas, mostrador y mobiliario proyectados → aprovecha el vertical (puerta arriba, personajes enmarcando abajo).
+- **Dolly 3D real** (A02v2): proyectar `P(x,y,z) = VP + (x,y)/(z - camZ)` y animar `camZ` → paralaje auténtico (lo cercano crece más rápido). **Recorte de plano cercano** obligatorio (`z - camZ < 0.75` → no dibujar) o la geometría se deforma en cuñas.
+- **Rack focus**: filtros `feGaussianBlur` con `stdDeviation` animado por frame en dos grupos (primer término vs fondo).
+- **Plano cenital de mesa** (`TopDesk`): veta orgánica, tapete con cuadrícula, escala fotográfica, etiquetas EV, manos enguantadas que colocan objetos (`RestHand` recoloreado + brazo).
+- **Subsuelo orgánico** (`Underground` en `SetsStreetV7`): estratos ondulados (`wavy`), piedras poligonales irregulares, raíces de árboles, servicios con abrazaderas, ladrillo en el desagüe.
+- **Árboles sin clones**: variar altura/semilla por instancia.
+- **Disciplina de efectos**: viñeta global ×0.6 en `Shot`, partículas `Dust` ×0.45; franjas de persiana solo bajo la mesa; un único cono de luz justificado por escena.
