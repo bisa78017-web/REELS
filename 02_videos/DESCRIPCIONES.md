@@ -79,3 +79,47 @@ A eso se le llama el efecto Dunning-Kruger: para saber que no sabes algo, primer
 - **Fuentes:** Justin Kruger & David Dunning, *Unskilled and Unaware of It: How Difficulties in Recognizing One's Own Incompetence Lead to Inflated Self-Assessments*, Journal of Personality and Social Psychology (1999); reportes policiales de Pittsburgh (abril de 1995).
 - **Precisión científica:** Percentil 62 vs. Percentil 12 (nunca porcentajes); sin curva viral apócrifa presentada como dato original.
 - **Etiqueta IA:** Narración y gráficos asistidos con IA (marcar casilla de contenido generado/alterado con IA en YouTube/TikTok).
+
+
+---
+
+# Episodio 03 (Documental V4) — María Elena Moyano: Madre Coraje (1958–1992)
+
+- **Video final (renderizar en Claude Cloud tras aprobar visuales):** `out/Ep03MariaElenaMoyano.mp4` (`1080×1920`, `30 fps`, `76.20 s` / `2,286 frames`)
+- **Portada YT Shorts / FB Reels (9:16):** `03_portadas/ep03_maria_elena_portada_9x16.png` (`1080×1920`)
+- **Portada TikTok perfil (3:4):** `03_portadas/ep03_maria_elena_portada_tiktok_3x4.png` (`1080×1440`)
+- **Audio mezclado (voz limpia sin «Tensión,» + banda sonora documental 5 actos + silencio solemne en Escena 16, -14.5 LUFS):** `public/audio/ep03_maria_elena_mix.mp3`
+
+---
+
+### Títulos (Alto impacto y respeto documental para YouTube Shorts, Facebook Reels y TikTok)
+- **Título principal:** `Desafió un paro armado con una Marcha por la Paz: la historia real de María Elena Moyano, Madre Coraje 🇵🇪🕊️`
+- **Título alternativo (corto):** `María Elena Moyano (1958–1992): la mujer de Villa El Salvador que no se arrodilló ante el terror`
+- **Texto de portada:** `MADRE CORAJE · MARÍA ELENA MOYANO (1992)`
+
+### Descripción universal (copiar y pegar en TikTok, YouTube Shorts y Facebook Reels)
+```text
+14 de febrero de 1992. Sendero Luminoso ordena un paro armado en Villa El Salvador y exige que todo el distrito cierre sus puertas. Una mujer de 33 años decide hacer exactamente lo contrario. 🕊️
+
+Se llamaba María Elena Moyano, teniente alcaldesa del distrito. Había llegado a los 12 años al arenal de Villa El Salvador con su madre y hermanos cuando el barrio se levantaba con esteras y esfuerzo colectivo. Impulsó comedores populares, comités del Vaso de Leche y a los 25 años presidía la Federación Popular de Mujeres (FEPOMUVES).
+
+Cuando el terrorismo intentó controlar esas organizaciones —y tras el ataque al centro de acopio que abastecía a 90 comedores—, ella se negó en público y encabezó una Marcha por la Paz con banderas blancas en pleno paro armado.
+
+El 15 de febrero de 1992 fue asesinada por un comando de Sendero Luminoso. Querían que el miedo hablara más fuerte que ella, pero días después una multitud histórica salió a despedirla por las calles de Villa El Salvador.
+
+Hoy el Perú y el mundo la recuerdan con un nombre que nadie le puede quitar: Madre Coraje (1958–1992). 🤍
+
+¿Conocías la historia de María Elena Moyano? Déjale un mensaje en los comentarios 👇
+
+#mariaelenamoyano #madrecoraje #peru #historiadelperu #villaelsalvador #memoriahistorica #documental #derechoshumanos #shorts #reels
+```
+
+### Comentario para fijar (memoria y respeto)
+```text
+En plena amenaza de paro armado salió con banderas blancas a defender los comedores populares y la paz de su barrio. 🕊️ María Elena Moyano (1958–1992), Madre Coraje. ¿De qué otra figura real de Latinoamérica te gustaría que hagamos un documental animado? 👇
+```
+
+### Notas y fuentes históricas verificadas
+- **Fuentes:** Comisión de la Verdad y Reconciliación (CVR, Informe Final); Lugar de la Memoria, la Tolerancia y la Inclusión Social (LUM); Ministerio de Cultura del Perú; Centro de la Mujer Peruana Flora Tristán.
+- **Notas de precisión histórica:** El ataque al centro de acopio de FEPOMUVES (que abastecía a 90 comedores populares) ocurrió el 9 de septiembre de 1991. Las estimaciones del cortejo fúnebre del 17 de febrero de 1992 varían según fuente (archivos LUM registran «más de 10 000 personas»; diversas crónicas periodísticas y publicaciones de derechos humanos estiman cerca de 300 000 asistentes).
+- **Etiqueta IA:** Ilustración animada y narración asistidas con IA (marcar etiqueta de contenido asistido por IA en YouTube/TikTok).

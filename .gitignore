@@ -1,4 +1,4 @@
-﻿node_modules/
+node_modules/
 .DS_Store
 *.log
 out/
@@ -7,3 +7,4 @@ work/
 01_audios/*.wav
 01_audios/*.mp3
 02_videos/*.mp4
+01_audios/*.aac
