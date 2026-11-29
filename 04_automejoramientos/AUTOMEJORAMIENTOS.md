@@ -57,3 +57,10 @@ MEJORAS/REELS/
 - **Pupilas con clamp estricto (`±9px / ±7px`)**: Evita que miradas extremas (`lookX = 4`) fusionen la pupila con el borde negro del ojo o desaparezcan detrás de lentes.
 - **Limpieza quirúrgica de audio**: Transcripción previa con `faster-whisper` detectó y eliminó 3 etiquetas habladas accidentalmente por Google AI Studio (`"Serio,"`, `"Absorbente."`, `"Excitado."`) antes de sincronizar los 2,512 frames exactos (`83.72s`).
 - **Márgenes de seguridad bajo zoom**: Placas, burbujas y títulos calculados para mantener margen interno incluso en el pico máximo de zoom de cámara (`1.14x–1.56x`), y placas de escritorio colocadas siempre por encima de la franja `y = 79.5%` de subtítulos.
+
+
+## Episodio 04 — Síndrome de Cotard: Mademoiselle X (Sistema V5 · París 1880)
+- **Motor Psicológico V5 (`src/v5/`):** Evolución hacia narrativa clínica-histórica y metáforas visuales existenciales sin gore (`HollowSilhouetteMetaphorV5`, relojes suspendidos congelados, vapor de respiración translúcido, cadena lógica sobre premisa falsa, ausencia no gráfica).
+- **Ambientación París 1880 (`EnvironmentV5.tsx` + `MaterialsV5.tsx`):** Arquitectura haussmanniana en perspectiva oblicua con techos mansardados, balcones de hierro forjado, adoquines húmedos con reflejos, faroles de gas, carruaje *fiacre*, grabados anatómicos de época, lámparas de aceite con claroscuro real y folio editorial *Archives de Neurologie · 1882*.
+- **Actuación Contenida (`RigV5.tsx`):** Parpadeo ultra-lento (`blinkMod = 190`) y párpados serenos en Mademoiselle X para transmitir calma racional inquietante; perfiles reales y planos sobre el hombro rompiendo frontalidad; cuerpo completo en primer plano (`behindFurniture={false}`) para que nunca queden torsos flotantes sobre muebles.
+- **Audio O(N) Instantáneo (`tools/mix_ep04_audio.py`):** Sidechain ducking vectorizado con `np.cumsum` (<4 s), música de cámara minimalista en 5 actos, tictac de reloj de bolsillo que se detiene en la eternidad y silencio clínico absoluto en la muerte por inanición.

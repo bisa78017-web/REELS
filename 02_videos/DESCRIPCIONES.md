@@ -123,3 +123,44 @@ En plena amenaza de paro armado salió con banderas blancas a defender los comed
 - **Fuentes:** Comisión de la Verdad y Reconciliación (CVR, Informe Final); Lugar de la Memoria, la Tolerancia y la Inclusión Social (LUM); Ministerio de Cultura del Perú; Centro de la Mujer Peruana Flora Tristán.
 - **Notas de precisión histórica:** El ataque al centro de acopio de FEPOMUVES (que abastecía a 90 comedores populares) ocurrió el 9 de septiembre de 1991. Las estimaciones del cortejo fúnebre del 17 de febrero de 1992 varían según fuente (archivos LUM registran «más de 10 000 personas»; diversas crónicas periodísticas y publicaciones de derechos humanos estiman cerca de 300 000 asistentes).
 - **Etiqueta IA:** Ilustración animada y narración asistidas con IA (marcar etiqueta de contenido asistido por IA en YouTube/TikTok).
+
+
+---
+
+# Episodio 04 (Sistema V5) — Síndrome de Cotard: Mademoiselle X (París, 1880)
+
+- **Video final (renderizar en Claude Cloud tras aprobar visuales):** `out/Ep04CotardSyndrome.mp4` (`1080×1920`, `30 fps`, `82.50 s` / `2,475 frames`)
+- **Portada YT Shorts / FB Reels (9:16):** `03_portadas/ep04_cotard_portada_9x16.png` (`1080×1920`)
+- **Portada TikTok perfil (3:4):** `03_portadas/ep04_cotard_portada_tiktok_3x4.png` (`1080×1440`)
+- **Audio mezclado (voz limpia + música de cámara psicológica 5 actos + ambientes XIX + silencio clínico en inanición, -14.5 LUFS):** `public/audio/ep04_cotard_mix.mp3`
+
+---
+
+### Títulos (Alto CTR sobrio e intrigante para YouTube Shorts, Facebook Reels y TikTok)
+- **Título principal:** `«No tengo cerebro ni estómago»: la mujer de 1880 que creía estar MUERTA mientras respiraba 🧠🕯️`
+- **Título alternativo (corto):** `El caso real de Mademoiselle X: así nació el inquietante Síndrome de Cotard (París, 1880)`
+- **Texto de portada:** `SÍNDROME DE COTARD · PARÍS, 1880 · CREÍA ESTAR MUERTA`
+
+### Descripción universal (copiar y pegar en TikTok, YouTube Shorts y Facebook Reels)
+```text
+«No tengo cerebro. Ni nervios, ni pecho, ni estómago, ni intestinos.» Lo dice sin llorar y sin miedo. Como quien lee un informe. 🕯️
+
+París, 1880. El neurólogo francés Jules Cotard tiene delante a una paciente que la historia clínica solo conoce como Mademoiselle X. Afirma ser únicamente piel y huesos, niega el alma y asegura que no necesita comer porque no tiene estómago al que alimentar.
+
+Cotard esperaba encontrar tristeza, pero encontró algo mucho más perturbador: una lógica impecable construida sobre una premisa falsa. Si no hay estómago, no hay hambre. Si no hay cuerpo, no hay forma de morir. Mademoiselle X creía ser eterna… y murió de inanición.
+
+En 1882 Cotard lo llamó «delirio de negaciones». En 1897, otro médico francés, Jules Séglas, le dio el nombre que conocemos hoy: Síndrome de Cotard — la convicción de estar muerto, o de no existir, mientras sigues respirando. 🧠
+
+¿Qué te parece más inquietante de este caso: la creencia inicial o lo coherente que era su razonamiento? Te leo abajo 👇
+
+#psicologia #sindromedecotard #neurologia #historiareal #curiosidades #mente #casosclinicos #paris1880 #shorts #reels
+```
+
+### Comentario para fijar (debate y retención)
+```text
+Lo más escalofriante del caso de Mademoiselle X no era el pánico, sino la calma absoluta con la que razonaba sobre una premisa falsa. 🕯️ ¿Habías escuchado antes del Síndrome de Cotard? 👇
+```
+
+### Referencias históricas clínicas verificadas
+- **Fuentes:** Dr. Jules Cotard, *Du délire hypochondriaque dans une forme grave de la mélancolie anxieuse* (París, 1880) y *Du délire des négations*, *Archives de Neurologie* (1882); Dr. Jules Séglas, *Le délire des négations: sémiologie et diagnostic* (París, 1897).
+- **Etiqueta IA:** Ilustración animada y narración asistidas con IA (marcar casilla correspondiente en YouTube/TikTok).

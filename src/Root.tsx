@@ -10,10 +10,29 @@ import { EP02_FPS, EP02_TOTAL_FRAMES } from './videos/ep02_dunning_kruger/words'
 import { QAValidationV2 } from './videos/ep03_maria_elena/QAValidationV2';
 import { MariaElenaVideo } from './videos/ep03_maria_elena/MariaElenaVideo';
 import { EP03_FPS, EP03_TOTAL_FRAMES } from './videos/ep03_maria_elena/words';
+import { QAValidation10 } from './videos/ep04_cotard/QAValidation10';
+import { CotardVideo } from './videos/ep04_cotard/CotardVideo';
+import { EP04_FPS, EP04_TOTAL_FRAMES } from './videos/ep04_cotard/words';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="Ep04CotardSyndrome"
+        component={CotardVideo}
+        durationInFrames={EP04_TOTAL_FRAMES}
+        fps={EP04_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Ep04QA10"
+        component={QAValidation10}
+        durationInFrames={10}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="Ep03MariaElenaMoyano"
         component={MariaElenaVideo}
