@@ -4,9 +4,10 @@ import React from 'react';
 import { AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame } from 'remotion';
 import { DocumentarySubtitles } from '../../v4/DocumentarySubtitles';
 import { EP06_SUBTITLES, EP06_TOTAL_FRAMES } from './words';
-import { A03, A04, A05, A06, A07, A08, A09, A10, A11, A12 } from './ScenesAct1';
-import { A13, A14, A16, A17, A18, A19, A20, A21, A22, A23, A24 } from './ScenesAct2';
-import { A26, A27, A28, A30, A31, A32, A33, A34, A35 } from './ScenesAct3';
+import { A03, A04, A05, A06, A07, A08, A10, A11, A12 } from './ScenesAct1';
+import { A13, A14, A17, A18, A20, A21, A22, A24 } from './ScenesAct2';
+import { A26, A27, A28, A30, A32, A33, A34, A35 } from './ScenesAct3';
+import { A09v3 as A09, A16v3 as A16, A19v3 as A19, A23v3 as A23, A31v3 as A31 } from './ScenesPass3';
 import { A01v2 as A01, A02v2 as A02, A15v2 as A15, A25v2 as A25, A29v2 as A29 } from './ScenesPass2';
 import { sec, Trans, TransIn } from './ShotKit';
 

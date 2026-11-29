@@ -1,6 +1,11 @@
 # HANDOFF — SHADO CLIPS V7 · Ep06 "Banco Río" (art test)
 
-## SEGUNDA PASADA ARTÍSTICA (en curso, esperando validación)
+## LOTE 2 (A09, A16, A19, A23, A31) — HECHO, esperando aprobación para RENDER FINAL
+- `ScenesPass3.tsx` (A09v3 contraplano/grúa, A16v3 contrapicado+reflejo, A19v3 túnel flotante, A23v3 aéreo, A31v3 curiosos→rejilla), conectado en `Ep06BancoRio.tsx`.
+- Comparativa: `out/pass3/Ep06_lote2_antes_despues.jpg` · Preview: `out/pass3/Ep06_lote2_preview.mp4`.
+- Siguiente acción exacta tras aprobación: `npx remotion render Ep06BancoRio out/Ep06BancoRio_v2.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --concurrency=4 --browser-executable=/opt/pw-browsers/chromium_headless_shell` (~40-60 min) + ffprobe + hoja de contacto.
+
+## SEGUNDA PASADA ARTÍSTICA (aprobada)
 - Planos rehechos (ScenesPass2.tsx, ya conectados en Ep06BancoRio.tsx): A01v2, A02v2, A15v2, A25v2, A29v2. A04/A19/A21 mejorados vía `Underground`. Árboles variados. Viñeta ×0.6 y Dust ×0.45 globales.
 - QA: composición `Ep06QA2`. Comparativa: `out/pass2/Ep06_antes_despues.jpg`. Preview: `out/pass2/Ep06_pass2_preview.mp4` (tramos 0-182, 430-585, 1733-1892, 3146-3330).
 - NO se re-renderizó el episodio completo (esperar aprobación). Siguiente: si aprueba, siguiente lote de escenas débiles (candidatas: A09, A16, A19, A23, A31) y luego render completo (~36 min+).

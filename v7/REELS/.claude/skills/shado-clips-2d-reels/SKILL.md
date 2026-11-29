@@ -192,3 +192,10 @@ Reglas V7 aprendidas:
 - **Subsuelo orgánico** (`Underground` en `SetsStreetV7`): estratos ondulados (`wavy`), piedras poligonales irregulares, raíces de árboles, servicios con abrazaderas, ladrillo en el desagüe.
 - **Árboles sin clones**: variar altura/semilla por instancia.
 - **Disciplina de efectos**: viñeta global ×0.6 en `Shot`, partículas `Dust` ×0.45; franjas de persiana solo bajo la mesa; un único cono de luz justificado por escena.
+
+### 9.2 Lote 2 (Ep06) — un recurso distinto por plano (`ScenesPass3.tsx`)
+- **Contraplano con grúa** (A09v3): hombros de los jueces como siluetas desenfocadas en FG enmarcando al testigo; la grúa baja hasta su altura de ojos. No poner barras horizontales en FG a la altura de la cara.
+- **Contrapicado a través de la cinta** (A16v3) + **asfalto mojado**: reflejo = mismo personaje con `scale(1,-1)` alrededor de la línea de suelo, opacidad 0.2 y DOF. Actuación: radio a la boca (IK de mano), `hipShift` oscilante (transferencia de peso), rim del color de la baliza.
+- **Túnel en perspectiva + cámara flotante** (A19v3): anillos de arco proyectados `VP + (x,y)/z` dibujados de lejos a cerca, agua con plano cercano hasta z≈0.3 (si no, queda negro abajo), objeto que se aleja (`z` crece), cámara con `rot` alternado. La única luz es la rejilla de la calle.
+- **Plano aéreo** (A23v3): tejados a cuatro aguas (`Roof`: 4 caras con valores según la luz), piscinas, copas `Canopy` vistas desde arriba, charcos de luz de farolas; dron con `rot` progresivo (banqueo).
+- **Inclinación de los curiosos a la rejilla** (A31v3): siluetas de espaldas (`sil`) a escala ≤0.48 dejando libre el objetivo; el tilt baja de lo que todos miran a lo que nadie vio.
