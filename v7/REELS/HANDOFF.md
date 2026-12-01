@@ -1,6 +1,6 @@
 # HANDOFF — SHADO CLIPS
 
-## Ep08 · El virus que detuvo al mundo (V9.1) — PRODUCCIÓN COMPLETA · RENDER EN CURSO
+## ✅ Ep08 · El virus que detuvo al mundo (V9.1) — FINAL ENTREGADO (out/Ep08Virus.mp4: 1080×1920, 30 fps, 6953 fr, 231.77 s, H.264 + AAC, -14.9 LUFS, 0 errores, 0 negros, 0 silencios; render 18 min)
 - Composición `Ep08Virus` (54 planos, 6953 fr): `src/videos/ep08_virus/Ep08Virus.tsx`, escenas `Scenes08A/B/C.tsx`, kit `Kit08.tsx`.
 - Sets: `src/v9/RoomsV9.tsx`, `ExteriorsV9.tsx`, `SetsV9.tsx`, `MicroV9.tsx`, kit `KitV9.tsx` (skill §11.1). Galería QA: `GalleryV9`.
 - Subtítulos: `tools/make_ep08_subs.py` (628/633 palabras alineadas). Mezcla: `tools/mix_ep08_audio.py` → `public/audio/ep08_virus_mix.mp3`.
