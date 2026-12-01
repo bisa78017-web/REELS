@@ -7,6 +7,7 @@ import { Ep06TestFramesV7 } from './videos/ep06_banco_rio/Ep06TestFramesV7';
 import { Ep06QA, QA_SHOTS } from './videos/ep06_banco_rio/Ep06QA';
 import { Ep06QA2, QA2 } from './videos/ep06_banco_rio/Ep06QA2';
 import { Ep07Validation, Ep07Preview } from './videos/ep07_tham_luang/ValidationV8';
+import { Ep07ValB } from './videos/ep07_tham_luang/ValidationV8b';
 import { Ep06BancoRio } from './videos/ep06_banco_rio/Ep06BancoRio';
 import { EP06_TOTAL_FRAMES } from './videos/ep06_banco_rio/words';
 
@@ -34,6 +35,7 @@ export const RemotionRoot: React.FC = () => {
       {/* V7 art test (Ep06 Banco Río): frame 0 = close-up under the desk, frame 1 = wide with husband + employee */}
       <Composition id="Ep06TestV7" component={Ep06TestFramesV7} durationInFrames={2} fps={30} width={1080} height={1920} />
       <Composition id="Ep07Validation" component={Ep07Validation} durationInFrames={4} fps={30} width={1080} height={1920} />
+      <Composition id="Ep07ValB" component={Ep07ValB} durationInFrames={2} fps={30} width={1080} height={1920} />
       <Composition id="Ep07Preview" component={Ep07Preview} durationInFrames={300} fps={30} width={1080} height={1920} />
       <Composition id="Ep06QA2" component={Ep06QA2} durationInFrames={QA2.length} fps={30} width={1080} height={1920} />
       <Composition id="Ep06QA" component={Ep06QA} durationInFrames={QA_SHOTS.length} fps={30} width={1080} height={1920} />
