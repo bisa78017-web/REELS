@@ -7,7 +7,7 @@ import { INK7, P2, TP, Tube } from './GeometryV7';
 
 export type Lit = 'near' | 'far';
 export type Expr = 'worried' | 'calmConcern' | 'downcast' | 'neutral' | 'startled' | 'moved' | 'listen' | 'resolve';
-export type HairStyle = 'wrap' | 'hood' | 'curly' | 'mariaWavy' | 'husbandGrey' | 'employeeShort' | 'bun' | 'bob' | 'cap' | 'buzz' | 'spiky' | 'helmet';
+export type HairStyle = 'quiff' | 'wrap' | 'hood' | 'curly' | 'mariaWavy' | 'husbandGrey' | 'employeeShort' | 'bun' | 'bob' | 'cap' | 'buzz' | 'spiky' | 'helmet';
 
 export interface Look7 {
   skin: string; skinShade: string; skinDeep: string; skinLight: string; blush: string; lip: string;
@@ -15,6 +15,7 @@ export interface Look7 {
   glasses?: boolean; mustache?: boolean; earring?: boolean;
   mask?: string; shield?: boolean; // V9: surgical/cloth mask colour, clear face shield
   beard?: string; // V10: short trimmed beard colour (jaw + chin, mouth left clear)
+  browK?: number; // V10: brow thickness multiplier (1 = default)
 }
 
 export const MARIA: Look7 = {
@@ -86,6 +87,17 @@ const Brow: React.FC<{ x0: number; y0: number; x1: number; y1: number; arch: num
 
 const Hair: React.FC<{ L: Look7; part: 'back' | 'front'; lit: Lit; id: string }> = ({ L, part, lit, id }) => {
   const sheenNear = lit === 'near';
+  if (L.hair === 'quiff') {
+    // V10: short tapered sides, longer top brushed up and back (forehead tuft), clean hairline
+    if (part === 'back') return <g><path d="M-160,-40 C-190,-170 -110,-268 20,-272 C150,-272 214,-180 196,-50 C190,-20 176,-6 160,-10 L-150,-10 C-160,-14 -164,-24 -160,-40 Z" fill={L.hairBase} stroke={INK7} strokeWidth={6} strokeLinejoin="round" />{void id}</g>;
+    const d = 'M-150,-40 C-158,-120 -140,-196 -80,-244 C-40,-290 40,-316 110,-300 C170,-286 206,-236 204,-160 C202,-120 196,-90 186,-60 C176,-110 160,-140 140,-150 C120,-170 96,-182 60,-184 C10,-186 -40,-176 -80,-160 C-110,-146 -132,-110 -138,-70 Z';
+    return <g>
+      <path d={d} fill={L.hairBase} stroke={INK7} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M-120,-150 C-80,-230 0,-280 100,-286 M-90,-120 C-50,-190 30,-240 130,-250 M-40,-178 C10,-230 80,-262 160,-240" fill="none" stroke={L.hairShade} strokeWidth={5} strokeLinecap="round" opacity={0.85} />
+      <path d="M-60,-250 C0,-290 70,-300 120,-290" fill="none" stroke={L.hairLight} strokeWidth={8} strokeLinecap="round" opacity={sheenNear ? 0.7 : 0.3} />
+      <path d="M-150,-40 C-156,-10 -152,20 -140,40 M186,-60 C190,-30 186,0 176,24" fill="none" stroke={L.hairShade} strokeWidth={14} strokeLinecap="round" opacity={0.85} />
+    </g>;
+  }
   if (L.hair === 'wrap') {
     // V10: Caribbean headwrap (tèt mare): wrapped fabric volume, folds, knot on top, patterned band
     if (part === 'back') return <g><path d="M-176,-40 C-210,-190 -100,-320 30,-322 C170,-322 240,-200 208,-40 C196,10 160,30 140,20 L-150,20 C-170,10 -182,-10 -176,-40 Z" fill={L.hairBase} stroke={INK7} strokeWidth={6} strokeLinejoin="round" />{void id}</g>;
@@ -394,8 +406,8 @@ export const Head7: React.FC<{
       <Eye id={`${id}_eF`} cx={-88} cy={-10} w={46} h={42} look={[look[0] * 0.8, look[1]]} lid={lid} L={L} far />
       <Eye id={`${id}_eN`} cx={42} cy={-12} w={72} h={48} look={look} lid={lid} L={L} />
       {/* brows */}
-      <Brow x0={-52} y0={bIn + 2} x1={-122} y1={bOut + 6} arch={6} th={9} c={browC} />
-      <Brow x0={2} y0={bIn} x1={86} y1={bOut} arch={8} th={11} c={browC} />
+      <Brow x0={-52} y0={bIn + 2} x1={-122} y1={bOut + 6} arch={6} th={9 * (L.browK ?? 1)} c={browC} />
+      <Brow x0={2} y0={bIn} x1={86} y1={bOut} arch={8} th={11 * (L.browK ?? 1)} c={browC} />
       {expr !== 'downcast' ? <path d={`M-30,${bIn + 2} C-26,${bIn + 14} -24,${bIn + 22} -22,${bIn + 30}`} fill="none" stroke={L.skinDeep} strokeWidth={3} strokeLinecap="round" opacity={0.6} /> : null}
       {/* mouth */}
       {L.mustache ? null : <path d="M-62,122 C-44,132 -20,134 -2,126 C-14,140 -46,142 -62,122 Z" fill={L.lip} opacity={0.55} />}

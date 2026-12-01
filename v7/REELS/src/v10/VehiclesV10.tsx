@@ -18,13 +18,14 @@ export const Helicopter: React.FC<{ x: number; y: number; s?: number; body?: str
         <path d="M-420,-10 L600,-10 C640,-10 660,-24 668,-44" fill="none" {...ink} stroke="#2a2c30" strokeWidth={22} />
         {[-260, 360].map((sx) => <path key={sx} d={`M${sx},-10 L${sx + 40},-150`} {...ink} stroke="#2a2c30" strokeWidth={18} />)}
         {/* tail boom + fin + tail rotor */}
-        <path d="M700,-380 L1640,-330 L1650,-300 L700,-250 Z" fill={body} {...ink} strokeWidth={5} />
-        <path d="M700,-262 L1650,-300 L1648,-292 L700,-250 Z" fill={shade} />
-        <path d="M1560,-330 L1700,-560 L1760,-560 L1700,-300 Z" fill={body} {...ink} strokeWidth={5} />
-        <path d="M1500,-300 L1460,-240 L1560,-240 L1580,-300 Z" fill={shade} {...ink} strokeWidth={4} />
+        <path d="M690,-430 C900,-420 1300,-388 1640,-372 L1660,-340 C1300,-328 900,-300 690,-250 Z" fill={body} {...ink} strokeWidth={5} />
+        <path d="M690,-280 C900,-300 1300,-326 1660,-340 L1656,-334 C1300,-318 900,-290 690,-250 Z" fill={shade} />
+        <path d="M1560,-370 C1600,-460 1660,-560 1720,-600 L1770,-596 C1740,-520 1720,-420 1700,-340 Z" fill={body} {...ink} strokeWidth={5} />
+        <path d="M1060,-350 L960,-300 L1200,-300 L1230,-352 Z" fill={shade} {...ink} strokeWidth={4} />
         <g transform="translate(1735,-470)">{spin > 0.3 ? <circle r={110} fill="#c8ccd0" opacity={0.28} /> : <path d={`M${Math.cos(rotor * 3) * 110},${Math.sin(rotor * 3) * 110} L${-Math.cos(rotor * 3) * 110},${-Math.sin(rotor * 3) * 110}`} stroke="#1c1c20" strokeWidth={14} />}<circle r={14} fill="#3a3c44" {...ink} strokeWidth={3} /></g>
         {/* fuselage */}
-        <path d="M-520,-250 C-540,-360 -440,-470 -260,-500 L560,-520 C680,-520 760,-460 760,-360 L760,-200 C760,-170 740,-150 700,-150 L-360,-150 C-460,-150 -510,-190 -520,-250 Z" fill={body} {...ink} strokeWidth={6} />
+        <path d="M-560,-240 C-590,-340 -520,-460 -330,-500 C-200,-520 0,-522 560,-522 C690,-520 770,-462 770,-360 L770,-210 C770,-170 740,-150 700,-150 L-380,-150 C-470,-150 -540,-180 -560,-240 Z" fill={body} {...ink} strokeWidth={6} />
+        <path d="M-540,-250 C-560,-200 -520,-160 -440,-158 L-330,-158 L-340,-250 Z" fill="#2a3a48" {...ink} strokeWidth={4} /><path d="M-520,-232 C-520,-200 -490,-178 -450,-176" fill="none" stroke="#9fc4d8" strokeWidth={6} opacity={0.6} />
         <path d="M-500,-220 C-470,-170 -420,-150 -360,-150 L700,-150 C740,-150 760,-170 760,-200 L760,-240 L-510,-240 Z" fill={shade} opacity={0.85} />
         <path d="M-430,-430 C-300,-480 200,-500 600,-500" fill="none" stroke={light} strokeWidth={10} opacity={0.8} />
         {/* cockpit glazing */}

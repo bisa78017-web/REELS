@@ -100,7 +100,7 @@ export const StandingPerson: React.FC<{
   // feet: V9 legs are near-straight when standing; weight on one leg relaxes the other knee (contrapposto)
   const w = st.weight ?? Math.max(-1, Math.min(1, (st.hipShift ?? 0) / 14));
   const foot = (side: number): P2 => {
-    if (!walking) { const relax = Math.max(0, -side * w); return [side * 46 * BW + hipX * 0.25 - side * relax * 10, -relax * 10]; }
+    if (!walking) { const relax = Math.max(0, -side * w); return [side * 46 * BW + hipX * 0.7 - side * relax * 6 + relax * hipX * 0.2, -relax * 6]; }
     const q = ph + (side > 0 ? Math.PI : 0);
     return [side * 22 + facing * stride * Math.sin(q), -Math.max(0, Math.cos(q)) * 34];
   };

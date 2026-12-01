@@ -105,6 +105,14 @@ const Hangar: React.FC = () => {
       <g transform="translate(1180,1650)"><circle r={70} fill="#e8b020" stroke={INK7} strokeWidth={5} /><circle r={30} fill="#2a2c30" /><path d="M0,0 C80,120 -40,200 60,320" stroke="#1c1c20" strokeWidth={10} fill="none" /></g>
       <g transform="translate(1330,1850)"><rect x={-22} y={-110} width={44} height={110} rx={18} fill="#c8282a" stroke={INK7} strokeWidth={4} /><rect x={-16} y={-130} width={32} height={24} fill="#2a2a2e" /></g>
       <g transform="translate(960,1500) scale(0.7)">{[0, 1, 2].map((k) => <rect key={k} x={-200} y={-120 - k * 120} width={400} height={14} fill="#5a5e66" stroke={INK7} strokeWidth={2} />)}<path d="M-200,0 L-200,-380 M200,0 L200,-380" stroke="#5a5e66" strokeWidth={12} />{[0, 1, 2].map((k) => Array.from({ length: 5 }, (_, j) => <rect key={`${k}${j}`} x={-180 + j * 76} y={-180 - k * 120} width={60} height={58} fill={['#3a6a3a', '#8a8e96', '#e8e4d8'][(k + j) % 3]} stroke={INK7} strokeWidth={2} />))}</g>
+      {/* V10.1 clutter pass: parts crates, maintenance carts, engine component on a stand, spare tyre, chain hoist, safety boards, floor cables */}
+      {[[-320, 2150, 1], [-200, 2190, 0.9], [-260, 2080, 0.8]].map(([x, y, sc], i) => <g key={`cr${i}`} transform={`translate(${x},${y}) scale(${sc})`}><rect x={-90} y={-120} width={180} height={120} fill="#8a6a42" stroke={INK7} strokeWidth={4} /><path d="M-90,-60 L90,-60 M-30,-120 L-30,0 M30,-120 L30,0" stroke="#6a4e2e" strokeWidth={4} /><rect x={-50} y={-100} width={100} height={26} fill="#e8e4d8" /><text x={0} y={-80} fontSize={18} fontFamily="Arial, sans-serif" textAnchor="middle" fill="#2a2a2a">PARTS</text></g>)}
+      <g transform="translate(1080,2120)"><rect x={-120} y={-180} width={240} height={14} fill="#c83a2a" stroke={INK7} strokeWidth={3} /><rect x={-120} y={-90} width={240} height={14} fill="#c83a2a" stroke={INK7} strokeWidth={3} /><path d="M-110,-166 L-110,-30 M110,-166 L110,-30" stroke="#a82a1e" strokeWidth={10} />{[-110, 110].map((x) => <circle key={x} cx={x} cy={-14} r={16} fill="#1c1c20" />)}{[-80, -30, 20, 70].map((x, k) => <rect key={k} x={x} y={-210 + (k % 2) * 8} width={34} height={30 - (k % 2) * 8} fill={['#8a8e96', '#2a2c30', '#e8b020', '#5a6068'][k]} stroke={INK7} strokeWidth={2} />)}<path d="M-90,-80 l40,-20 l10,14 M30,-80 l30,-24" stroke="#a8acb4" strokeWidth={6} fill="none" /></g>
+      <g transform="translate(-60,1800) scale(0.9)"><path d="M-60,0 L-40,-140 M60,0 L40,-140" stroke="#3a6a9a" strokeWidth={12} /><rect x={-80} y={-150} width={160} height={14} fill="#3a6a9a" /><ellipse cx={0} cy={-200} rx={90} ry={52} fill="#7a7e86" stroke={INK7} strokeWidth={4} /><ellipse cx={-40} cy={-200} rx={26} ry={40} fill="#4a4e56" stroke={INK7} strokeWidth={3} />{Array.from({ length: 6 }, (_, k) => <line key={k} x1={-20 + k * 16} y1={-246} x2={-20 + k * 16} y2={-154} stroke="#5a5e66" strokeWidth={4} />)}<path d="M80,-210 C130,-240 160,-200 140,-160" stroke="#8a8e96" strokeWidth={10} fill="none" /></g>
+      <g transform="translate(1340,2260)"><circle r={90} fill="#1c1c20" stroke={INK7} strokeWidth={4} /><circle r={44} fill="#5a5e66" /><circle r={16} fill="#2a2c30" /></g>
+      <g><path d="M760,-200 L760,620" stroke="#5a5e66" strokeWidth={6} strokeDasharray="14 8" /><rect x={730} y={620} width={60} height={70} fill="#e8b020" stroke={INK7} strokeWidth={3} /><path d="M760,690 L760,760 q-20,10 0,24" stroke="#5a5e66" strokeWidth={6} fill="none" /></g>
+      {[[-330, 1150, '#2a8a4a'], [-240, 1210, '#e8b020']].map(([x, y, c], i) => <g key={`sb${i}`}><rect x={Number(x)} y={Number(y)} width={70} height={90} fill="#f4f2ec" stroke={INK7} strokeWidth={3} /><rect x={Number(x)} y={Number(y)} width={70} height={22} fill={String(c)} /><path d={`M${Number(x) + 10},${Number(y) + 40} h50 M${Number(x) + 10},${Number(y) + 56} h40 M${Number(x) + 10},${Number(y) + 72} h46`} stroke="#5a5a5a" strokeWidth={3} /></g>)}
+      <path d="M-400,2300 C0,2260 300,2340 560,2290 C800,2240 1100,2330 1500,2280" stroke="#1c1c20" strokeWidth={8} fill="none" opacity={0.7} />
       {/* daylight spilling in from the doors */}
       <polygon points="300,1280 820,1280 1300,2600 -200,2600" fill="#fff8e0" opacity={0.12} />
       <Glow p="hg" x={560} y={1200} rx={500} ry={300} c="#fffbe8" o={0.3} />
@@ -112,7 +120,7 @@ const Hangar: React.FC = () => {
     </g>
   );
 };
-export const HANGAR = registerStatic('ep09_hangar_v1', { b: [-400, -400, 1900, 3000], blur: 12, C: Hangar });
+export const HANGAR = registerStatic('ep09_hangar_v2', { b: [-400, -400, 1900, 3000], blur: 12, C: Hangar });
 
 // ---------------------------------------------------------------- ROOFTOP (Port-au-Prince, foreground layer for night/day shots)
 const Rooftop: React.FC<{ night: boolean }> = ({ night }) => (

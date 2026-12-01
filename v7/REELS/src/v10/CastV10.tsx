@@ -19,7 +19,7 @@ const O = (top: string, topShade: string, topLight: string, inner: string, inner
   ({ top, topShade, topLight, inner, innerShade, bottom, bottomShade: '#16171c', bottomLight: '#4a4c58', shoe: '#1c1c20', shoeShade: '#0a0a0c', ...extra });
 
 /** Nayib Bukele — short dark hair, trimmed full beard, dark suit with open white shirt (institutional look). */
-export const BUKELE: Role = { L: L('latamL', { hair: 'employeeShort', hairBase: '#1a1210', beard: '#1e1612', iris: '#2a1a10' }), O: O('#1c2230', '#10141e', '#3a4458', '#f4f4f0', '#c8ccd0', '#1c2230'), body: { w: 1.02, h: 1.0 } };
+export const BUKELE: Role = { L: L('latamL', { hair: 'quiff', hairBase: '#18110e', hairLight: '#4a3a32', beard: '#1e1612', mustache: true, browK: 1.35, iris: '#2a1a10' }), O: O('#1c2230', '#10141e', '#3a4458', '#f4f4f0', '#c8ccd0', '#1c2230'), body: { w: 1.02, h: 1.0 } };
 /** Wilson Joseph ("Lanmò Sanjou") — only ever shown in partial shadow / silhouette (no glorification). */
 export const WILSON: Role = { L: L('hai2', { hair: 'buzz', hairBase: '#0e0a08', beard: '#0e0a08' }), O: O('#2a2a2e', '#16161a', '#46464e', '#2a2a2e', '#16161a', '#2a2c34'), body: { w: 1.15, h: 1.02 } };
 /** Four Salvadoran Air Force aviation technicians: olive flight coveralls, distinct ages/builds/heights. Names are not shown (not in narration). */
@@ -42,7 +42,7 @@ export const diplomat = (i: number): Role => ({ L: L((['eu', 'hai3', 'latamL'] a
 const CIV_TOP: Array<[string, string, string]> = [['#e8a040', '#b07020', '#f8c870'], ['#3a7ab0', '#22507a', '#6aa0d0'], ['#d8d0c0', '#a8a090', '#f4ece0'], ['#a83a4a', '#782430', '#c86070'], ['#4a8a5a', '#2e5e3a', '#78b088'], ['#f2e8a0', '#c0b470', '#fff8c8'], ['#6a4a8a', '#46305e', '#9a7ab8'], ['#2a2c34', '#16181c', '#4a4c58']];
 export const civilian = (i: number): Role => {
   const female = rr(i * 3 + 1) < 0.5, age = rr(i * 7 + 2), t = CIV_TOP[(i * 5) % CIV_TOP.length], skin = (['hai1', 'hai2', 'hai3'] as const)[i % 3];
-  const hair = female ? ((['wrap', 'bun', 'curly', 'bob'] as const)[i % 4]) : ((['buzz', 'employeeShort', 'cap', 'spiky'] as const)[i % 4]);
+  const hair = female ? ((['wrap', 'bun', 'curly', 'bob'] as const)[i % 4]) : ((['buzz', 'employeeShort', 'quiff', 'spiky'] as const)[i % 4]);
   const look = L(skin, { hair, hairBase: hair === 'wrap' ? ['#c83a3a', '#e8a020', '#2a6ab0', '#3a8a4a'][i % 4] : age > 0.8 ? '#9a928a' : '#0e0a08', hairShade: hair === 'wrap' ? '#4a1a1a' : '#0a0707', hairLight: hair === 'wrap' ? '#f8e8c0' : '#3a2a20', glasses: age > 0.75 && rr(i) < 0.5, beard: !female && rr(i + 5) < 0.3 ? '#0e0a08' : undefined });
   const wear = O(t[0], t[1], t[2], t[0], t[1], female && rr(i + 8) < 0.6 ? t[1] : ['#3a3226', '#2a3448', '#4a4a50', '#5a4a38'][i % 4], female && rr(i + 8) < 0.6 ? { skirt: ['#3a5a8a', '#8a3a3a', '#d8b060', '#4a6a4a'][i % 4], skirtShade: '#1c1c22' } : {});
   return { L: look, O: wear, body: { w: 0.88 + rr(i * 11) * 0.32, h: age < 0.12 ? 0.78 : 0.92 + rr(i * 13) * 0.14 } };
