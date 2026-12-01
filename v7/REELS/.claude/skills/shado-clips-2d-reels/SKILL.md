@@ -242,3 +242,11 @@ Reglas V7 aprendidas:
 - Vaciado de la repisa sin “pop”: cortina `Dark` en forma de seno durante el cambio de `missing`.
 - QA: `Ep07QA` (1 fotograma por plano al 55 %) → hoja 9×6; revisar los planos débiles a 4 en fila antes de seguir.
 - Preview animado: `Ep07Preview20` (rebanadas de planos con su tramo de la mezcla vía `<Audio startFrom>`).
+
+### 10.3 Rendimiento V8 (Ep07): horneado de rocas + render por segmentos — OBLIGATORIO en episodios V8
+- **Perfilado** (`node tools/profile_frames.mjs <Comp> <frames> [tex,rough,blur,grain,lit,refl,night]`, env `REMOTION_PERF`): el coste estaba en `Rock` (feTurbulence de textura 5 octavas + desplazamiento `rough` + decenas de `soft6`) multiplicado ×2–4 por `LightRig` (copia iluminada + reflejo) y el grano a pantalla completa.
+- **Horneado (`src/v8/Bake.ts`, `tools/bake_rocks.mjs`)**: `Rock` calcula una clave hash de sus props (sin `p`/`id`); si está en `src/v8/bakeManifest.ts` dibuja `<image href=bake/<hash>.webp>` (render ×2, alfa, WebP q90). Pasada `REMOTION_BAKE=collect` (3 fotogramas por plano, Rock no dibuja → ~1 min) + horneado en paralelo (~3 min, 86 rocas, 19 MB). Diferencia visual media 0.6/255. Rocas cuyas props cambian por fotograma (nivel del agua animado) caen a render en vivo automáticamente.
+- Grano: tile `bake/grain.png` (feTurbulence `stitchTiles`) como `<pattern>`. Máscara de `LightRig` limitada a la región visible (−600…1700 × −500…2700).
+- Resultado: cueva con LightRig 2.2 → 0.57 s/fotograma (concurrencia 4 en 4 núcleos) ≈ 4×.
+- **Render**: `bash tools/render_segments.sh <Comp> <frames> <mix.mp3> 1200 4` → segmentos mudos reanudables (`out/seg_<Comp>/`, se validan por nº de fotogramas), concat `-c copy`, mux de la mezcla (AAC 192k). Si se cambia una escena: re-hornear (`node tools/bake_rocks.mjs <Comp> auto07`) y borrar solo los segmentos afectados.
+- Usar siempre `--browser-executable=/opt/pw-browsers/chromium_headless_shell` (sin él, la render de Remotion fue ~5× más lenta).

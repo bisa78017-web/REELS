@@ -10,6 +10,7 @@ import { Ep07Validation, Ep07Preview } from './videos/ep07_tham_luang/Validation
 import { Ep07ValB } from './videos/ep07_tham_luang/ValidationV8b';
 import { Ep07ThamLuang, Ep07QA, EP07_SHOTS, Ep07Preview20, PREVIEW_FRAMES } from './videos/ep07_tham_luang/Ep07ThamLuang';
 import { EP07_TOTAL_FRAMES } from './videos/ep07_tham_luang/words';
+import { GrainBake, RockBake } from './v8/BakeComps';
 import { Ep06BancoRio } from './videos/ep06_banco_rio/Ep06BancoRio';
 import { EP06_TOTAL_FRAMES } from './videos/ep06_banco_rio/words';
 
@@ -39,6 +40,10 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Ep07Validation" component={Ep07Validation} durationInFrames={4} fps={30} width={1080} height={1920} />
       <Composition id="Ep07ThamLuang" component={Ep07ThamLuang} durationInFrames={EP07_TOTAL_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Ep07Preview20" component={Ep07Preview20} durationInFrames={PREVIEW_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="RockBake" component={RockBake as React.FC<Record<string, unknown>>} durationInFrames={1} fps={30} width={100} height={100}
+        defaultProps={{ rock: { p: 'rb', id: 'rb', d: 'M0,0 L10,0 L10,10 Z', pal: { base: '#888', dark: '#444', light: '#ccc', wet: '#fff', streak: '#222' }, seed: 1, bbox: [0, 0, 10, 10] }, b: [0, 0, 10, 10] }}
+        calculateMetadata={({ props }) => { const b = (props as { b: number[] }).b; return { width: b[2], height: b[3] }; }} />
+      <Composition id="GrainBake" component={GrainBake} durationInFrames={1} fps={30} width={512} height={512} />
       <Composition id="Ep07QA" component={Ep07QA} durationInFrames={EP07_SHOTS.length} fps={30} width={1080} height={1920} />
       <Composition id="Ep07ValB" component={Ep07ValB} durationInFrames={2} fps={30} width={1080} height={1920} />
       <Composition id="Ep07Preview" component={Ep07Preview} durationInFrames={300} fps={30} width={1080} height={1920} />

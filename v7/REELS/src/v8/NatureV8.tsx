@@ -6,7 +6,9 @@
 // Light: LightRig — hotspot + halo + bounce at each beam TARGET (light lands on surfaces), rim light on
 //        light-facing edges, cast shadows, caustics, restrained volumetrics with drifting droplets.
 import React from 'react';
+import { staticFile } from 'remotion';
 import { INK7 } from '../v7/GeometryV7';
+import { BAKE_MODE, bakedRect, hashStr } from './Bake';
 
 export type Pt = [number, number];
 export const rr = (n: number) => { const x = Math.sin(n * 93.17 + 11.3) * 43758.5453; return x - Math.floor(x); };
@@ -36,6 +38,8 @@ export const KARST: Pal = { base: '#9a8c76', dark: '#4e4436', light: '#cdbf9f', 
 export const CAVE: Pal = { base: '#76685a', dark: '#2c241e', light: '#b8a284', wet: '#dfe9ea', streak: '#1c1612', moss: '#3e4a2a' };
 export const MUD: Pal = { base: '#6e5440', dark: '#3a2a1e', light: '#a2846a', wet: '#d6dcd8', streak: '#2a1e16' };
 
+const PF = (typeof process !== 'undefined' && process.env && process.env.REMOTION_PERF) || '';
+const off = (k: string) => PF.includes(k);
 /** Shared filter/texture defs for a scene prefix. */
 export const NatureDefs: React.FC<{ p: string; f?: number }> = ({ p, f = 0 }) => (
   <defs>
@@ -85,7 +89,20 @@ export const NatureDefs: React.FC<{ p: string; f?: number }> = ({ p, f = 0 }) =>
 
 /** A rock mass rendered like a painting: large lobes with radial light→shadow, bedding ledges (lit lip + cast
  *  shadow below), deep cracks, karst runoff streaks, moss on top faces, wet glints, rim light on the lamp side. */
-export const Rock: React.FC<{
+export type RockProps = {
+  p: string; id: string; d: string; pal: Pal; light?: Pt; strata?: number; seed: number; bbox: [number, number, number, number];
+  moss?: number; streaks?: number; wet?: number; rough?: boolean; outline?: boolean; lobes?: number; ledges?: number; rim?: string;
+};
+/** Rock with bake cache: identical props → one pre-rendered WebP (see tools/bake_rocks.mjs). */
+export const rockKey = (r: RockProps) => { const { p: _p, id: _id, ...rest } = r; void _p; void _id; return hashStr(JSON.stringify(rest)); };
+export const Rock: React.FC<RockProps> = (r) => {
+  const key = rockKey(r);
+  if (BAKE_MODE === 'collect') { console.log('ROCK ' + key + ' ' + JSON.stringify(r)); return null; }
+  const b = bakedRect(key);
+  if (b) return <image href={staticFile(`bake/${key}.webp`)} x={b[0]} y={b[1]} width={b[2]} height={b[3]} preserveAspectRatio="none" />;
+  return <RockLive {...r} />;
+};
+export const RockLive: React.FC<{
   p: string; id: string; d: string; pal: Pal; light?: Pt; strata?: number; seed: number; bbox: [number, number, number, number];
   moss?: number; streaks?: number; wet?: number; rough?: boolean; outline?: boolean; lobes?: number; ledges?: number; rim?: string;
 }> = ({ p, id, d, pal, light = [-0.6, -0.8], strata = -8, seed, bbox, moss = 0, streaks = 0, wet = 0.4, rough = true, outline = true, lobes, ledges, rim }) => {
@@ -104,7 +121,7 @@ export const Rock: React.FC<{
     return s0;
   });
   return (
-    <g filter={rough ? `url(#${p}_rough)` : undefined}>
+    <g filter={rough && !off('rough') ? `url(#${p}_rough)` : undefined}>
       <clipPath id={`${id}_c`}><path d={d} clipRule="evenodd" /></clipPath>
       <linearGradient id={`${id}_lg`} x1={0.5 + lx * 0.5} y1={0.5 + ly * 0.5} x2={0.5 - lx * 0.5} y2={0.5 - ly * 0.5}><stop offset="0" stopColor={pal.light} /><stop offset="0.45" stopColor={pal.base} /><stop offset="1" stopColor={pal.dark} /></linearGradient>
       <path d={d} fill={`url(#${id}_lg)`} fillRule="evenodd" />
@@ -113,13 +130,13 @@ export const Rock: React.FC<{
         {L.map((o, i) => <g key={i}>
           <radialGradient id={`${id}_r${i}`} cx={0.5 + lx * 0.28} cy={0.5 + ly * 0.28} r={0.75}><stop offset="0" stopColor={pal.light} /><stop offset="0.45" stopColor={pal.base} /><stop offset="1" stopColor={pal.dark} /></radialGradient>
           <path d={o.d} fill={`url(#${id}_r${i})`} opacity={0.9} />
-          <path d={o.d} fill="none" stroke={pal.streak} strokeWidth={6} opacity={0.35} transform={`translate(${-lx * 6},${-ly * 6})`} filter={`url(#${p}_soft6)`} />
+          <path d={o.d} fill="none" stroke={pal.streak} strokeWidth={6} opacity={0.35} transform={`translate(${-lx * 6},${-ly * 6})`} filter={off('blur') ? undefined : `url(#${p}_soft6)`} />
         </g>)}
-        <rect x={x0 - 60} y={y0 - 60} width={w + 120} height={h + 120} filter={`url(#${p}_tex)`} style={{ mixBlendMode: 'multiply' }} opacity={0.8} />
-        <rect x={x0 - 60} y={y0 - 60} width={w + 120} height={h + 120} filter={`url(#${p}_tex2)`} style={{ mixBlendMode: 'multiply' }} opacity={0.35} />
+        {off('tex') ? null : <rect x={x0 - 60} y={y0 - 60} width={w + 120} height={h + 120} filter={`url(#${p}_tex)`} style={{ mixBlendMode: 'multiply' }} opacity={0.8} />}
+        {off('tex') ? null : <rect x={x0 - 60} y={y0 - 60} width={w + 120} height={h + 120} filter={`url(#${p}_tex2)`} style={{ mixBlendMode: 'multiply' }} opacity={0.35} />}
         {/* bedding ledges: soft cast shadow under, lit lip on top */}
         {ledgeLines.map((l, i) => <g key={`l${i}`}>
-          <path d={l} stroke={pal.dark} strokeWidth={34} fill="none" opacity={0.55} transform="translate(0,20)" filter={`url(#${p}_soft6)`} />
+          <path d={l} stroke={pal.dark} strokeWidth={34} fill="none" opacity={0.55} transform="translate(0,20)" filter={off('blur') ? undefined : `url(#${p}_soft6)`} />
           <path d={l} stroke={pal.streak} strokeWidth={5} fill="none" opacity={0.7} />
           <path d={l} stroke={pal.light} strokeWidth={4} fill="none" opacity={0.55} transform="translate(0,-5)" />
         </g>)}
@@ -133,7 +150,7 @@ export const Rock: React.FC<{
         {/* karst runoff streaks */}
         {Array.from({ length: streaks }, (_, i) => {
           const x = x0 + rr(seed + i * 2.9) * w, y = y0 + rr(seed + i * 5.3) * h * 0.6, Ls = 80 + rr(seed + i) * h * 0.6, wd = 8 + rr(seed + i * 7) * 26;
-          return <path key={`s${i}`} d={`M${x - wd / 2},${y} C${x - wd / 3},${y + Ls * 0.5} ${x - wd / 4},${y + Ls * 0.8} ${x},${y + Ls} C${x + wd / 4},${y + Ls * 0.8} ${x + wd / 3},${y + Ls * 0.5} ${x + wd / 2},${y} Z`} fill={pal.streak} opacity={0.16 + rr(seed + i * 3) * 0.2} filter={`url(#${p}_soft6)`} />;
+          return <path key={`s${i}`} d={`M${x - wd / 2},${y} C${x - wd / 3},${y + Ls * 0.5} ${x - wd / 4},${y + Ls * 0.8} ${x},${y + Ls} C${x + wd / 4},${y + Ls * 0.8} ${x + wd / 3},${y + Ls * 0.5} ${x + wd / 2},${y} Z`} fill={pal.streak} opacity={0.16 + rr(seed + i * 3) * 0.2} filter={off('blur') ? undefined : `url(#${p}_soft6)`} />;
         })}
         {/* moss only on the upper (rain-fed) faces of some lobes, patchy */}
         {moss > 0 ? L.filter((o, i) => i % 2 === 0 && o.cy < y0 + h * 0.75).map((o, i) => <path key={`m${i}`} d={o.d} fill={pal.moss ?? '#4f6a34'} opacity={moss * 0.55} transform={`translate(${o.cx * 0.3},${o.cy * 0.3 - o.R * 0.45}) scale(0.7)`} filter={`url(#${p}_mossTex)`} />) : null}
@@ -324,8 +341,8 @@ export const LightRig: React.FC<{
         </filter>
         <filter id={`${p}_mb`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26" /></filter>
         <filter id={`${p}_exp`} colorInterpolationFilters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.45" intercept="0.02" /><feFuncG type="linear" slope="1.38" intercept="0.02" /><feFuncB type="linear" slope="1.25" intercept="0.01" /></feComponentTransfer></filter>
-        <mask id={`${p}_lm`} maskUnits="userSpaceOnUse" x={-2000} y={-2000} width={5000} height={6000}>
-          <rect x={-2000} y={-2000} width={5000} height={6000} fill={`rgb(${v},${v},${v})`} />
+        <mask id={`${p}_lm`} maskUnits="userSpaceOnUse" x={-600} y={-500} width={2300} height={3200}>
+          <rect x={-600} y={-500} width={2300} height={3200} fill={`rgb(${v},${v},${v})`} />
           <g filter={`url(#${p}_mb)`}>
             {geo.map((b, i) => <g key={i}>
               <radialGradient id={`${p}_hs${i}`}><stop offset="0" stopColor="#fff" stopOpacity={b.I} /><stop offset="0.5" stopColor="#fff" stopOpacity={b.I * 0.7} /><stop offset="1" stopColor="#fff" stopOpacity={0} /></radialGradient>
@@ -338,14 +355,14 @@ export const LightRig: React.FC<{
           </g>
         </mask>
       </defs>
-      <g filter={`url(#${p}_night)`}>{scene}</g>
-      <g mask={`url(#${p}_lm)`}>
+      <g filter={off('night') ? undefined : `url(#${p}_night)`}>{scene}</g>
+      {off('lit') ? null : <g mask={`url(#${p}_lm)`}>
         <g filter={`url(#${p}_exp)`}>{scene}</g>
         {/* warm/cool key push where the light is strongest (overexposure near hotspots) */}
         {geo.map((b, i) => <ellipse key={i} cx={b.tx} cy={b.ty} rx={b.spotR * 1.3} ry={b.spotR * 1.1} fill={b.warm ? '#ffd9a0' : '#fff1d6'} opacity={0.32 * b.I} style={{ mixBlendMode: 'soft-light' }} filter={`url(#${p}_soft)`} />)}
         {litExtras}
-      </g>
-      {reflect ? (
+      </g>}
+      {reflect && !off('refl') ? (
         <g>
           <clipPath id={`${p}_rc`}><path d={reflect.clip} /></clipPath>
           <g clipPath={`url(#${p}_rc)`} opacity={reflect.o ?? 0.5}>

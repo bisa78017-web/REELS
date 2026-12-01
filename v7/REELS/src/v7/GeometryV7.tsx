@@ -3,6 +3,9 @@
 // tapered, anatomical silhouette instead of a stroked line. Shadow bands are computed from the light
 // direction, so form shadows stay coherent with the scene's key light.
 import React from 'react';
+import { BAKED as __BAKED } from '../v8/bakeManifest';
+const GRAIN_BAKED = !(typeof process !== 'undefined' && process.env && process.env.REMOTION_BAKE) && !!__BAKED.grain;
+import { staticFile } from 'remotion';
 
 export type P2 = [number, number];
 export type TP = [number, number, number]; // x, y, radius
@@ -133,6 +136,8 @@ export const DefsV7: React.FC<{ p: string }> = ({ p }) => (
 );
 
 /** Full-frame matte grain overlay (subtle, keeps the illustrated print feel). */
-export const MatteGrain: React.FC<{ p: string; o?: number }> = ({ p, o = 0.1 }) => (
-  <rect x={-300} y={-300} width={1680} height={2520} filter={`url(#${p}_grain)`} fill="#fff" opacity={o} style={{ mixBlendMode: 'overlay' }} />
+export const MatteGrain: React.FC<{ p: string; o?: number }> = ({ p, o = 0.1 }) => (GRAIN_BAKED
+  ? <g><pattern id={`${p}_gpat`} patternUnits="userSpaceOnUse" width={512} height={512}><image href={staticFile('bake/grain.png')} width={512} height={512} /></pattern>
+    <rect x={-300} y={-300} width={1680} height={2520} fill={`url(#${p}_gpat)`} opacity={o} style={{ mixBlendMode: 'overlay' }} /></g>
+  : <rect x={-300} y={-300} width={1680} height={2520} filter={`url(#${p}_grain)`} fill="#fff" opacity={o} style={{ mixBlendMode: 'overlay' }} />
 );

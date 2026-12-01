@@ -1,12 +1,14 @@
 # HANDOFF — SHADO CLIPS
 
-## Ep07 · Tham Luang — PRODUCCIÓN COMPLETA (V8.2 aprobado) — ESPERANDO APROBACIÓN PARA RENDER FINAL
+## Ep07 · Tham Luang — APROBADO · RENDER FINAL (optimizado, por segmentos)
 - Composición: `Ep07ThamLuang` (`src/videos/ep07_tham_luang/Ep07ThamLuang.tsx`), 51 planos (`EP07_SHOTS`), 7021 fr (234.0 s).
 - Escenas: `Scenes07A.tsx` (S01–S21), `Scenes07B.tsx` (S22–S39), `Scenes07C.tsx` (S40–S51); kit `Kit07.tsx`; sets `src/v8/SetsV8.tsx` (skill §10.2).
 - Subtítulos: `tools/make_ep07_subs.py` → `words.ts` (guion aprobado alineado a Whisper + anclas manuales 79–86 s).
 - Audio: `python3 -I tools/mix_ep07_audio.py` → `public/audio/ep07_tham_luang_mix.mp3` (-14.5 LUFS, narración intacta).
 - QA: `Ep07QA` → `out/ep07_qa/` + hoja `out/Ep07_hoja_contacto.jpg`. Preview: `Ep07Preview20` → `out/Ep07Preview20.mp4`.
-- Siguiente acción: esperar aprobación → `bash render_cloud.sh Ep07ThamLuang` (~2 h) + ffprobe/blackdetect/silencedetect + hoja de contacto.
+- Optimización (skill §10.3): rocas horneadas (`tools/bake_rocks.mjs` → `public/bake/*.webp` + `src/v8/bakeManifest.ts`), grano en tile, máscara LightRig acotada → ~4× más rápido.
+- Render: `bash tools/render_segments.sh Ep07ThamLuang 7021 public/audio/ep07_tham_luang_mix.mp3 1200 4` (checkpoints en `out/seg_Ep07ThamLuang/`; relanzar el mismo comando reanuda).
+- Entregables: `out/Ep07ThamLuang.mp4`, `out/Ep07_hoja_contacto.jpg`.
 
 ## Ep07 · Tham Luang (V8.0) — primera validación (reemplazada por V8.2)
 - Audio definitivo: `public/audio/ep07_tham_luang.wav` (234.01 s → 7020 frames). Transcripción: `work/ep07/ep07_words.json` + `work/ep07/transcript.txt` (sin etiquetas TTS leídas; Whisper escribe “Tam Luang” → corregir a “Tham Luang” en subtítulos).

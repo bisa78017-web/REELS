@@ -2,7 +2,7 @@
 
 Este repositorio pertenece al estudio **SHADO CLIPS** de Reels/Shorts/TikTok virales en **2D y 2.5D** (Remotion + SVG + Parallax real en 3 capas), consolidado a lo largo de los episodios `Ep01`–`Ep06`.
 
-**Motor vigente: V7** (`src/v7/*` — rig orgánico con luz coherente, IK, parpadeo/respiración/habla, sets V7) sobre la profundidad V6 y `Camera2D`. Episodio de referencia: `src/videos/ep06_banco_rio/` (composición `Ep06BancoRio`, QA `Ep06QA`/`Ep06QA2`). Estado y siguiente acción: **`HANDOFF.md`**.
+**Motor vigente: V8** (`src/v8/*` — escenarios naturales pintados, `LightRig`, sets parametrizados, horneado de rocas; episodio de referencia `src/videos/ep07_tham_luang/`, composición `Ep07ThamLuang`) sobre el **V7** (`src/v7/*` — rig orgánico con luz coherente, IK, parpadeo/respiración/habla, sets V7) sobre la profundidad V6 y `Camera2D`. Episodio de referencia: `src/videos/ep06_banco_rio/` (composición `Ep06BancoRio`, QA `Ep06QA`/`Ep06QA2`). Estado y siguiente acción: **`HANDOFF.md`**.
 
 ## 1. Skill Maestra Unificada
 Toda la arquitectura de motores (`Camera2D`, `RigV2`–`RigV6`, `DepthStageV6`, `EnvironmentsV6`, `CrowdEngineV1`, `DocumentarySubtitles`), el pipeline de audio/Whisper, las reglas de cámara narrativa, el protocolo de Visual QA y el historial completo de correcciones viven en una sola skill:
@@ -26,3 +26,4 @@ Cuando el usuario pida **solo renderizar** un episodio ya aprobado:
 3. QA: composición de 1 still por plano + `scripts/render_stills.mjs` (en la nube: `CHROME_EXE=/opt/pw-browsers/chromium_headless_shell`).
 4. Mezcla: `tools/mix_epXX_audio.py` (score sintetizado, ambientes por plano, ducking cumsum, -14.5 LUFS).
 5. Render: `bash render_cloud.sh <CompositionId>` + ffprobe + hoja de contacto.
+6. **V8 (obligatorio antes del render)**: `node tools/bake_rocks.mjs <Comp> auto07` (horneado de rocas) y `bash tools/render_segments.sh <Comp> <frames> public/audio/<mix>.mp3 1200 4` (render reanudable por segmentos). Detalle: skill §10.3.
