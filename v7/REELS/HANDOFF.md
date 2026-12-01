@@ -1,6 +1,6 @@
 # HANDOFF — SHADO CLIPS
 
-## Ep09 · Bukele y la crisis de Haití (V10.1) — DESARROLLO COMPLETO · ESPERANDO APROBACIÓN PARA RENDER FINAL
+## ✅ Ep09 · Bukele y la crisis de Haití (V10.1) — FINAL ENTREGADO (out/Ep09Bukele.mp4: 1080×1920, 30 fps, 6429 fr, 214.3 s, H.264 + AAC, -14.8 LUFS, 0 errores, 0 negros, 0 silencios; render 17 min)
 - Composición `Ep09Bukele` (47 planos, 6429 fr): `src/videos/ep09_bukele/Ep09Bukele.tsx`, escenas `Scenes09A/B/C.tsx`, kit `Kit09.tsx` (XPost, PhoneCloseUp, MapRoute, RimSil, InfoCard).
 - V10: `src/v10/` (CastV10, HaitiV10, SetsV10, SetsV10b, VehiclesV10). Skill §12 y §12.1.
 - Audio: `public/audio/ep09_bukele_clean.wav` (etiqueta "Intrigued" silenciada, autorizado) → mezcla `tools/mix_ep09_audio.py` → `public/audio/ep09_bukele_mix.mp3`.
