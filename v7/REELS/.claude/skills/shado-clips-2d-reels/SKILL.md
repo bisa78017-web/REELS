@@ -250,3 +250,15 @@ Reglas V7 aprendidas:
 - Resultado: cueva con LightRig 2.2 → 0.57 s/fotograma (concurrencia 4 en 4 núcleos) ≈ 4×.
 - **Render**: `bash tools/render_segments.sh <Comp> <frames> <mix.mp3> 1200 4` → segmentos mudos reanudables (`out/seg_<Comp>/`, se validan por nº de fotogramas), concat `-c copy`, mux de la mezcla (AAC 192k). Si se cambia una escena: re-hornear (`node tools/bake_rocks.mjs <Comp> auto07`) y borrar solo los segmentos afectados.
 - Usar siempre `--browser-executable=/opt/pw-browsers/chromium_headless_shell` (sin él, la render de Remotion fue ~5× más lenta).
+
+## 11. Motor V9 (Ep08 · El virus que detuvo al mundo) — anatomía corregida + capas estáticas horneadas
+- **Cuello anclado al torso (`NeckV9`, `RigV7.tsx`)**: el cuello ya no pertenece a la cabeza (`Head7 noNeck`). Su parte superior sigue la mandíbula (`headToBody` aplica traslación + inclinación + flip + escala de la cabeza) y su base vive dentro del escote, así que no se sale de la camisa al rotar. Lleva sombra lateral y sombra bajo la mandíbula. `CollarV9` (banda de cuello + sombra de contacto) se dibuja DESPUÉS del torso. Se aplica en `StandingPerson` y `SeatedPerson`.
+- **Manos (`Hand7`)**: orientadas por el ángulo del antebrazo. Las poses cerradas (`relax`, `hold`, `fist`) son UNA silueta de manopla con nudillos y pliegues; con dedos sueltos parecían garras. `open` y `point` llevan dedos separados. Se controlan con `st.gestL/gestR` y `Pose7.gestL/gestR`.
+- **Piernas**: longitudes 188/180 frente a una cadera a 392 → de pie quedan casi rectas (sin rodillas flexionadas permanentes). `st.weight` (o `hipShift`) hace de contrapposto: la pierna libre se relaja y levanta el talón.
+- **Actuación**: `st.chest` (rotación del tronco sobre la cadera: inclinarse, girarse, reaccionar), `st.shrug` (subir los hombros) y contrarrotación automática del tronco al caminar.
+- **Pelo `curly`**: silueta de rizos con tinta solo en el borde exterior.
+- **Capas estáticas (`src/v9/StaticV9.tsx`)**: `registerStatic(key, {b, C})` + `<Static k/>`. `tools/bake_rocks.mjs` las detecta en la pasada `collect` y las hornea a `public/bake/st_<key>.webp`, igual que las rocas. Si cambia el arte, cambiar el sufijo `_vN` de la clave. Composición `StaticBake`.
+- **Mundo micro (`MicroV9.tsx`)**: `Virion` = envoltura + trímeros de espiga en esfera de Fibonacci rotada en 3D + proteínas M/E. Siempre con el rótulo "SARS-CoV-2" (virus); "COVID-19" es la enfermedad. Fondo horneado.
+- **Sets humanos (`SetsV9.tsx`)**: `HospitalCorridor` (perspectiva de un punto, letrero 眼科 con fuente WenQuanYi), `EmptyCity` (semáforos ámbar parpadeando, pájaros, bolsa rodando), `Lab` (laboratorio con luz de ventana). Reparto V9: `LI`, `KARIKO`, `NURSE`, `PATIENT`, `COAT()`.
+- **Transición de escala `Iris`** (ValidationV9): el plano micro se cierra en un círculo que se reabre sobre la pantalla del móvil del siguiente plano.
+- **Rendimiento medido**: preview de 310 fotogramas en 44 s con bundling incluido (≈13 fps; Tham Luang iba a ≈1.7 fps).

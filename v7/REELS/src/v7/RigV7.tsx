@@ -7,7 +7,7 @@ import { INK7, P2, TP, Tube } from './GeometryV7';
 
 export type Lit = 'near' | 'far';
 export type Expr = 'worried' | 'calmConcern' | 'downcast' | 'neutral' | 'startled' | 'moved' | 'listen' | 'resolve';
-export type HairStyle = 'mariaWavy' | 'husbandGrey' | 'employeeShort' | 'bun' | 'bob' | 'cap' | 'buzz' | 'spiky' | 'helmet';
+export type HairStyle = 'curly' | 'mariaWavy' | 'husbandGrey' | 'employeeShort' | 'bun' | 'bob' | 'cap' | 'buzz' | 'spiky' | 'helmet';
 
 export interface Look7 {
   skin: string; skinShade: string; skinDeep: string; skinLight: string; blush: string; lip: string;
@@ -84,6 +84,23 @@ const Brow: React.FC<{ x0: number; y0: number; x1: number; y1: number; arch: num
 
 const Hair: React.FC<{ L: Look7; part: 'back' | 'front'; lit: Lit; id: string }> = ({ L, part, lit, id }) => {
   const sheenNear = lit === 'near';
+  if (L.hair === 'curly') {
+    // V9: short curly hair — silhouette from overlapping curls (ink only on the outer edge), curl swirls inside
+    const ring = (n: number, rx: number, ry: number, a0: number, a1: number, r0: number, cy: number): Array<[number, number, number]> =>
+      Array.from({ length: n }, (_, i) => { const a = a0 + ((a1 - a0) * i) / (n - 1); return [16 + Math.cos(a) * rx, cy + Math.sin(a) * ry, r0 + ((i * 37) % 11)]; });
+    const C = part === 'back'
+      ? [...ring(13, 168, 222, Math.PI * 0.84, Math.PI * 2.16, 44, -60), [16, -140, 108] as [number, number, number], [-56, -110, 90] as [number, number, number], [88, -110, 90] as [number, number, number]]
+      : [...ring(9, 146, 56, Math.PI * 1.05, Math.PI * 1.95, 32, -160), ...ring(6, 112, 60, Math.PI * 1.15, Math.PI * 1.85, 36, -205)];
+    return (
+      <g>
+        {C.map(([x, y, r], i) => <circle key={`o${i}`} cx={x} cy={y} r={r + 5.5} fill={INK7} />)}
+        {C.map(([x, y, r], i) => <circle key={`b${i}`} cx={x} cy={y} r={r} fill={L.hairBase} />)}
+        {C.map(([x, y, r], i) => <path key={`s${i}`} d={`M${x - r * 0.5},${y + r * 0.1} C${x - r * 0.4},${y + r * 0.6} ${x + r * 0.5},${y + r * 0.55} ${x + r * 0.55},${y}`} fill="none" stroke={L.hairShade} strokeWidth={4} strokeLinecap="round" opacity={0.8} />)}
+        {C.filter((_, i) => i % 2 === 0).map(([x, y, r], i) => <path key={`l${i}`} d={`M${x - r * 0.45},${y - r * 0.35} C${x - r * 0.2},${y - r * 0.6} ${x + r * 0.2},${y - r * 0.6} ${x + r * 0.35},${y - r * 0.4}`} fill="none" stroke={L.hairLight} strokeWidth={4} strokeLinecap="round" opacity={sheenNear ? 0.75 : 0.35} />)}
+        {void id}
+      </g>
+    );
+  }
   if (L.hair === 'mariaWavy') {
     if (part === 'back') {
       const d = 'M-150,-150 C-190,-100 -196,-30 -184,30 C-176,70 -198,100 -192,140 C-188,180 -168,200 -178,236 C-184,262 -170,286 -146,290 C-126,292 -112,278 -104,262 C-96,278 -80,284 -64,278 C-56,272 -52,262 -50,254 L118,254 C126,274 146,290 170,286 C196,282 214,264 208,238 C226,222 232,198 222,176 C238,150 240,116 226,90 C242,48 238,-40 214,-110 C186,-200 120,-246 30,-248 C-50,-250 -120,-216 -150,-150 Z';
@@ -286,8 +303,8 @@ const Hair: React.FC<{ L: Look7; part: 'back' | 'front'; lit: Lit; id: string }>
 
 export const Head7: React.FC<{
   id: string; L: Look7; expr: Expr; look?: P2; lit: Lit; flip?: boolean; neck?: string; neckShade?: string; layer?: 'back' | 'front' | 'all';
-  blink?: number; talk?: number; wet?: boolean;
-}> = ({ id, L, expr, look = [-6, 0], lit, flip, neck, neckShade, layer = 'all', blink = 0, talk = 0, wet }) => {
+  blink?: number; talk?: number; wet?: boolean; noNeck?: boolean;
+}> = ({ id, L, expr, look = [-6, 0], lit, flip, neck, neckShade, layer = 'all', blink = 0, talk = 0, wet, noNeck }) => {
   const showBack = layer !== 'front', showFront = layer !== 'back';
   const shadow = lit === 'near' ? SHADOW_NEAR_LIT : SHADOW_FAR_LIT;
   const baseLid = ({ downcast: 0.42, calmConcern: 0.18, neutral: 0.1, startled: 0, moved: 0.22, listen: 0.06, resolve: 0.2, worried: 0.04 } as Record<Expr, number>)[expr];
@@ -307,8 +324,8 @@ export const Head7: React.FC<{
     <g transform={`${flip ? 'scale(-1,1) ' : ''}scale(1.03,0.97)`}>
       <clipPath id={`${id}_face`}><path d={FACE} /></clipPath>
       {showBack ? <Hair L={L} part="back" lit={lit} id={id} /> : null}
-      {showBack ? <>
-      {/* neck */}
+      {showBack && !noNeck ? <>
+      {/* neck (legacy: head-attached; bodies now use NeckV9 anchored to the torso) */}
       <path d="M-58,120 C-56,190 -66,236 -82,276 L104,276 C90,232 84,190 90,110 Z" fill={neck ?? L.skin} />
       <path d={lit === 'near' ? 'M-58,120 C-56,190 -66,236 -82,276 L10,276 C0,230 -10,200 -16,160 Z' : 'M30,150 C40,200 60,240 104,276 L104,110 Z'} fill={neckShade ?? L.skinShade} opacity={0.85} />
       <path d="M-60,150 C-20,196 50,196 94,150 L94,110 L-60,110 Z" fill={L.skinDeep} opacity={0.55} />
@@ -448,6 +465,7 @@ export interface Pose7 {
   headAt: P2; headTilt: number; lean?: number;
   hands: 'clasp' | 'kneeRest' | 'hang' | 'none' | 'free';
   armRBehind?: boolean; // right arm passes behind (around a partner)
+  gestL?: HandPose; gestR?: HandPose;
 }
 
 export const SeatedPerson: React.FC<{
@@ -470,8 +488,9 @@ export const SeatedPerson: React.FC<{
       <ellipse cx={0} cy={6} rx={230} ry={34} fill="#120c10" opacity={0.42} />
       <ellipse cx={-light[0] * 60} cy={10} rx={300} ry={46} fill="#120c10" opacity={0.16} />
       <g transform={`translate(${p.headAt[0]},${p.headAt[1]}) rotate(${p.headTilt}) scale(0.9)`}>
-        <Head7 id={id} L={L} expr={expr} look={look} lit={lit} flip={headFlip} layer="back" />
+        <Head7 id={id} L={L} expr={expr} look={look} lit={lit} flip={headFlip} layer="back" noNeck />
       </g>
+      <NeckV9 id={id} L={L} headAt={p.headAt} tilt={p.headTilt} flip={headFlip} cx={cxT} topY={topY} shadeX={light[0] < 0 ? 1 : -1} />
       {/* upper arms first: the torso's shoulder line overlaps their root */}
       <Tube pts={[[p.shL[0] + 10, p.shL[1] + 26, 38], [(p.shL[0] + p.elL[0]) / 2, (p.shL[1] + p.elL[1]) / 2 + 12, 35], [p.elL[0], p.elL[1], 30]]} fill={O.top} shade={O.topShade} light={O.topLight} L={light} sw={sw} />
       {p.armRBehind ? null : <Tube pts={[[p.shR[0] - 10, p.shR[1] + 26, 38], [(p.shR[0] + p.elR[0]) / 2, (p.shR[1] + p.elR[1]) / 2 + 12, 35], [p.elR[0], p.elR[1], 30]]} fill={O.top} shade={O.topShade} light={O.topLight} L={light} sw={sw} />}
@@ -499,14 +518,12 @@ export const SeatedPerson: React.FC<{
         ) : null}
       </g>
       <path d={torso} fill="none" stroke={INK7} strokeWidth={sw} strokeLinejoin="round" />
+      <CollarV9 O={O} cx={cxT} topY={topY} />
       {afterTorso}
       {/* face + front hair over the neckline */}
       <g transform={`translate(${p.headAt[0]},${p.headAt[1]}) rotate(${p.headTilt}) scale(0.9)`}>
-        <Head7 id={id} L={L} expr={expr} look={look} lit={lit} flip={headFlip} layer="front" blink={blink} talk={talk} wet={wet} />
+        <Head7 id={id} L={L} expr={expr} look={look} lit={lit} flip={headFlip} layer="front" blink={blink} talk={talk} wet={wet} noNeck />
       </g>
-      {/* collar over the neck base */}
-      {/* blouse neckline edge */}
-      <path d={`M${cxT - 62},${topY - 58} C${cxT - 40},${topY - 20} ${cxT + 40},${topY - 20} ${cxT + 62},${topY - 58}`} fill="none" stroke={O.innerShade} strokeWidth={9} opacity={0.6} />
       {/* thighs then shins (shins are nearest to camera) */}
       <Tube pts={thigh(p.hipL, p.kneeL)} fill={O.bottom} shade={O.bottomShade} light={O.bottomLight} L={light} sw={sw} />
       <Tube pts={thigh(p.hipR, p.kneeR)} fill={O.bottom} shade={O.bottomShade} light={O.bottomLight} L={light} sw={sw} />
@@ -523,10 +540,85 @@ export const SeatedPerson: React.FC<{
       {p.hands === 'hang' ? <ClaspedHands x={(p.wrL[0] + p.wrR[0]) / 2} y={(p.wrL[1] + p.wrR[1]) / 2 + 30} rot={84} s={0.95} {...skinHand} /> : null}
       {p.hands === 'kneeRest' ? <RestHand x={p.wrL[0]} y={p.wrL[1] + 6} rot={-20} {...skinHand} /> : null}
       {p.hands === 'free' ? <>
-        <RestHand x={p.wrL[0]} y={p.wrL[1]} rot={(Math.atan2(p.wrL[1] - p.elL[1], p.wrL[0] - p.elL[0]) * 180) / Math.PI - 90} s={0.78} {...skinHand} />
-        <RestHand x={p.wrR[0]} y={p.wrR[1]} rot={(Math.atan2(p.wrR[1] - p.elR[1], p.wrR[0] - p.elR[0]) * 180) / Math.PI - 90} s={0.78} {...skinHand} />
+        <Hand7 x={p.wrL[0]} y={p.wrL[1] - 6} rot={(Math.atan2(p.wrL[1] - p.elL[1], p.wrL[0] - p.elL[0]) * 180) / Math.PI - 90} s={1.05} c={L.skin} sh={L.skinShade} lt={L.skinLight} pose={p.gestL ?? 'relax'} flip />
+        <Hand7 x={p.wrR[0]} y={p.wrR[1] - 6} rot={(Math.atan2(p.wrR[1] - p.elR[1], p.wrR[0] - p.elR[0]) * 180) / Math.PI - 90} s={1.05} c={L.skin} sh={L.skinShade} lt={L.skinLight} pose={p.gestR ?? 'relax'} />
       </> : null}
       {front}
+    </g>
+  );
+};
+
+// ================================================================== V9 anatomy: torso-anchored neck + collar, organic hands
+/** Head-local point → body space for a head drawn with translate(headAt) rotate(tilt) scale(0.9) + Head7's own flip/scale. */
+export const headToBody = (headAt: P2, tilt: number, flip: boolean | undefined, x: number, y: number): P2 => {
+  const hx = (flip ? -1 : 1) * 1.03 * x * 0.9, hy = 0.97 * y * 0.9, a = (tilt * Math.PI) / 180;
+  return [headAt[0] + Math.cos(a) * hx - Math.sin(a) * hy, headAt[1] + Math.sin(a) * hx + Math.cos(a) * hy];
+};
+/** Neck anchored to the collar (never rotates out of the shirt): top follows the jaw, base sits inside the neckline.
+ *  Includes side shade (away from the light) and a soft shadow under the jaw. Draw BEFORE the torso. */
+export const NeckV9: React.FC<{ id: string; L: Look7; headAt: P2; tilt: number; flip?: boolean; cx: number; topY: number; shadeX: number }> = ({ id, L, headAt, tilt, flip, cx, topY, shadeX }) => {
+  let a = headToBody(headAt, tilt, flip, -54, 128), b = headToBody(headAt, tilt, flip, 86, 120);
+  if (a[0] > b[0]) [a, b] = [b, a];
+  const chin = headToBody(headAt, tilt, flip, 14, 150), top = headToBody(headAt, tilt, flip, 14, 60);
+  const my = (Math.min(a[1], b[1]) + topY) / 2;
+  const d = `M${a[0]},${a[1]} C${a[0] - 2},${my} ${cx - 58},${topY - 46} ${cx - 70},${topY - 4} L${cx + 70},${topY - 4} C${cx + 58},${topY - 46} ${b[0] + 2},${my} ${b[0]},${b[1]} Q${top[0]},${top[1]} ${a[0]},${a[1]} Z`;
+  const mx = (a[0] + b[0]) / 2;
+  return (
+    <g>
+      <clipPath id={`${id}_nk`}><path d={d} /></clipPath>
+      <path d={d} fill={L.skin} />
+      <g clipPath={`url(#${id}_nk)`}>
+        <path d={`M${mx + shadeX * 6},${top[1]} C${mx + shadeX * 20},${my} ${mx + shadeX * 10},${topY - 30} ${mx + shadeX * 30},${topY} L${mx + shadeX * 200},${topY} L${mx + shadeX * 200},${top[1]} Z`} fill={L.skinShade} opacity={0.78} />
+        <ellipse cx={chin[0]} cy={chin[1] + 4} rx={92} ry={44} fill={L.skinDeep} opacity={0.5} transform={`rotate(${tilt},${chin[0]},${chin[1]})`} />
+        <ellipse cx={chin[0]} cy={chin[1] - 6} rx={70} ry={26} fill={L.skinDeep} opacity={0.35} transform={`rotate(${tilt},${chin[0]},${chin[1]})`} />
+      </g>
+      <path d={`M${a[0]},${a[1]} C${a[0] - 2},${my} ${cx - 58},${topY - 46} ${cx - 70},${topY - 4} M${b[0]},${b[1]} C${b[0] + 2},${my} ${cx + 58},${topY - 46} ${cx + 70},${topY - 4}`} fill="none" stroke={INK7} strokeWidth={5.5} strokeLinecap="round" />
+    </g>
+  );
+};
+/** Shirt collar band hugging the neck base (draw AFTER the torso): rib band + contact shadow on the neck. */
+export const CollarV9: React.FC<{ O: Outfit7; cx: number; topY: number; vneck?: boolean }> = ({ O, cx, topY }) => {
+  const A = `M${cx - 64},${topY - 58} C${cx - 42},${topY - 18} ${cx + 42},${topY - 18} ${cx + 64},${topY - 58}`;
+  const band = `${A} L${cx + 76},${topY - 52} C${cx + 50},${topY - 2} ${cx - 50},${topY - 2} ${cx - 76},${topY - 52} Z`;
+  return (
+    <g>
+      <path d={`M${cx - 60},${topY - 64} C${cx - 40},${topY - 26} ${cx + 40},${topY - 26} ${cx + 60},${topY - 64}`} fill="none" stroke="#000" strokeOpacity={0.22} strokeWidth={10} strokeLinecap="round" />
+      <path d={band} fill={O.topShade} />
+      <path d={`M${cx - 70},${topY - 52} C${cx - 46},${topY - 8} ${cx + 46},${topY - 8} ${cx + 70},${topY - 52}`} fill="none" stroke={O.topLight} strokeWidth={3} opacity={0.6} />
+      <path d={band} fill="none" stroke={INK7} strokeWidth={4.5} strokeLinejoin="round" />
+    </g>
+  );
+};
+export type HandPose = 'relax' | 'open' | 'point' | 'fist' | 'hold';
+/** Organic hand: palm + 4 fingers + thumb, oriented along the forearm (rot = forearm direction, deg, 0 = down). */
+export const Hand7: React.FC<{ x: number; y: number; rot: number; s?: number; c: string; sh: string; lt?: string; pose?: HandPose; flip?: boolean; f?: number }> = ({ x, y, rot, s = 1, c, sh, lt, pose = 'relax', flip }) => {
+  const ink = { stroke: INK7, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
+  const thumbA = pose === 'open' ? -40 : pose === 'point' ? -20 : pose === 'fist' || pose === 'hold' ? 24 : -10;
+  // closed shapes (relax / hold / fist): one mitten silhouette with finger bumps + separation creases → reads as a hand, never as claws
+  if (pose === 'relax' || pose === 'hold' || pose === 'fist') {
+    const len = pose === 'relax' ? 34 : pose === 'hold' ? 18 : 10, curl = pose === 'relax' ? 6 : 12;
+    const tipY = 40 + len;
+    const d = `M-27,0 C-29,-8 25,-10 27,0 C29,16 29,${tipY - 18} 27,${tipY - 8} C26,${tipY + 2} 18,${tipY + 4} 14,${tipY - 2} C11,${tipY + 6} 2,${tipY + 7} -1,${tipY} C-4,${tipY + 7} -13,${tipY + 6} -15,${tipY - 1} C-19,${tipY + 4} -27,${tipY} -28,${tipY - 10} C-30,${tipY - 24} -30,14 -27,0 Z`;
+    return (
+      <g transform={`translate(${x},${y}) rotate(${rot}) scale(${(flip ? -1 : 1) * s},${s})`}>
+        <path d={d} fill={c} />
+        <path d={`M-28,${tipY - 16} C-14,${tipY - 6} 14,${tipY - 6} 28,${tipY - 16} L27,${tipY - 8} C26,${tipY + 2} 18,${tipY + 4} 14,${tipY - 2} C11,${tipY + 6} 2,${tipY + 7} -1,${tipY} C-4,${tipY + 7} -13,${tipY + 6} -15,${tipY - 1} C-19,${tipY + 4} -27,${tipY} -28,${tipY - 10} Z`} fill={sh} opacity={0.7} />
+        {[-15, -1, 14].map((fx) => <path key={fx} d={`M${fx},${tipY - 2} L${fx + curl * 0.1},${tipY - 16 - len * 0.25}`} fill="none" {...ink} stroke={sh} strokeWidth={3} />)}
+        {pose !== 'relax' ? <path d={`M-22,${tipY - 14} C-8,${tipY - 20} 8,${tipY - 20} 22,${tipY - 14}`} stroke={sh} strokeWidth={3} fill="none" /> : null}
+        {lt ? <path d="M-16,6 C-6,2 8,2 16,6" fill="none" stroke={lt} strokeWidth={4} strokeLinecap="round" opacity={0.7} /> : null}
+        <path d={d} fill="none" {...ink} strokeWidth={4.2} />
+        <g transform={`translate(25,14) rotate(${thumbA})`}><path d="M-7,-2 C-9,12 -8,24 -2,30 C4,34 9,28 8,20 C8,10 8,2 6,-4 Z" fill={c} {...ink} strokeWidth={3.6} /></g>
+      </g>
+    );
+  }
+  const F = pose === 'open' ? [[-20, 42, -12], [-7, 48, -4], [7, 46, 4], [20, 38, 12]] : [[-20, 16, 12], [-7, 52, -3], [7, 16, 14], [20, 14, 16]];
+  return (
+    <g transform={`translate(${x},${y}) rotate(${rot}) scale(${(flip ? -1 : 1) * s},${s})`}>
+      {F.map(([fx, len, a], i) => <g key={i} transform={`translate(${fx},34) rotate(${a})`}><rect x={-7.5} y={-6} width={15} height={len + 6} rx={7.5} fill={c} {...ink} strokeWidth={3.6} /></g>)}
+      <path d="M-27,0 C-29,-8 25,-10 27,0 C29,14 29,30 25,40 C14,46 -14,46 -25,40 C-30,28 -30,14 -27,0 Z" fill={c} />
+      <path d="M-26,28 C-12,36 12,36 26,26 C27,32 26,38 25,40 C14,46 -14,46 -25,40 Z" fill={sh} opacity={0.7} />
+      <path d="M-27,0 C-29,-8 25,-10 27,0 C29,14 29,30 25,40 C14,46 -14,46 -25,40 C-30,28 -30,14 -27,0 Z" fill="none" {...ink} strokeWidth={4.2} />
+      <g transform={`translate(25,12) rotate(${thumbA})`}><path d="M-7,-2 C-9,12 -8,26 -2,32 C4,36 9,30 8,22 C8,10 8,2 6,-4 Z" fill={c} {...ink} strokeWidth={3.6} /></g>
     </g>
   );
 };

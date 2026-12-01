@@ -1,5 +1,12 @@
 # HANDOFF — SHADO CLIPS
 
+## Ep08 · El virus que detuvo al mundo (V9) — VALIDACIÓN ENTREGADA · ESPERANDO APROBACIÓN
+- Audio: `public/audio/ep08_virus.wav` (231.76 s → 6953 fr). Whisper: `work/ep08/ep08_words.json` (`tools/transcribe.py`).
+- Guion contrastado (OMS SAGO 27-06-2025; CDC Diamond Princess ≈700/712): sin errores relevantes.
+- Rig V9 (skill §11): `NeckV9`/`CollarV9`, `Hand7`, piernas rectas + contrapposto, `chest`/`shrug`. Prueba: composición `RigTestV9`.
+- Validación: `Ep08ValV9` (4 fotogramas) y `Ep08PreviewV9` (10 s) en `src/videos/ep08_virus/ValidationV9.tsx` → `out/ep08_validacion/`.
+- Siguiente acción tras la aprobación: subtítulos (`make_ep07_subs.py` adaptado), plan de planos, sets restantes (mercado, hospital Huoshenshan, crucero, Bérgamo, aeropuerto, casas/pantallas, UCI, vacunación, Nobel, variantes, OMS), mezcla, QA, horneado y `render_segments.sh`.
+
 ## ✅ Ep07 · Tham Luang — FINAL ENTREGADO (out/Ep07ThamLuang.mp4: 1080×1920, 30 fps, 7021 fr, 234.03 s, H.264 + AAC, -14.8 LUFS, 0 errores, 0 negros, 0 silencios)
 - Composición: `Ep07ThamLuang` (`src/videos/ep07_tham_luang/Ep07ThamLuang.tsx`), 51 planos (`EP07_SHOTS`), 7021 fr (234.0 s).
 - Escenas: `Scenes07A.tsx` (S01–S21), `Scenes07B.tsx` (S22–S39), `Scenes07C.tsx` (S40–S51); kit `Kit07.tsx`; sets `src/v8/SetsV8.tsx` (skill §10.2).

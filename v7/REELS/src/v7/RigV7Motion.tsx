@@ -2,7 +2,7 @@
 // without foot sliding, standing characters, new cast looks and a seated-crowd generator.
 import React from 'react';
 import { INK7, P2, TP, Tube } from './GeometryV7';
-import { Expr, Head7, Lit, Look7, Outfit7, Pose7, Shoe } from './RigV7';
+import { CollarV9, Expr, Hand7, HandPose, Head7, Lit, Look7, NeckV9, Outfit7, Pose7, Shoe } from './RigV7';
 
 // ---------------------------------------------------------------- procedural life
 /** 0..1 lid closure; natural irregular blinks per seed (6-frame blink). */
@@ -74,6 +74,10 @@ export interface Stand7 {
   hipShift?: number;  // weight shift
   lean?: number;      // degrees, whole body
   headTilt?: number;
+  chest?: number;     // V9: upper-body rotation (deg) around the hips — bows, twists, reactions
+  shrug?: number;     // V9: shoulders up (body units)
+  gestL?: HandPose; gestR?: HandPose; // V9: hand shapes
+  weight?: number;    // V9: -1 = weight on left leg, +1 = right (other knee relaxes); default from hipShift
 }
 /** Phase for a walk with no foot sliding. */
 export const walkPhase = (dist: number, stride = 70) => (dist * Math.PI) / (2 * stride);
@@ -88,22 +92,22 @@ export const StandingPerson: React.FC<{
   const b = breathAt(f, seed, walking ? 0.4 : 1);
   const bob = walking ? -Math.abs(Math.cos(ph)) * 10 + 5 : 0;
   const hipY = -392 + bob, hipX = (st.hipShift ?? 0);
-  const shY = -716 + bob - b, cx = hipX * 0.5;
+  const shY = -716 + bob - b - (st.shrug ?? 0), cx = hipX * 0.5;
   const shL: P2 = [cx - 104, shY], shR: P2 = [cx + 104, shY];
   const hipL: P2 = [hipX - 36, hipY], hipR: P2 = [hipX + 36, hipY];
-  // feet
+  // feet: V9 legs are near-straight when standing; weight on one leg relaxes the other knee (contrapposto)
+  const w = st.weight ?? Math.max(-1, Math.min(1, (st.hipShift ?? 0) / 14));
   const foot = (side: number): P2 => {
-    if (!walking) return [side * 44 + hipX * 0.2, 0];
+    if (!walking) { const relax = Math.max(0, -side * w); return [side * 46 + hipX * 0.25 - side * relax * 10, -relax * 10]; }
     const q = ph + (side > 0 ? Math.PI : 0);
     return [side * 22 + facing * stride * Math.sin(q), -Math.max(0, Math.cos(q)) * 34];
   };
   const fL = foot(-1), fR = foot(1);
-  const kneeL = ik2(hipL, [fL[0], fL[1] - 30], 196, 182, facing > 0 ? -1 : 1);
-  const kneeR = ik2(hipR, [fR[0], fR[1] - 30], 196, 182, facing > 0 ? -1 : 1);
-  // arms (swing opposite to legs)
+  const kneeL = ik2(hipL, [fL[0], fL[1] - 26], 188, 180, facing > 0 ? -1 : 1);
+  const kneeR = ik2(hipR, [fR[0], fR[1] - 26], 188, 180, facing > 0 ? -1 : 1);
   const swing = walking ? Math.sin(ph) * stride * 0.55 * facing : 0;
-  const hL: P2 = st.handL ?? [shL[0] - 18 - swing, -404 + bob];
-  const hR: P2 = st.handR ?? [shR[0] + 18 + swing, -404 + bob];
+  const hL: P2 = st.handL ?? [shL[0] - 16 - swing, -410 + bob + (walking ? Math.abs(swing) * 0.2 : 0)];
+  const hR: P2 = st.handR ?? [shR[0] + 16 + swing, -410 + bob + (walking ? Math.abs(swing) * 0.2 : 0)];
   const elL = ik2(shL, hL, 160, 150, 1), elR = ik2(shR, hR, 160, 150, -1);
   const lit: Lit = ((light[0] < 0) !== !!headFlip) ? 'far' : 'near';
   const sw = 5.5;
@@ -113,16 +117,14 @@ export const StandingPerson: React.FC<{
   const legT = (h: P2, k: P2, a: P2): TP[] => [[h[0], h[1], 50], [k[0], k[1], 40], [a[0], a[1] - 26, 30]];
   const armU = (sh: P2, e: P2): TP[] => [[sh[0], sh[1] + 24, 36], [e[0], e[1], 29]];
   const armF = (e: P2, h: P2): TP[] => [[e[0], e[1], 29], [h[0], h[1], 22]];
-  const headAt: P2 = [cx + (headFlip ? 6 : -6), shY - 40 - 241];
+  const tilt = st.headTilt ?? 0;
+  const headAt: P2 = [cx + (headFlip ? 6 : -6), shY - 40 - 241 + (st.shrug ?? 0) * 0.6];
+  const chest = (st.chest ?? 0) + (walking ? -Math.sin(ph) * 1.5 * facing : 0);
+  const fang = (e: P2, h: P2) => (Math.atan2(h[1] - e[1], h[0] - e[0]) * 180) / Math.PI - 90;
   const body = (
     <g transform={`translate(${x},${y}) scale(${s}) rotate(${st.lean ?? 0},0,-400)`}>
-      {/* cast shadow on the floor (away from light) + contact */}
       <ellipse cx={-light[0] * 140} cy={4} rx={190} ry={22} fill="#120c10" opacity={0.16} transform={`skewX(${-light[0] * 40})`} />
       <ellipse cx={0} cy={2} rx={110} ry={16} fill="#120c10" opacity={0.4} />
-      <g transform={`translate(${headAt[0]},${headAt[1]}) rotate(${st.headTilt ?? 0}) scale(0.9)`}>
-        <Head7 id={id} L={L} expr={expr} look={look} lit={lit} flip={headFlip} layer="back" />
-      </g>
-      {/* back leg first (depth cue): leg further from the travel direction */}
       {[facing > 0 ? -1 : 1, facing > 0 ? 1 : -1].map((side) => {
         const h = side < 0 ? hipL : hipR, k = side < 0 ? kneeL : kneeR, fo = side < 0 ? fL : fR;
         return <g key={side}>
@@ -130,29 +132,37 @@ export const StandingPerson: React.FC<{
           <Shoe x={fo[0] + facing * 14} y={fo[1] + 6} c={O.shoe} sh={O.shoeShade} flip={facing < 0} w={0.95} />
         </g>;
       })}
-      <Tube pts={armU(shL, elL)} fill={O.top} shade={O.topShade} light={O.topLight} L={light} sw={sw} />
-      <Tube pts={armU(shR, elR)} fill={O.top} shade={O.topShade} light={O.topLight} L={light} sw={sw} />
-      <clipPath id={`${id}_st`}><path d={torso} /></clipPath>
-      <path d={torso} fill={O.top} />
-      <g clipPath={`url(#${id}_st)`}>
-        <path d={`M${cx + shadeX * 14},${topY - 80} C${cx + shadeX * 70},${topY + 80} ${cx + shadeX * 60},${hipY - 100} ${cx + shadeX * 96},${hipY + 40} L${cx + shadeX * 400},${hipY + 40} L${cx + shadeX * 400},${topY - 80} Z`} fill={O.topShade} opacity={0.9} />
-        <path d={`M${cx - 52},${topY - 60} L${cx},${topY + 70} L${cx + 52},${topY - 60} Z`} fill={O.inner} />
-        {O.tie ? <path d={`M${cx - 12},${topY - 46} L${cx + 12},${topY - 46} L${cx + 18},${topY + 150} L${cx},${topY + 180} L${cx - 18},${topY + 150} Z`} fill={O.tie} stroke={INK7} strokeWidth={3.5} /> : null}
-        <path d={`M${cx - 52},${topY - 60} L${cx - 4},${topY + 76} L${cx - 8},${hipY + 30} M${cx + 52},${topY - 60} L${cx + 4},${topY + 76} L${cx + 8},${hipY + 30}`} fill="none" stroke={O.topShade} strokeWidth={7} strokeLinecap="round" />
-        <rect x={cx - 120} y={hipY - 40} width={240} height={26} fill={O.bottomShade} opacity={0.6} />
-        {O.badge ? <g><rect x={cx + 30} y={topY + 60} width={40} height={30} rx={4} fill="#d9b24a" stroke={INK7} strokeWidth={3} /><path d={`M${cx - 70},${topY + 40} L${cx - 30},${topY + 40}`} stroke="#9fb0c9" strokeWidth={8} /></g> : null}
-        <path d={`M${cx - shadeX * 110},${topY - 40} C${cx - shadeX * 80},${topY - 52} ${cx - shadeX * 40},${topY - 58} ${cx - shadeX * 14},${topY - 56}`} fill="none" stroke={O.topLight} strokeWidth={9} strokeLinecap="round" opacity={0.8} />
+      <g transform={`rotate(${chest},${cx},${hipY})`}>
+        <g transform={`translate(${headAt[0]},${headAt[1]}) rotate(${tilt}) scale(0.9)`}>
+          <Head7 id={id} L={L} expr={expr} look={look} lit={lit} flip={headFlip} layer="back" noNeck />
+        </g>
+        <NeckV9 id={id} L={L} headAt={headAt} tilt={tilt} flip={headFlip} cx={cx} topY={topY} shadeX={shadeX} />
+        <Tube pts={armU(shL, elL)} fill={O.top} shade={O.topShade} light={O.topLight} L={light} sw={sw} />
+        <Tube pts={armU(shR, elR)} fill={O.top} shade={O.topShade} light={O.topLight} L={light} sw={sw} />
+        <clipPath id={`${id}_st`}><path d={torso} /></clipPath>
+        <path d={torso} fill={O.top} />
+        <g clipPath={`url(#${id}_st)`}>
+          <path d={`M${cx + shadeX * 14},${topY - 80} C${cx + shadeX * 70},${topY + 80} ${cx + shadeX * 60},${hipY - 100} ${cx + shadeX * 96},${hipY + 40} L${cx + shadeX * 400},${hipY + 40} L${cx + shadeX * 400},${topY - 80} Z`} fill={O.topShade} opacity={0.9} />
+          {O.inner !== O.top ? <path d={`M${cx - 46},${topY - 40} L${cx},${topY + 70} L${cx + 46},${topY - 40} Z`} fill={O.inner} /> : null}
+          {O.tie ? <path d={`M${cx - 12},${topY - 30} L${cx + 12},${topY - 30} L${cx + 18},${topY + 150} L${cx},${topY + 180} L${cx - 18},${topY + 150} Z`} fill={O.tie} stroke={INK7} strokeWidth={3.5} /> : null}
+          {O.inner !== O.top ? <path d={`M${cx - 46},${topY - 40} L${cx - 4},${topY + 76} L${cx - 8},${hipY + 30} M${cx + 46},${topY - 40} L${cx + 4},${topY + 76} L${cx + 8},${hipY + 30}`} fill="none" stroke={O.topShade} strokeWidth={7} strokeLinecap="round" /> : null}
+          <path d={`M${shL[0] + 10},${topY + 60} C${cx - 50},${topY + 120} ${cx - 40},${hipY - 120} ${cx - 60},${hipY - 30}`} fill="none" stroke={O.topShade} strokeWidth={5} opacity={0.5} />
+          <rect x={cx - 120} y={hipY - 40} width={240} height={26} fill={O.bottomShade} opacity={0.6} />
+          {O.badge ? <g><rect x={cx + 30} y={topY + 60} width={40} height={30} rx={4} fill="#d9b24a" stroke={INK7} strokeWidth={3} /><path d={`M${cx - 70},${topY + 40} L${cx - 30},${topY + 40}`} stroke="#9fb0c9" strokeWidth={8} /></g> : null}
+          <path d={`M${cx - shadeX * 110},${topY - 40} C${cx - shadeX * 80},${topY - 52} ${cx - shadeX * 40},${topY - 58} ${cx - shadeX * 14},${topY - 56}`} fill="none" stroke={O.topLight} strokeWidth={9} strokeLinecap="round" opacity={0.8} />
+        </g>
+        <path d={torso} fill="none" stroke={INK7} strokeWidth={sw} strokeLinejoin="round" />
+        <CollarV9 O={O} cx={cx} topY={topY} />
+        <g transform={`translate(${headAt[0]},${headAt[1]}) rotate(${tilt}) scale(0.9)`}>
+          <Head7 id={id} L={L} expr={expr} look={look} lit={lit} flip={headFlip} layer="front" blink={blink} talk={talk} wet={wet} noNeck />
+        </g>
+        <Tube pts={armF(elL, hL)} fill={O.top} shade={O.topShade} light={O.topLight} L={light} sw={sw} />
+        <Tube pts={armF(elR, hR)} fill={O.top} shade={O.topShade} light={O.topLight} L={light} sw={sw} />
+        {holdL ? <g transform={`translate(${hL[0]},${hL[1]})`}>{holdL}</g> : null}
+        <Hand7 x={hL[0]} y={hL[1] - 6} rot={fang(elL, hL)} c={L.skin} sh={L.skinShade} lt={L.skinLight} pose={st.gestL ?? (holdL ? "hold" : "relax")} flip s={1.12} />
+        {hold ? <g transform={`translate(${hR[0]},${hR[1]})`}>{hold}</g> : null}
+        <Hand7 x={hR[0]} y={hR[1] - 6} rot={fang(elR, hR)} c={L.skin} sh={L.skinShade} lt={L.skinLight} pose={st.gestR ?? (hold ? "hold" : "relax")} s={1.12} />
       </g>
-      <path d={torso} fill="none" stroke={INK7} strokeWidth={sw} strokeLinejoin="round" />
-      <g transform={`translate(${headAt[0]},${headAt[1]}) rotate(${st.headTilt ?? 0}) scale(0.9)`}>
-        <Head7 id={id} L={L} expr={expr} look={look} lit={lit} flip={headFlip} layer="front" blink={blink} talk={talk} wet={wet} />
-      </g>
-      <Tube pts={armF(elL, hL)} fill={O.top} shade={O.topShade} light={O.topLight} L={light} sw={sw} />
-      <Tube pts={armF(elR, hR)} fill={O.top} shade={O.topShade} light={O.topLight} L={light} sw={sw} />
-      {holdL ? <g transform={`translate(${hL[0]},${hL[1]})`}>{holdL}</g> : null}
-      <HandMitt x={hL[0]} y={hL[1] + 8} c={L.skin} sh={L.skinShade} flip />
-      {hold ? <g transform={`translate(${hR[0]},${hR[1]})`}>{hold}</g> : null}
-      <HandMitt x={hR[0]} y={hR[1] + 8} c={L.skin} sh={L.skinShade} />
     </g>
   );
   if (!sil) return body;
