@@ -1,10 +1,12 @@
 # HANDOFF — SHADO CLIPS
 
-## Ep07 · Tham Luang — V8.2 (segunda pasada de escenarios) — ESPERANDO APROBACIÓN VISUAL
-- Personajes y dirección narrativa: APROBADOS. Escenarios: rehechos en `src/v8/NatureV8.tsx` (Rock pintada, vegetación, WaterV8, LightRig con exposición/reflejo/sombras) → skill §10.1.
-- Fotogramas nuevos: composición `Ep07ValB` (`src/videos/ep07_tham_luang/ValidationV8b.tsx`): F1 entrada bajo la lluvia, F2 descubrimiento.
-- Entregables: `out/ep07_validacion_v2/` (2 PNG + `Ep07_antes_despues_V8.jpg`).
-- NO desarrollar el episodio completo hasta aprobación. Siguiente tras aprobación: llevar F1/F2 a los planos del guion (V2 refugio y V3 rescatista reconstruidos con NatureV8), subtítulos, mezcla, QA y render (≈1 fps → ~2 h).
+## Ep07 · Tham Luang — PRODUCCIÓN COMPLETA (V8.2 aprobado) — ESPERANDO APROBACIÓN PARA RENDER FINAL
+- Composición: `Ep07ThamLuang` (`src/videos/ep07_tham_luang/Ep07ThamLuang.tsx`), 51 planos (`EP07_SHOTS`), 7021 fr (234.0 s).
+- Escenas: `Scenes07A.tsx` (S01–S21), `Scenes07B.tsx` (S22–S39), `Scenes07C.tsx` (S40–S51); kit `Kit07.tsx`; sets `src/v8/SetsV8.tsx` (skill §10.2).
+- Subtítulos: `tools/make_ep07_subs.py` → `words.ts` (guion aprobado alineado a Whisper + anclas manuales 79–86 s).
+- Audio: `python3 -I tools/mix_ep07_audio.py` → `public/audio/ep07_tham_luang_mix.mp3` (-14.5 LUFS, narración intacta).
+- QA: `Ep07QA` → `out/ep07_qa/` + hoja `out/Ep07_hoja_contacto.jpg`. Preview: `Ep07Preview20` → `out/Ep07Preview20.mp4`.
+- Siguiente acción: esperar aprobación → `bash render_cloud.sh Ep07ThamLuang` (~2 h) + ffprobe/blackdetect/silencedetect + hoja de contacto.
 
 ## Ep07 · Tham Luang (V8.0) — primera validación (reemplazada por V8.2)
 - Audio definitivo: `public/audio/ep07_tham_luang.wav` (234.01 s → 7020 frames). Transcripción: `work/ep07/ep07_words.json` + `work/ep07/transcript.txt` (sin etiquetas TTS leídas; Whisper escribe “Tam Luang” → corregir a “Tham Luang” en subtítulos).
