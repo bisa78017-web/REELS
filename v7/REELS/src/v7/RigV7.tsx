@@ -7,7 +7,7 @@ import { INK7, P2, TP, Tube } from './GeometryV7';
 
 export type Lit = 'near' | 'far';
 export type Expr = 'worried' | 'calmConcern' | 'downcast' | 'neutral' | 'startled' | 'moved' | 'listen' | 'resolve';
-export type HairStyle = 'mariaWavy' | 'husbandGrey' | 'employeeShort' | 'bun' | 'bob' | 'cap';
+export type HairStyle = 'mariaWavy' | 'husbandGrey' | 'employeeShort' | 'bun' | 'bob' | 'cap' | 'buzz' | 'spiky' | 'helmet';
 
 export interface Look7 {
   skin: string; skinShade: string; skinDeep: string; skinLight: string; blush: string; lip: string;
@@ -222,6 +222,48 @@ const Hair: React.FC<{ L: Look7; part: 'back' | 'front'; lit: Lit; id: string }>
         <path d="M-150,-104 C-200,-100 -236,-86 -244,-70 C-200,-74 -150,-80 -100,-86 Z" fill="#0d1220" stroke={INK7} strokeWidth={5} strokeLinejoin="round" />
         <path d="M-40,-200 L-24,-170 L-40,-150 L-56,-170 Z" fill="#d9b24a" stroke={INK7} strokeWidth={3} />
         <path d={sheenNear ? 'M30,-250 C100,-246 160,-210 178,-150' : 'M-150,-150 C-120,-220 -60,-250 0,-254'} fill="none" stroke="#6a7aa6" strokeWidth={8} strokeLinecap="round" opacity={0.7} />
+      </g>
+    );
+  }
+  if (L.hair === 'buzz') {
+    // close-cropped hair (monk-trained coach / some boys): tight cap with stubble texture
+    if (part === 'back') return null;
+    const d = 'M-150,-80 C-166,-170 -100,-240 -4,-244 C92,-246 168,-196 172,-110 C174,-80 168,-60 160,-44 C150,-90 120,-124 70,-138 C20,-150 -40,-146 -90,-124 C-118,-110 -136,-96 -150,-80 Z';
+    return (
+      <g>
+        <clipPath id={`${id}_hf`}><path d={d} /></clipPath>
+        <path d={d} fill={L.hairBase} opacity={0.92} />
+        <g clipPath={`url(#${id}_hf)`}>{Array.from({ length: 60 }, (_, i) => <circle key={i} cx={-150 + ((i * 53) % 320)} cy={-240 + ((i * 37) % 130)} r={2.2} fill={L.hairShade} opacity={0.6} />)}
+          <path d={sheenNear ? 'M20,-236 C90,-230 150,-196 166,-140' : 'M-140,-120 C-110,-200 -50,-232 0,-238'} fill="none" stroke={L.hairLight} strokeWidth={10} strokeLinecap="round" opacity={0.6} /></g>
+        <path d={d} fill="none" stroke={INK7} strokeWidth={5} strokeLinejoin="round" />
+      </g>
+    );
+  }
+  if (L.hair === 'spiky') {
+    if (part === 'back') return null;
+    const d = 'M-156,-70 C-176,-150 -140,-210 -110,-226 L-96,-268 L-60,-238 L-36,-284 L-4,-246 L26,-290 L50,-246 L88,-280 L104,-232 L146,-250 L150,-200 C176,-160 178,-90 162,-40 C150,-80 128,-104 96,-112 L70,-86 L50,-118 L20,-92 L-4,-120 L-30,-94 L-60,-116 C-100,-104 -132,-90 -156,-70 Z';
+    return (
+      <g>
+        <clipPath id={`${id}_hf`}><path d={d} /></clipPath>
+        <path d={d} fill={L.hairBase} />
+        <g clipPath={`url(#${id}_hf)`}>
+          <path d="M-200,-60 C-120,-120 0,-140 200,-80 L200,0 L-200,0 Z" fill={L.hairShade} opacity={0.7} />
+          <path d={sheenNear ? 'M30,-250 C90,-240 140,-210 160,-160 C120,-200 80,-222 34,-230 Z' : 'M-130,-160 C-100,-220 -50,-246 0,-250 C-50,-230 -96,-200 -118,-150 Z'} fill={L.hairLight} opacity={0.85} />
+        </g>
+        <path d={d} fill="none" stroke={INK7} strokeWidth={6} strokeLinejoin="round" />
+      </g>
+    );
+  }
+  if (L.hair === 'helmet') {
+    // cave-diving helmet with twin lamps (lamps point to the face side)
+    if (part === 'back') return null;
+    return (
+      <g>
+        <path d="M-176,-60 C-190,-200 -100,-280 0,-282 C110,-284 196,-214 190,-80 L176,-40 L-170,-40 Z" fill="#2e3136" stroke={INK7} strokeWidth={6} strokeLinejoin="round" />
+        <path d="M-170,-40 L176,-40 L182,-20 L-176,-20 Z" fill="#1a1c20" stroke={INK7} strokeWidth={4} />
+        <path d="M-120,-230 C-60,-262 60,-266 130,-226" fill="none" stroke="#5a6068" strokeWidth={10} strokeLinecap="round" />
+        {[[-150, -150], [-110, -210]].map(([x, y], i) => <g key={i} transform={`translate(${x},${y})`}><rect x={-36} y={-22} width={56} height={44} rx={10} fill="#4a4f56" stroke={INK7} strokeWidth={4} /><ellipse cx={-36} cy={0} rx={10} ry={20} fill="#fff6d8" stroke={INK7} strokeWidth={3} /></g>)}
+        <path d="M150,-60 C170,-10 168,40 150,80" fill="none" stroke="#1a1c20" strokeWidth={14} />
       </g>
     );
   }

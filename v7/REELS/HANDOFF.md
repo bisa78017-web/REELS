@@ -1,3 +1,13 @@
+# HANDOFF — SHADO CLIPS
+
+## Ep07 · Tham Luang (V8) — FASE: VALIDACIÓN (esperando aprobación del usuario)
+- Audio definitivo: `public/audio/ep07_tham_luang.wav` (234.01 s → 7020 frames). Transcripción: `work/ep07/ep07_words.json` + `work/ep07/transcript.txt` (sin etiquetas TTS leídas; Whisper escribe “Tam Luang” → corregir a “Tham Luang” en subtítulos).
+- Motor V8: `src/v8/CaveLightV8.tsx`, `src/v8/CastV8.tsx`, peinados buzz/spiky/helmet en `RigV7.tsx` (skill §10).
+- Validación: composiciones `Ep07Validation` (4 frames) y `Ep07Preview` (300 f) en `src/videos/ep07_tham_luang/ValidationV8.tsx`.
+- Entregables: `out/ep07_validacion/` (4 PNG + hoja + `Ep07_preview_10s.mp4`).
+- Render: ≈1.2 fps (doble pasada de luz) → episodio completo ≈ 100 min.
+- SIGUIENTE (tras aprobación): subtítulos (`tools/make_ep07_subs.py` copiando el de ep06 + fix “Tam Luang”), plan de planos ligado a palabras, escenas por actos reutilizando V1–V4, mezcla `tools/mix_ep07_audio.py` (lluvia, goteo, agua, burbujas, score), QA, render.
+
 # HANDOFF — SHADO CLIPS V7 · Ep06 "Banco Río" (art test)
 
 ## ✅ Ep06 FINAL ENTREGADO (lotes 1 y 2 aprobados)

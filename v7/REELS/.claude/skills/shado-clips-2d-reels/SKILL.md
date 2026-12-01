@@ -206,3 +206,20 @@ Reglas V7 aprendidas:
 - Cortes de audio: `-af silencedetect=n=-50dB:d=1.2` → sin silencios largos; loudness con `ebur128` (≈ -14.5 LUFS).
 - Hoja de contacto: 1 still por plano desde la composición final (`render_stills.mjs` con la lista de frames a mitad de cada plano).
 - Render ~3 fps medio en 4 núcleos con V7 (Ep06: 4827 frames ≈ 30-40 min con `render_cloud.sh`).
+
+---
+
+## 10. Motor V8 (Ep07 Tham Luang) — escenarios naturales orgánicos + iluminación por revelado
+
+| Archivo | Qué aporta |
+|---|---|
+| `src/v8/CaveLightV8.tsx` | `smoothClosed` (Catmull-Rom → Bézier cerrado), `blobPts/blob` (contornos orgánicos con ruido de baja frecuencia, sin estrellas), `RockRing` (masa de roca con boca irregular: degradado vertical, **placas facetadas de caliza** con canto superior iluminado, grietas en cuña, coladas minerales, **pared interior** visible dentro de la boca, estalactitas con goteo animado), `Column` (columna/estalagmita con cintura), `Water` (ondas animadas, anillos de lluvia, `clip` para cauces orgánicos), `Rain`, `LitScene`, `WaterGlints`. |
+| `src/v8/CastV8.tsx` | 12 niños diferenciados (altura, peinado, piel, camiseta, gafas), entrenador (rapado, 25 años), buzos (`helmet` con linternas), poses `P_CROSSLEG` (meditación) y `P_LEAN`. |
+| `src/v7/RigV7.tsx` | Peinados nuevos: `buzz` (rapado con textura), `spiky`, `helmet` (casco de buzo con dos linternas). |
+| `src/videos/ep07_tham_luang/ValidationV8.tsx` | `Passage` (anillos que se alejan con deriva curva, tamaños irregulares y columnas → nunca un túnel simétrico), `Ledge`, `Bicycle`, `BigLeaf`, `Thirteen` (grupo con miradas escalonadas y gesto de taparse de la luz). |
+
+**Iluminación por revelado (`LitScene`)**: la escena se dibuja 2 veces: (1) versión nocturna legible con `feColorMatrix` (fría, ~30% luminancia) y (2) versión a color revelada por una `mask` construida con los conos de las linternas (gradiente a lo largo del haz + charco de impacto, todo con blur) + `pools` extra. Encima, volúmenes de haz en `screen` (aire húmedo). Resultado: la luz descubre rocas, personas y agua progresivamente; nunca una capa oscura uniforme.
+- Coste: ~2× por fotograma (≈1.2 fps en 4 núcleos). Planificar renders largos.
+- Origen del haz = posición real de la linterna del casco (lado de la cara del `Head7`).
+- Buzos “emergiendo”: `StandingPerson` con los pies muy por debajo de la superficie + `Water` dibujada DESPUÉS (oculta el cuerpo sumergido) + anillos de onda.
+- Errores evitados: crestas concéntricas con trazo claro (= mapa topográfico); ruido de alta frecuencia en contornos (= estrellas); estalactitas largas en una boca (= colmillos); `RockRing` sin recorte en exteriores (tapa el cielo → recortar con la silueta de la montaña).
