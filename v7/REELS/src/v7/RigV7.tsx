@@ -7,13 +7,14 @@ import { INK7, P2, TP, Tube } from './GeometryV7';
 
 export type Lit = 'near' | 'far';
 export type Expr = 'worried' | 'calmConcern' | 'downcast' | 'neutral' | 'startled' | 'moved' | 'listen' | 'resolve';
-export type HairStyle = 'hood' | 'curly' | 'mariaWavy' | 'husbandGrey' | 'employeeShort' | 'bun' | 'bob' | 'cap' | 'buzz' | 'spiky' | 'helmet';
+export type HairStyle = 'wrap' | 'hood' | 'curly' | 'mariaWavy' | 'husbandGrey' | 'employeeShort' | 'bun' | 'bob' | 'cap' | 'buzz' | 'spiky' | 'helmet';
 
 export interface Look7 {
   skin: string; skinShade: string; skinDeep: string; skinLight: string; blush: string; lip: string;
   hair: HairStyle; hairBase: string; hairShade: string; hairLight: string; iris: string;
   glasses?: boolean; mustache?: boolean; earring?: boolean;
   mask?: string; shield?: boolean; // V9: surgical/cloth mask colour, clear face shield
+  beard?: string; // V10: short trimmed beard colour (jaw + chin, mouth left clear)
 }
 
 export const MARIA: Look7 = {
@@ -85,6 +86,17 @@ const Brow: React.FC<{ x0: number; y0: number; x1: number; y1: number; arch: num
 
 const Hair: React.FC<{ L: Look7; part: 'back' | 'front'; lit: Lit; id: string }> = ({ L, part, lit, id }) => {
   const sheenNear = lit === 'near';
+  if (L.hair === 'wrap') {
+    // V10: Caribbean headwrap (tèt mare): wrapped fabric volume, folds, knot on top, patterned band
+    if (part === 'back') return <g><path d="M-176,-40 C-210,-190 -100,-320 30,-322 C170,-322 240,-200 208,-40 C196,10 160,30 140,20 L-150,20 C-170,10 -182,-10 -176,-40 Z" fill={L.hairBase} stroke={INK7} strokeWidth={6} strokeLinejoin="round" />{void id}</g>;
+    return <g>
+      <path d="M-166,-70 C-178,-200 -90,-300 30,-302 C150,-302 222,-200 200,-74 C170,-104 110,-118 20,-118 C-74,-118 -134,-102 -166,-70 Z" fill={L.hairBase} stroke={INK7} strokeWidth={6} strokeLinejoin="round" />
+      {[0, 1, 2].map((k) => <path key={k} d={`M${-150 + k * 30},${-90 - k * 40} C${-60 + k * 20},${-150 - k * 40} ${80 - k * 10},${-150 - k * 40} ${186 - k * 20},${-96 - k * 40}`} fill="none" stroke={L.hairShade} strokeWidth={5} opacity={0.8} />)}
+      {Array.from({ length: 9 }, (_, k) => <circle key={k} cx={-120 + k * 36} cy={-120 - Math.sin(k * 0.5) * 20} r={7} fill={L.hairLight} opacity={0.85} />)}
+      <path d="M10,-300 C-30,-360 40,-380 60,-330 C90,-380 150,-350 110,-296 Z" fill={L.hairBase} stroke={INK7} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M30,-320 C50,-340 70,-340 84,-322" fill="none" stroke={L.hairShade} strokeWidth={4} />
+    </g>;
+  }
   if (L.hair === 'hood') {
     // V9: surgical bouffant cap (PPE): soft gathered fabric over the whole crown
     const d = part === 'back' ? 'M-170,-30 C-200,-160 -110,-290 20,-292 C150,-292 230,-170 200,-30 C190,20 170,40 150,30 L-150,30 C-168,20 -176,0 -170,-30 Z'
@@ -395,6 +407,12 @@ export const Head7: React.FC<{
       ) : <path d={mouth} fill={expr === 'startled' ? '#4a1e22' : 'none'} stroke={INK7} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />}
       {wet ? <g><path d="M10,12 C30,20 54,20 72,10" fill="none" stroke="#ffffff" strokeWidth={4} opacity={0.75} strokeLinecap="round" /><path d="M-104,10 C-94,15 -80,15 -70,10" fill="none" stroke="#ffffff" strokeWidth={3} opacity={0.65} strokeLinecap="round" /></g> : null}
       <path d="M-50,136 C-38,142 -24,142 -14,138" fill="none" stroke={L.skinDeep} strokeWidth={3.5} strokeLinecap="round" opacity={0.7} />
+      {L.beard ? <g>
+        <path d="M-134,24 C-146,60 -140,100 -122,126 C-96,158 -58,180 -30,190 C-10,195 10,192 40,182 C90,156 126,112 144,60 C150,40 152,22 150,6 C134,52 112,84 84,104 C70,140 34,160 -16,160 C-56,158 -82,142 -98,110 C-112,84 -124,58 -134,24 Z" fill={L.beard} opacity={0.92} />
+        <path d="M-134,24 C-146,60 -140,100 -122,126 C-96,158 -58,180 -30,190 C-10,195 10,192 40,182 C90,156 126,112 144,60 C150,40 152,22 150,6" fill="none" stroke={L.beard} strokeWidth={10} opacity={0.6} />
+        {Array.from({ length: 22 }, (_, i) => { const a = -2.6 + i * 0.12, r = 150 + (i % 3) * 8; return <path key={i} d={`M${Math.cos(a + 1.6) * r * 0.9},${Math.sin(a + 1.6) * r * 0.55 + 60} l${(i % 2 ? 3 : -3)},8`} stroke="#000" strokeOpacity={0.25} strokeWidth={2.5} strokeLinecap="round" />; })}
+        <path d="M-60,150 C-36,158 -8,158 14,150" fill="none" stroke="#000" strokeOpacity={0.2} strokeWidth={4} />
+      </g> : null}
       {L.mustache ? (
         <g>
           <path d="M-74,98 C-62,86 -40,84 -24,90 C-10,85 4,88 10,98 C-2,96 -14,99 -24,101 C-40,97 -58,96 -74,98 Z" fill={L.hairShade} stroke={INK7} strokeWidth={3.5} strokeLinejoin="round" />
@@ -470,6 +488,8 @@ export const Shoe: React.FC<{ x: number; y: number; c: string; sh: string; flip?
 export interface Outfit7 {
   top: string; topShade: string; topLight: string; inner: string; innerShade: string;
   bottom: string; bottomShade: string; bottomLight: string; shoe: string; shoeShade: string; tie?: string; badge?: boolean;
+  // V10 garment layers
+  skirt?: string; skirtShade?: string; camo?: [string, string, string]; vest?: string; vestShade?: string; lanyard?: string; pressVest?: boolean;
 }
 export const OUT_MARIA: Outfit7 = { top: '#5f8f86', topShade: '#36575a', topLight: '#8fb9a9', inner: '#efe2cc', innerShade: '#c0a990', bottom: '#2f3550', bottomShade: '#1c2036', bottomLight: '#4d5579', shoe: '#6b3d2a', shoeShade: '#3b2016' };
 export const OUT_HUSBAND: Outfit7 = { top: '#c9b48c', topShade: '#8f7b5c', topLight: '#e6d6b0', inner: '#a9c4dc', innerShade: '#7a93ad', bottom: '#5b4636', bottomShade: '#3a2b21', bottomLight: '#7d6450', shoe: '#2c201b', shoeShade: '#160f0c' };

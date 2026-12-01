@@ -78,6 +78,7 @@ export interface Stand7 {
   shrug?: number;     // V9: shoulders up (body units)
   gestL?: HandPose; gestR?: HandPose; // V9: hand shapes
   weight?: number;    // V9: -1 = weight on left leg, +1 = right (other knee relaxes); default from hipShift
+  body?: { w?: number; h?: number }; // V10: build (w: 0.85 slim … 1.25 heavy) and height (h: 0.75 child … 1.1 tall)
 }
 /** Phase for a walk with no foot sliding. */
 export const walkPhase = (dist: number, stride = 70) => (dist * Math.PI) / (2 * stride);
@@ -91,32 +92,34 @@ export const StandingPerson: React.FC<{
   const ph = st.walk ?? 0;
   const b = breathAt(f, seed, walking ? 0.4 : 1);
   const bob = walking ? -Math.abs(Math.cos(ph)) * 10 + 5 : 0;
-  const hipY = -392 + bob, hipX = (st.hipShift ?? 0);
-  const shY = -716 + bob - b - (st.shrug ?? 0), cx = hipX * 0.5;
-  const shL: P2 = [cx - 104, shY], shR: P2 = [cx + 104, shY];
-  const hipL: P2 = [hipX - 36, hipY], hipR: P2 = [hipX + 36, hipY];
+  const BW = st.body?.w ?? 1, BH = st.body?.h ?? 1;
+  const hipY = -392 * BH + bob, hipX = (st.hipShift ?? 0);
+  const shY = hipY - 324 * BH - b - (st.shrug ?? 0), cx = hipX * 0.5;
+  const shL: P2 = [cx - 104 * BW, shY], shR: P2 = [cx + 104 * BW, shY];
+  const hipL: P2 = [hipX - 36 * BW, hipY], hipR: P2 = [hipX + 36 * BW, hipY];
   // feet: V9 legs are near-straight when standing; weight on one leg relaxes the other knee (contrapposto)
   const w = st.weight ?? Math.max(-1, Math.min(1, (st.hipShift ?? 0) / 14));
   const foot = (side: number): P2 => {
-    if (!walking) { const relax = Math.max(0, -side * w); return [side * 46 + hipX * 0.25 - side * relax * 10, -relax * 10]; }
+    if (!walking) { const relax = Math.max(0, -side * w); return [side * 46 * BW + hipX * 0.25 - side * relax * 10, -relax * 10]; }
     const q = ph + (side > 0 ? Math.PI : 0);
     return [side * 22 + facing * stride * Math.sin(q), -Math.max(0, Math.cos(q)) * 34];
   };
   const fL = foot(-1), fR = foot(1);
-  const kneeL = ik2(hipL, [fL[0], fL[1] - 26], 188, 180, facing > 0 ? -1 : 1);
-  const kneeR = ik2(hipR, [fR[0], fR[1] - 26], 188, 180, facing > 0 ? -1 : 1);
+  const kneeL = ik2(hipL, [fL[0], fL[1] - 26], 188 * BH, 180 * BH, facing > 0 ? -1 : 1);
+  const kneeR = ik2(hipR, [fR[0], fR[1] - 26], 188 * BH, 180 * BH, facing > 0 ? -1 : 1);
   const swing = walking ? Math.sin(ph) * stride * 0.55 * facing : 0;
-  const hL: P2 = st.handL ?? [shL[0] - 16 - swing, -410 + bob + (walking ? Math.abs(swing) * 0.2 : 0)];
-  const hR: P2 = st.handR ?? [shR[0] + 16 + swing, -410 + bob + (walking ? Math.abs(swing) * 0.2 : 0)];
-  const elL = ik2(shL, hL, 160, 150, 1), elR = ik2(shR, hR, 160, 150, -1);
+  const hL: P2 = st.handL ?? [shL[0] - 16 - swing, hipY - 18 + (walking ? Math.abs(swing) * 0.2 : 0)];
+  const hR: P2 = st.handR ?? [shR[0] + 16 + swing, hipY - 18 + (walking ? Math.abs(swing) * 0.2 : 0)];
+  const elL = ik2(shL, hL, 160 * BH, 150 * BH, 1), elR = ik2(shR, hR, 160 * BH, 150 * BH, -1);
   const lit: Lit = ((light[0] < 0) !== !!headFlip) ? 'far' : 'near';
   const sw = 5.5;
   const topY = shY;
   const torso = `M${shL[0] - 16},${shL[1] + 22} C${shL[0] - 20},${topY - 34} ${cx - 84},${topY - 54} ${cx - 62},${topY - 58} C${cx - 40},${topY - 20} ${cx + 40},${topY - 20} ${cx + 62},${topY - 58} C${cx + 84},${topY - 54} ${shR[0] + 20},${topY - 34} ${shR[0] + 16},${shR[1] + 22} C${shR[0] + 22},${topY + 140} ${hipR[0] + 46},${hipY - 90} ${hipR[0] + 40},${hipY + 30} L${hipL[0] - 40},${hipY + 30} C${hipL[0] - 46},${hipY - 90} ${shL[0] - 22},${topY + 140} ${shL[0] - 16},${shL[1] + 22} Z`;
   const shadeX = light[0] < 0 ? 1 : -1;
-  const legT = (h: P2, k: P2, a: P2): TP[] => [[h[0], h[1], 50], [k[0], k[1], 40], [a[0], a[1] - 26, 30]];
-  const armU = (sh: P2, e: P2): TP[] => [[sh[0], sh[1] + 24, 36], [e[0], e[1], 29]];
-  const armF = (e: P2, h: P2): TP[] => [[e[0], e[1], 29], [h[0], h[1], 22]];
+  const TW = Math.sqrt(BW);
+  const legT = (h: P2, k: P2, a: P2): TP[] => [[h[0], h[1], 50 * TW], [k[0], k[1], 40 * TW], [a[0], a[1] - 26, 30]];
+  const armU = (sh: P2, e: P2): TP[] => [[sh[0], sh[1] + 24, 36 * TW], [e[0], e[1], 29 * TW]];
+  const armF = (e: P2, h: P2): TP[] => [[e[0], e[1], 29 * TW], [h[0], h[1], 22]];
   const tilt = st.headTilt ?? 0;
   const headAt: P2 = [cx + (headFlip ? 6 : -6), shY - 40 - 241 + (st.shrug ?? 0) * 0.6];
   const chest = (st.chest ?? 0) + (walking ? -Math.sin(ph) * 1.5 * facing : 0);
@@ -132,6 +135,9 @@ export const StandingPerson: React.FC<{
           <Shoe x={fo[0] + facing * 14} y={fo[1] + 6} c={O.shoe} sh={O.shoeShade} flip={facing < 0} w={0.95} />
         </g>;
       })}
+      {O.skirt ? (() => { const kn = (kneeL[1] + kneeR[1]) / 2, len = kn - hipY + 60 * BH, sw2 = walking ? Math.sin(ph) * 14 : 0; const d = `M${hipL[0] - 44 * BW},${hipY - 10} L${hipR[0] + 44 * BW},${hipY - 10} L${hipR[0] + 84 * BW + sw2},${hipY + len} C${cx + 30},${hipY + len + 14} ${cx - 30},${hipY + len + 14} ${hipL[0] - 84 * BW + sw2},${hipY + len} Z`;
+        return <g><path d={d} fill={O.skirt} /><path d={`M${cx + (light[0] < 0 ? 10 : -10)},${hipY} L${cx + (light[0] < 0 ? 40 : -40) + sw2},${hipY + len + 8} L${(light[0] < 0 ? hipR[0] + 84 * BW : hipL[0] - 84 * BW) + sw2},${hipY + len} L${light[0] < 0 ? hipR[0] + 44 * BW : hipL[0] - 44 * BW},${hipY - 10} Z`} fill={O.skirtShade ?? '#000'} opacity={O.skirtShade ? 0.9 : 0.2} />
+          {[-1, 0, 1].map((k) => <path key={k} d={`M${cx + k * 34},${hipY + 10} L${cx + k * 52 + sw2},${hipY + len}`} stroke="#000" strokeOpacity={0.18} strokeWidth={4} />)}<path d={d} fill="none" stroke={INK7} strokeWidth={sw} strokeLinejoin="round" /></g>; })() : null}
       <g transform={`rotate(${chest},${cx},${hipY})`}>
         <g transform={`translate(${headAt[0]},${headAt[1]}) rotate(${tilt}) scale(0.9)`}>
           <Head7 id={id} L={L} expr={expr} look={look} lit={lit} flip={headFlip} layer="back" noNeck />
@@ -147,12 +153,18 @@ export const StandingPerson: React.FC<{
           {O.tie ? <path d={`M${cx - 12},${topY - 30} L${cx + 12},${topY - 30} L${cx + 18},${topY + 150} L${cx},${topY + 180} L${cx - 18},${topY + 150} Z`} fill={O.tie} stroke={INK7} strokeWidth={3.5} /> : null}
           {O.inner !== O.top ? <path d={`M${cx - 46},${topY - 40} L${cx - 4},${topY + 76} L${cx - 8},${hipY + 30} M${cx + 46},${topY - 40} L${cx + 4},${topY + 76} L${cx + 8},${hipY + 30}`} fill="none" stroke={O.topShade} strokeWidth={7} strokeLinecap="round" /> : null}
           <path d={`M${shL[0] + 10},${topY + 60} C${cx - 50},${topY + 120} ${cx - 40},${hipY - 120} ${cx - 60},${hipY - 30}`} fill="none" stroke={O.topShade} strokeWidth={5} opacity={0.5} />
+          {O.camo ? Array.from({ length: 26 }, (_, i) => { const px = cx - 130 + ((i * 53) % 260), py = topY - 60 + ((i * 97) % (hipY - topY + 80)); return <path key={`cm${i}`} d={`M${px},${py} c18,-10 40,-4 44,10 c4,14 -20,22 -34,16 c-14,-6 -26,-14 -10,-26 z`} fill={O.camo![i % 3]} opacity={0.85} />; }) : null}
           <rect x={cx - 120} y={hipY - 40} width={240} height={26} fill={O.bottomShade} opacity={0.6} />
           {O.badge ? <g><rect x={cx + 30} y={topY + 60} width={40} height={30} rx={4} fill="#d9b24a" stroke={INK7} strokeWidth={3} /><path d={`M${cx - 70},${topY + 40} L${cx - 30},${topY + 40}`} stroke="#9fb0c9" strokeWidth={8} /></g> : null}
           <path d={`M${cx - shadeX * 110},${topY - 40} C${cx - shadeX * 80},${topY - 52} ${cx - shadeX * 40},${topY - 58} ${cx - shadeX * 14},${topY - 56}`} fill="none" stroke={O.topLight} strokeWidth={9} strokeLinecap="round" opacity={0.8} />
         </g>
         <path d={torso} fill="none" stroke={INK7} strokeWidth={sw} strokeLinejoin="round" />
         <CollarV9 O={O} cx={cx} topY={topY} />
+        {O.vest || O.pressVest ? (() => { const vc = O.pressVest ? '#2a4a7a' : O.vest!, vs = O.vestShade ?? '#000'; const d = `M${cx - 96 * BW},${topY + 20} C${cx - 70},${topY - 30} ${cx - 54},${topY - 20} ${cx - 40},${topY + 40} L${cx + 40},${topY + 40} C${cx + 54},${topY - 20} ${cx + 70},${topY - 30} ${cx + 96 * BW},${topY + 20} L${cx + 92 * BW},${hipY - 20} L${cx - 92 * BW},${hipY - 20} Z`;
+          return <g><path d={d} fill={vc} /><path d={d} fill={vs} opacity={O.vestShade ? 0 : 0.0} />{O.pressVest ? <><rect x={cx - 70} y={topY + 90} width={140} height={44} rx={6} fill="#f4f4f0" /><text x={cx} y={topY + 124} fontSize={34} fontFamily="Arial Black, Arial, sans-serif" fontWeight="bold" fill="#1c2a44" textAnchor="middle">PRESS</text></> :
+            [-1, 1].map((sd) => <g key={sd}>{[0, 1].map((k) => <rect key={k} x={cx + sd * 30 + (sd < 0 ? -60 : 0) + k * 0} y={topY + 140 + k * 84} width={60} height={70} rx={8} fill="#000" opacity={0.2} stroke={INK7} strokeWidth={2.5} />)}</g>)}
+            <path d={d} fill="none" stroke={INK7} strokeWidth={sw} strokeLinejoin="round" /></g>; })() : null}
+        {O.lanyard ? <g><path d={`M${cx - 40},${topY - 40} L${cx - 6},${topY + 150} L${cx + 6},${topY + 150} L${cx + 40},${topY - 40}`} fill="none" stroke={O.lanyard} strokeWidth={8} /><rect x={cx - 34} y={topY + 146} width={68} height={86} rx={6} fill="#f8f8f4" stroke={INK7} strokeWidth={3} /><rect x={cx - 24} y={topY + 160} width={48} height={12} fill={O.lanyard} /></g> : null}
         <g transform={`translate(${headAt[0]},${headAt[1]}) rotate(${tilt}) scale(0.9)`}>
           <Head7 id={id} L={L} expr={expr} look={look} lit={lit} flip={headFlip} layer="front" blink={blink} talk={talk} wet={wet} noNeck />
         </g>

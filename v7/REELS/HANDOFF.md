@@ -1,5 +1,12 @@
 # HANDOFF — SHADO CLIPS
 
+## Ep09 · Bukele y la crisis de Haití (V10) — 4 FRAMES DE APROBACIÓN ENTREGADOS · ESPERANDO APROBACIÓN
+- Audio `public/audio/ep09_bukele.wav` (214.28 s → 6429 fr). Whisper: `work/ep09/ep09_words.json`; texto mostrado: `work/ep09/script.txt` (nombres corregidos).
+- Aviso: el audio empieza con "Intrigued" (0.0–0.8 s), la etiqueta del TTS leída en voz alta. No se recorta; se omite en los subtítulos.
+- Verificación (AP/WLRN, ONU vía PassBlue/Yahoo, FBI, El País, Rio Times, Al Jazeera 29-11-2026): emboscada el 18-10-2026 en Croix-des-Bouquets; vehículo calcinado hallado el 3-11 (16 días); publicación y respuesta en criollo el 6-11; ataque el 8-11 y anuncio con vídeo de Bukele el 10-11; Joseph no capturado; ≈2.500 efectivos; la ONU recibió la carta de Joseph y la mayoría del contingente opera fuera de la GSF; recompensa de EE. UU. de hasta 1 M USD; al 29-11 los técnicos siguen sin aparecer (Bukele rechazó que unos cuerpos entregados por una ONG fueran los suyos). Sin contradicciones graves con el audio.
+- V10: `src/v10/` (CastV10, HaitiV10, SetsV10, VehiclesV10) + rig (`body`, falda, camuflaje, chaleco, PRESS, acreditación, pañuelo, barba). Validación: `Ep09ValV10` → `out/ep09_validacion/`.
+- Siguiente tras la aprobación: subtítulos (`make_ep08_subs.py` adaptado), plan de planos, sets restantes (mapa, mercados, ONU, sala de prensa, manifestación, memorial, interfaz de X), mezcla, hoja de contacto, preview de 20 s, auditoría y PEDIR APROBACIÓN antes del render.
+
 ## ✅ Ep08 · El virus que detuvo al mundo (V9.1) — FINAL ENTREGADO (out/Ep08Virus.mp4: 1080×1920, 30 fps, 6953 fr, 231.77 s, H.264 + AAC, -14.9 LUFS, 0 errores, 0 negros, 0 silencios; render 18 min)
 - Composición `Ep08Virus` (54 planos, 6953 fr): `src/videos/ep08_virus/Ep08Virus.tsx`, escenas `Scenes08A/B/C.tsx`, kit `Kit08.tsx`.
 - Sets: `src/v9/RoomsV9.tsx`, `ExteriorsV9.tsx`, `SetsV9.tsx`, `MicroV9.tsx`, kit `KitV9.tsx` (skill §11.1). Galería QA: `GalleryV9`.
