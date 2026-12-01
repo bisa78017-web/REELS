@@ -1,11 +1,11 @@
 # HANDOFF — SHADO CLIPS
 
-## Ep08 · El virus que detuvo al mundo (V9) — VALIDACIÓN ENTREGADA · ESPERANDO APROBACIÓN
-- Audio: `public/audio/ep08_virus.wav` (231.76 s → 6953 fr). Whisper: `work/ep08/ep08_words.json` (`tools/transcribe.py`).
-- Guion contrastado (OMS SAGO 27-06-2025; CDC Diamond Princess ≈700/712): sin errores relevantes.
-- Rig V9 (skill §11): `NeckV9`/`CollarV9`, `Hand7`, piernas rectas + contrapposto, `chest`/`shrug`. Prueba: composición `RigTestV9`.
-- Validación: `Ep08ValV9` (4 fotogramas) y `Ep08PreviewV9` (10 s) en `src/videos/ep08_virus/ValidationV9.tsx` → `out/ep08_validacion/`.
-- Siguiente acción tras la aprobación: subtítulos (`make_ep07_subs.py` adaptado), plan de planos, sets restantes (mercado, hospital Huoshenshan, crucero, Bérgamo, aeropuerto, casas/pantallas, UCI, vacunación, Nobel, variantes, OMS), mezcla, QA, horneado y `render_segments.sh`.
+## Ep08 · El virus que detuvo al mundo (V9.1) — PRODUCCIÓN COMPLETA · RENDER EN CURSO
+- Composición `Ep08Virus` (54 planos, 6953 fr): `src/videos/ep08_virus/Ep08Virus.tsx`, escenas `Scenes08A/B/C.tsx`, kit `Kit08.tsx`.
+- Sets: `src/v9/RoomsV9.tsx`, `ExteriorsV9.tsx`, `SetsV9.tsx`, `MicroV9.tsx`, kit `KitV9.tsx` (skill §11.1). Galería QA: `GalleryV9`.
+- Subtítulos: `tools/make_ep08_subs.py` (628/633 palabras alineadas). Mezcla: `tools/mix_ep08_audio.py` → `public/audio/ep08_virus_mix.mp3`.
+- QA: `Ep08QA` → `out/Ep08_hoja_contacto.jpg`. Preview: `Ep08Preview20` → `out/Ep08_preview_20s.mp4`.
+- Render: `bash tools/render_segments.sh Ep08Virus 6953 public/audio/ep08_virus_mix.mp3 1200 4` (reanudable; checkpoints en `out/seg_Ep08Virus/`).
 
 ## ✅ Ep07 · Tham Luang — FINAL ENTREGADO (out/Ep07ThamLuang.mp4: 1080×1920, 30 fps, 7021 fr, 234.03 s, H.264 + AAC, -14.8 LUFS, 0 errores, 0 negros, 0 silencios)
 - Composición: `Ep07ThamLuang` (`src/videos/ep07_tham_luang/Ep07ThamLuang.tsx`), 51 planos (`EP07_SHOTS`), 7021 fr (234.0 s).

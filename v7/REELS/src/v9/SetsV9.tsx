@@ -4,6 +4,7 @@ import { INK7 } from '../v7/GeometryV7';
 import { Look7, Outfit7 } from '../v7/RigV7';
 import { JUNGLE, LeafClump, rr } from '../v8/NatureV8';
 import { registerStatic, Static } from './StaticV9';
+import { Chair, Glow, MatDefs, Plant, Sil, Tex } from './KitV9';
 
 type P = [number, number];
 const L2 = (a: P, b: P, t: number): P => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
@@ -87,9 +88,9 @@ const HospitalBG: React.FC = () => {
   );
 };
 export const HOSPITAL_BG = registerStatic('ep08_hospital_v1', { b: [-300, -300, 1700, 2600], C: HospitalBG });
-export const HospitalCorridor: React.FC<{ f: number; children?: React.ReactNode }> = ({ f, children }) => (
+export const HospitalCorridor: React.FC<{ f: number; children?: React.ReactNode; focus?: number }> = ({ f, children, focus = 1 }) => (
   <g>
-    <Static k={HOSPITAL_BG} />
+    <Static k={HOSPITAL_BG2} focus={focus} />
     {/* a fluorescent tube flickers far down the hall */}
     {(() => { const q = [at(350, NEAR.t, 0.7), at(730, NEAR.t, 0.7), at(730, NEAR.t, 0.75), at(350, NEAR.t, 0.75)]; const on = (f % 97) < 4 || (f % 53) === 7; return <polygon points={pts(q)} fill="#2a2e2a" opacity={on ? 0.7 : 0} />; })()}
     {children}
@@ -146,9 +147,9 @@ const CityBG: React.FC = () => {
   );
 };
 export const CITY_BG = registerStatic('ep08_city_v1', { b: [-400, -400, 1900, 2900], C: CityBG });
-export const EmptyCity: React.FC<{ f: number; children?: React.ReactNode }> = ({ f, children }) => (
+export const EmptyCity: React.FC<{ f: number; children?: React.ReactNode; focus?: number }> = ({ f, children, focus = 1 }) => (
   <g>
-    <Static k={CITY_BG} />
+    <Static k={CITY_BG2} focus={focus} />
     {/* blinking amber signals (no traffic), lamp glow, birds crossing, drifting haze */}
     {[[300, 1500, 1], [820, 1480, -1]].map(([x, y, s], i) => <g key={i} transform={`translate(${x},${y})`}><rect x={-4} y={0} width={8} height={300} fill="#2a2c30" /><rect x={-22} y={-90} width={44} height={96} rx={8} fill="#1c1c20" stroke={INK7} strokeWidth={3} />
       <circle cy={-66} r={12} fill="#3a1414" /><circle cy={-38} r={12} fill={(Math.floor(f / 15) + i) % 2 ? '#ffb020' : '#3a2a10'} /><circle cy={-10} r={12} fill="#143a1a" />{(Math.floor(f / 15) + i) % 2 ? <circle cy={-38} r={36} fill="#ffb020" opacity={0.25} /> : null}{void s}</g>)}
@@ -193,11 +194,85 @@ const LabBG: React.FC = () => (
   </g>
 );
 export const LAB_BG = registerStatic('ep08_lab_v1', { b: [-400, -400, 1900, 2900], C: LabBG });
-export const Lab: React.FC<{ f: number; children?: React.ReactNode }> = ({ f, children }) => (
+export const Lab: React.FC<{ f: number; children?: React.ReactNode; focus?: number }> = ({ f, children, focus = 1 }) => (
   <g>
-    <Static k={LAB_BG} />
+    <Static k={LAB_BG2} focus={focus} />
     {/* dust in the window light */}
     {Array.from({ length: 24 }, (_, i) => <circle key={i} cx={320 + ((rr(i) * 500 + f * 0.6) % 500)} cy={500 + ((rr(i + 3) * 900 - f * 0.4) % 900 + 900) % 900} r={2 + rr(i) * 2} fill="#fffbe8" opacity={0.4} />)}
     {children}
   </g>
 );
+
+// ------------------------------------------------------------------------------------------- V9.1 detail passes (richer materials, furniture, everyday objects)
+const HospitalDetails: React.FC = () => {
+  const onWall = (side: 'l' | 'r', t: number, ny: number): P => at(side === 'l' ? NEAR.l : NEAR.r, ny, t);
+  const quad = (side: 'l' | 'r', t0: number, t1: number, y0: number, y1: number): P[] => [onWall(side, t0, y0), onWall(side, t1, y0), onWall(side, t1, y1), onWall(side, t0, y1)];
+  return (
+    <g>
+      <MatDefs p="hd" />
+      {/* wall grime + skirting, notice boards with pinned sheets, posters, clock, extinguisher, sanitiser, radiator */}
+      <polygon points={pts(quad('l', 0, 1, NEAR.t, NEAR.b))} filter="url(#hd_concrete)" opacity={0.35} style={{ mixBlendMode: 'multiply' }} />
+      <polygon points={pts(quad('r', 0, 1, NEAR.t, NEAR.b))} filter="url(#hd_concrete)" opacity={0.35} style={{ mixBlendMode: 'multiply' }} />
+      {[[0.22, 0.32], [0.52, 0.58]].map(([a, b], i) => <g key={i}><polygon points={pts(quad('l', a, b, 700, 1200))} fill="#b08a5a" stroke={INK7} strokeWidth={3} />
+        {[0, 1, 2, 3, 4].map((k) => { const u0 = a + (b - a) * (0.08 + (k % 3) * 0.3), u1 = u0 + (b - a) * 0.22, y0 = 740 + Math.floor(k / 3) * 230; return <polygon key={k} points={pts(quad('l', u0, u1, y0, y0 + 190))} fill={['#f4f2ea', '#fff8d8', '#e8f0f4', '#f8e8e8', '#f4f2ea'][k]} stroke="#8a8478" strokeWidth={1.5} />; })}</g>)}
+      <polygon points={pts(quad('r', 0.6, 0.66, 520, 860))} fill="#e8f4f0" stroke={INK7} strokeWidth={3} /><polygon points={pts(quad('r', 0.605, 0.655, 560, 640))} fill="#2a8a6a" />
+      {(() => { const c = onWall('l', 0.68, 520); return <g><circle cx={c[0]} cy={c[1]} r={28} fill="#f8f8f4" stroke={INK7} strokeWidth={4} /><path d={`M${c[0]},${c[1]} l0,-18 M${c[0]},${c[1]} l12,6`} stroke={INK7} strokeWidth={3} /></g>; })()}
+      {(() => { const a = onWall('r', 0.12, 1600), b = onWall('r', 0.12, 1900); const w = (b[1] - a[1]) * 0.3; return <g><rect x={a[0] - w * 1.6} y={a[1]} width={w} height={b[1] - a[1]} rx={w / 2} fill="#c8282a" stroke={INK7} strokeWidth={4} /><rect x={a[0] - w * 1.6} y={a[1] - w * 0.4} width={w * 0.6} height={w * 0.5} fill="#2a2a2e" /></g>; })()}
+      {(() => { const q = quad('l', 0.02, 0.09, 1640, 1980); return <g><polygon points={pts(q)} fill="#d8dcdc" stroke={INK7} strokeWidth={3} />{[0.2, 0.4, 0.6, 0.8].map((u) => { const a = L2(q[0], q[1], u), b = L2(q[3], q[2], u); return <line key={u} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#9aa0a0" strokeWidth={4} />; })}</g>; })()}
+      {/* wheelchair + linen trolley parked along the walls */}
+      {(() => { const c = at(NEAR.l + 260, 2000, 0.35); const k = 1 - Math.pow(0.65, 2.2); const sc = 1 - k * 0.85; return <g transform={`translate(${c[0]},${c[1]}) scale(${sc})`}><circle cx={0} cy={-70} r={70} fill="none" stroke="#3a3c44" strokeWidth={10} /><path d="M-40,-150 L40,-150 L50,-240 M-40,-150 L-30,-70 M40,-150 L60,-70" stroke="#7a8088" strokeWidth={10} fill="none" /><rect x={-50} y={-176} width={100} height={30} fill="#2a4a7a" stroke={INK7} strokeWidth={3} /><rect x={40} y={-300} width={20} height={110} fill="#2a4a7a" stroke={INK7} strokeWidth={3} /></g>; })()}
+      {(() => { const c = at(NEAR.r - 280, 2050, 0.28); const sc = 1 - (1 - Math.pow(0.72, 2.2)) * 0.85; return <g transform={`translate(${c[0]},${c[1]}) scale(${sc})`}><rect x={-120} y={-300} width={240} height={260} fill="#c8ccd0" stroke={INK7} strokeWidth={4} /><rect x={-110} y={-290} width={220} height={110} fill="#e8eef0" /><rect x={-110} y={-170} width={220} height={110} fill="#9fc4d8" /><path d="M-100,-40 L-100,0 M100,-40 L100,0" stroke="#5a6068" strokeWidth={8} /></g>; })()}
+      {/* far waiting area: silhouettes on the bench, potted plant */}
+      {[0.53, 0.56, 0.59].map((t, i) => { const c = at(NEAR.r - 90, 1720, t); return <Sil key={i} x={c[0]} y={c[1]} s={0.16 - i * 0.008} c={['#4a5a6a', '#6a5a5a', '#3a4a5a'][i]} />; })}
+      {(() => { const c = at(NEAR.l + 80, 2200, 0.62); return <Plant x={c[0]} y={c[1]} s={0.22} />; })()}
+      {/* fluorescent glow on the ceiling and its pools on the floor */}
+      {[0.05, 0.22, 0.4, 0.56, 0.7].map((t, k) => { const c = at(540, NEAR.t, t + 0.025); return <Glow key={k} p="hd" x={c[0]} y={c[1] + 10} rx={260 * (1 - t)} ry={70 * (1 - t)} c="#f4fff0" o={0.4} />; })}
+      <Tex p="hd" k="grainy" x={-300} y={-300} w={1700} h={2600} o={0.25} />
+    </g>
+  );
+};
+export const HOSPITAL_BG2 = registerStatic('ep08_hospital_v2', { b: [-300, -300, 1700, 2600], C: () => <g><HospitalBG /><HospitalDetails /></g>, blur: 10 });
+
+const CityDetails: React.FC = () => (
+  <g>
+    <MatDefs p="cd" />
+    {/* nearer facades both sides: shopfronts with shutters, signage (Chinese characters), balconies with AC units and drying racks */}
+    {[-1, 1].map((sd) => <g key={sd}>
+      <polygon points={sd < 0 ? '-400,500 120,1000 120,1420 -400,2050' : '1500,500 1000,1000 1000,1420 1500,2050'} fill={sd < 0 ? '#9a8a7a' : '#8a7e72'} stroke={INK7} strokeWidth={4} />
+      <polygon points={sd < 0 ? '-400,500 120,1000 120,1420 -400,2050' : '1500,500 1000,1000 1000,1420 1500,2050'} filter="url(#cd_concrete)" opacity={0.6} style={{ mixBlendMode: 'multiply' }} />
+      {Array.from({ length: 6 }, (_, r) => Array.from({ length: 4 }, (_, c) => { const u = c / 4 + 0.04, v = r / 6 + 0.05; const X = (uu: number) => (sd < 0 ? -400 + uu * 520 : 1500 - uu * 500); const Y = (uu: number, vv: number) => (500 + uu * 500) + vv * ((sd < 0 ? 1550 - 500 * uu * 1.2 : 1550 - 500 * uu * 1.2) - (500 + uu * 500)) * 0.62;
+        const q: P[] = [[X(u), Y(u, v)], [X(u + 0.17), Y(u + 0.17, v)], [X(u + 0.17), Y(u + 0.17, v + 0.11)], [X(u), Y(u, v + 0.11)]];
+        const lit = rr(r * 7 + c + (sd > 0 ? 50 : 0)) > 0.62;
+        return <g key={`${r}${c}`}><polygon points={pts(q)} fill={lit ? '#f8d890' : '#3a4458'} stroke={INK7} strokeWidth={2} />{rr(r + c * 3 + sd) > 0.6 ? <polygon points={pts([q[3], q[2], [q[2][0], q[2][1] + 14], [q[3][0], q[3][1] + 14]])} fill="#d8d8d0" stroke={INK7} strokeWidth={1.5} /> : null}</g>; }))}
+      {[0.12, 0.42, 0.72].map((u, i) => { const X = (uu: number) => (sd < 0 ? -400 + uu * 520 : 1500 - uu * 500); const x0 = X(u), x1 = X(u + 0.22); const y0 = 500 + u * 500 + (1550 - 500 * u * 1.2 - (500 + u * 500)) * 0.7, y1 = y0 + 200 * (1 - u * 0.6);
+        return <g key={i}><polygon points={pts([[x0, y0], [x1, y0 + (x1 - x0) * sd * -0.0], [x1, y1], [x0, y1]])} fill="#5a5e66" stroke={INK7} strokeWidth={3} />{Array.from({ length: 8 }, (_, k) => <line key={k} x1={x0} y1={y0 + (k + 1) * (y1 - y0) / 9} x2={x1} y2={y0 + (k + 1) * (y1 - y0) / 9} stroke="#7a7e86" strokeWidth={2} />)}
+          <rect x={Math.min(x0, x1)} y={y0 - 50 * (1 - u * 0.6)} width={Math.abs(x1 - x0)} height={42 * (1 - u * 0.6)} fill={['#c8282a', '#1f5aa0', '#2a8a4a'][i]} stroke={INK7} strokeWidth={3} />
+          <text x={(x0 + x1) / 2} y={y0 - 16 * (1 - u * 0.6)} fontSize={30 * (1 - u * 0.6)} fill="#fff8e0" textAnchor="middle" fontFamily="WenQuanYi Zen Hei, sans-serif">{['药店', '超市', '面馆'][i]}</text></g>; })}
+    </g>)}
+    {/* median guardrail + shared bikes parked in a row, a bus stop shelter */}
+    <path d="M560,1340 L560,2500" stroke="#c8c8c0" strokeWidth={10} opacity={0.0} />
+    {Array.from({ length: 7 }, (_, i) => { const x = 170 + i * 38, y = 1560 + i * 26, s = 0.4 + i * 0.07; return <g key={i} transform={`translate(${x},${y}) scale(${s})`}><circle cx={-40} cy={-30} r={30} fill="none" stroke="#2a2a2e" strokeWidth={6} /><circle cx={40} cy={-30} r={30} fill="none" stroke="#2a2a2e" strokeWidth={6} /><path d="M-40,-30 L0,-70 L40,-30 M0,-70 L-10,-90 L14,-92" stroke={i % 2 ? '#f2c020' : '#38a0e0'} strokeWidth={8} fill="none" /></g>; })}
+    <g transform="translate(860,1620) scale(0.8)"><rect x={-130} y={-260} width={260} height={16} fill="#3a3c44" /><rect x={-120} y={-244} width={8} height={244} fill="#3a3c44" /><rect x={112} y={-244} width={8} height={244} fill="#3a3c44" /><rect x={-104} y={-230} width={210} height={150} fill="#a8c8e0" opacity={0.6} stroke={INK7} strokeWidth={3} /><rect x={-100} y={-70} width={200} height={14} fill="#6a6e76" /></g>
+    <Tex p="cd" k="grainy" x={-400} y={-400} w={1900} h={2900} o={0.25} />
+  </g>
+);
+export const CITY_BG2 = registerStatic('ep08_city_v2', { b: [-400, -400, 1900, 2900], C: () => <g><CityBG /><CityDetails /></g>, blur: 10 });
+
+const LabDetails: React.FC = () => (
+  <g>
+    <MatDefs p="ld" />
+    <Tex p="ld" k="concrete" x={-400} y={-400} w={1900} h={1900} o={0.25} />
+    {/* pegboard with glassware, wall clock, whiteboard with handwriting & diagrams, posters, freezer, cables, bench clutter */}
+    <rect x={430} y={760} width={520} height={360} fill="#f4f4ee" stroke={INK7} strokeWidth={4} />
+    {[0, 1, 2, 3, 4].map((r) => <path key={r} d={`M460,${800 + r * 56} C520,${790 + r * 56} 600,${812 + r * 56} 680,${800 + r * 56} ${r % 2 ? 'M720,' + (804 + r * 56) + ' l120,-4' : ''}`} stroke={['#2a4a9a', '#a83a3a', '#2a4a9a'][r % 3]} strokeWidth={4} fill="none" />)}
+    <g transform="translate(820,960)" stroke="#2a4a9a" strokeWidth={4} fill="none"><path d="M-60,0 C-40,-40 -20,40 0,0 C20,-40 40,40 60,0" /><path d="M-60,30 L60,30" /><circle cx={0} cy={-80} r={30} /></g>
+    {(() => <g><circle cx={1060} cy={420} r={44} fill="#f8f8f4" stroke={INK7} strokeWidth={5} /><path d="M1060,420 l0,-28 M1060,420 l20,10" stroke={INK7} strokeWidth={4} /></g>)()}
+    <rect x={1420} y={480} width={200} height={1020} fill="#e4e8ea" stroke={INK7} strokeWidth={5} /><rect x={1440} y={520} width={160} height={14} fill="#c8cccc" /><rect x={1434} y={980} width={10} height={120} fill="#8a9098" />
+    {Array.from({ length: 6 }, (_, i) => { const x = -200 + i * 120, h = 60 + (i % 3) * 30; return <g key={i}><path d={`M${x},1500 L${x},${1500 - h} L${x + 14},${1500 - h - 30} L${x + 34},${1500 - h - 30} L${x + 48},${1500 - h} L${x + 48},1500 Z`} fill="#e8f4f8" fillOpacity={0.7} stroke={INK7} strokeWidth={3} /><rect x={x + 2} y={1500 - h * 0.5} width={44} height={h * 0.5 - 2} fill={['#f4d0d8', '#d8e8f4', '#f8f0c8'][i % 3]} opacity={0.8} /></g>; })}
+    <path d="M980,1500 C1040,1460 1100,1530 1180,1480" stroke="#1c1c20" strokeWidth={6} fill="none" />
+    <Glow p="ld" x={140} y={700} rx={420} ry={520} c="#fffbe8" o={0.25} />
+    <Tex p="ld" k="grainy" x={-400} y={-400} w={1900} h={2900} o={0.2} />
+  </g>
+);
+export const LAB_BG2 = registerStatic('ep08_lab_v2', { b: [-400, -400, 1900, 2900], C: () => <g><LabBG /><LabDetails /></g>, blur: 10 });
+void Chair;

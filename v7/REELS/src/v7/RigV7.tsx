@@ -7,12 +7,13 @@ import { INK7, P2, TP, Tube } from './GeometryV7';
 
 export type Lit = 'near' | 'far';
 export type Expr = 'worried' | 'calmConcern' | 'downcast' | 'neutral' | 'startled' | 'moved' | 'listen' | 'resolve';
-export type HairStyle = 'curly' | 'mariaWavy' | 'husbandGrey' | 'employeeShort' | 'bun' | 'bob' | 'cap' | 'buzz' | 'spiky' | 'helmet';
+export type HairStyle = 'hood' | 'curly' | 'mariaWavy' | 'husbandGrey' | 'employeeShort' | 'bun' | 'bob' | 'cap' | 'buzz' | 'spiky' | 'helmet';
 
 export interface Look7 {
   skin: string; skinShade: string; skinDeep: string; skinLight: string; blush: string; lip: string;
   hair: HairStyle; hairBase: string; hairShade: string; hairLight: string; iris: string;
   glasses?: boolean; mustache?: boolean; earring?: boolean;
+  mask?: string; shield?: boolean; // V9: surgical/cloth mask colour, clear face shield
 }
 
 export const MARIA: Look7 = {
@@ -84,6 +85,13 @@ const Brow: React.FC<{ x0: number; y0: number; x1: number; y1: number; arch: num
 
 const Hair: React.FC<{ L: Look7; part: 'back' | 'front'; lit: Lit; id: string }> = ({ L, part, lit, id }) => {
   const sheenNear = lit === 'near';
+  if (L.hair === 'hood') {
+    // V9: surgical bouffant cap (PPE): soft gathered fabric over the whole crown
+    const d = part === 'back' ? 'M-170,-30 C-200,-160 -110,-290 20,-292 C150,-292 230,-170 200,-30 C190,20 170,40 150,30 L-150,30 C-168,20 -176,0 -170,-30 Z'
+      : 'M-160,-60 C-170,-180 -90,-270 20,-272 C140,-272 214,-180 196,-62 C170,-90 120,-104 20,-104 C-70,-104 -130,-92 -160,-60 Z';
+    return <g><path d={d} fill={L.hairBase} /><path d={d} fill="none" stroke={INK7} strokeWidth={6} strokeLinejoin="round" />
+      {part === 'front' ? <><path d="M-150,-70 C-90,-98 120,-98 186,-72" fill="none" stroke={L.hairShade} strokeWidth={8} /><path d="M-100,-200 C-60,-160 -40,-130 -40,-104 M40,-250 C50,-200 60,-140 70,-104 M140,-210 C150,-170 156,-130 150,-96" fill="none" stroke={L.hairShade} strokeWidth={3.5} opacity={0.7} /><path d="M-60,-240 C0,-262 80,-258 130,-230" fill="none" stroke={L.hairLight} strokeWidth={6} opacity={0.6} /></> : null}{void id}</g>;
+  }
   if (L.hair === 'curly') {
     // V9: short curly hair — silhouette from overlapping curls (ink only on the outer edge), curl swirls inside
     const ring = (n: number, rx: number, ry: number, a0: number, a1: number, r0: number, cy: number): Array<[number, number, number]> =>
@@ -395,6 +403,13 @@ export const Head7: React.FC<{
       {/* face outline */}
       <path d={FACE} fill="none" stroke={INK7} strokeWidth={6.5} strokeLinejoin="round" />
       <Hair L={L} part="front" lit={lit} id={id} />
+      {L.mask ? <g>
+        <path d="M-118,50 C-60,32 80,28 150,42 L152,138 C112,192 -40,204 -112,152 Z" fill={L.mask} />
+        <path d="M-112,120 C-40,160 80,160 152,110 L152,138 C112,192 -40,204 -112,152 Z" fill="#000" opacity={0.14} />
+        {[74, 100, 126].map((y) => <path key={y} d={`M-110,${y} C-40,${y - 10} 80,${y - 12} 150,${y - 4}`} fill="none" stroke="#000" strokeOpacity={0.16} strokeWidth={3} />)}
+        <path d="M-118,50 C-60,32 80,28 150,42 L152,138 C112,192 -40,204 -112,152 Z" fill="none" stroke={INK7} strokeWidth={4.5} strokeLinejoin="round" />
+        <path d="M150,46 C176,30 186,0 170,-18 M152,132 C186,110 192,60 176,40" fill="none" stroke="#e8ecee" strokeWidth={4} />
+      </g> : null}
       {L.glasses ? (
         <g fill="none" stroke="#3a2a24" strokeWidth={4.5}>
           <path d="M8,-44 C30,-50 64,-50 80,-40 C86,-20 82,8 64,14 C40,20 14,16 6,4 C0,-12 2,-32 8,-44 Z" fill="#dfe9ee" fillOpacity={0.18} />
@@ -404,6 +419,7 @@ export const Head7: React.FC<{
           <path d="M22,-42 L40,-30" stroke="#fff" strokeOpacity={0.6} strokeWidth={4} />
         </g>
       ) : null}
+      {L.shield ? <g><rect x={-176} y={-176} width={380} height={420} rx={60} fill="#dff4ff" fillOpacity={0.14} stroke="#a8d4ee" strokeWidth={5} /><path d="M-150,-150 L-60,200" stroke="#ffffff" strokeOpacity={0.35} strokeWidth={14} /><rect x={-180} y={-196} width={388} height={30} rx={12} fill="#2a5aa8" stroke={INK7} strokeWidth={4} /></g> : null}
       </> : null}
     </g>
   );

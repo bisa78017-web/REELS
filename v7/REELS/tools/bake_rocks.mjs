@@ -36,7 +36,7 @@ const envC = { REMOTION_BAKE: 'collect' };
 const comp = await selectComposition({ serveUrl, id: compId, browserExecutable: be, puppeteerInstance: browser, inputProps: { audio: '' }, envVariables: envC });
 await pool(frames, CONC, async (f) => {
   await renderStill({ composition: comp, serveUrl, frame: f, output: path.join('/tmp', `collect_${process.pid}_${f}.jpg`), imageFormat: 'jpeg', scale: 0.1, puppeteerInstance: browser, inputProps: { audio: '' }, envVariables: envC,
-    onBrowserLog: (l) => { const m = /^ROCK ([0-9a-f]{16}) (.*)$/s.exec(l.text); if (m && !rocks.has(m[1])) rocks.set(m[1], JSON.parse(m[2])); const q = /^STATIC (\S+) (-?\d+),(-?\d+),(\d+),(\d+)$/.exec(l.text); if (q) statics.set(q[1], [q[2], q[3], q[4], q[5]].map(Number)); } });
+    onBrowserLog: (l) => { const m = /^ROCK ([0-9a-f]{16}) (.*)$/s.exec(l.text); if (m && !rocks.has(m[1])) rocks.set(m[1], JSON.parse(m[2])); const q = /^STATIC (\S+) (-?\d+),(-?\d+),(\d+),(\d+) ?([\d.]*)$/.exec(l.text); if (q) statics.set(q[1], { b: [q[2], q[3], q[4], q[5]].map(Number), blur: Number(q[6] || 0) }); } });
   fs.rmSync(path.join('/tmp', `collect_${process.pid}_${f}.jpg`), { force: true });
 });
 console.log(`collected ${statics.size} statics, ${rocks.size} unique rocks from ${frames.length} frames (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
@@ -53,13 +53,19 @@ await pool(todo, CONC, async ([key, rock, b], k) => {
   await renderStill({ composition: c, serveUrl, frame: 0, output: path.join(bakeDir, `${key}.png`), imageFormat: 'png', scale: 2, puppeteerInstance: browser, inputProps: { rock, b }, envVariables: envB });
   if ((k + 1) % 20 === 0) console.log(`baked ${k + 1}/${todo.length} (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
 });
-for (const [k, b] of statics) {
-  manifest[`st_${k}`] = b;
-  if (fs.existsSync(path.join(bakeDir, `st_${k}.webp`))) continue;
-  const c = await selectComposition({ serveUrl, id: 'StaticBake', browserExecutable: be, puppeteerInstance: browser, inputProps: { k }, envVariables: envB });
-  await renderStill({ composition: c, serveUrl, frame: 0, output: path.join(bakeDir, `st_${k}.png`), imageFormat: 'png', scale: 2, puppeteerInstance: browser, inputProps: { k }, envVariables: envB });
-  todo.push(k);
+const sjobs = [];
+for (const [k, { b, blur }] of statics) {
+  manifest[`st_${k}`] = b; if (blur) manifest[`st_${k}_b`] = b;
+  if (!fs.existsSync(path.join(bakeDir, `st_${k}.webp`))) sjobs.push([k, false]);
+  if (blur && !fs.existsSync(path.join(bakeDir, `st_${k}_b.webp`))) sjobs.push([k, true]);
 }
+await pool(sjobs, CONC, async ([k, blur]) => {
+  const ip = { k, blur };
+  const c = await selectComposition({ serveUrl, id: 'StaticBake', browserExecutable: be, puppeteerInstance: browser, inputProps: ip, envVariables: envB });
+  await renderStill({ composition: c, serveUrl, frame: 0, output: path.join(bakeDir, `st_${k}${blur ? '_b' : ''}.png`), imageFormat: 'png', scale: blur ? 1 : 2, puppeteerInstance: browser, inputProps: ip, envVariables: envB });
+  todo.push(k);
+});
+console.log(`baked ${sjobs.length} static layers`);
 if (!fs.existsSync(path.join(bakeDir, 'grain.png'))) {
   const g = await selectComposition({ serveUrl, id: 'GrainBake', browserExecutable: be, puppeteerInstance: browser, envVariables: envB });
   await renderStill({ composition: g, serveUrl, frame: 0, output: path.join(bakeDir, 'grain.png'), imageFormat: 'png', scale: 1, puppeteerInstance: browser, envVariables: envB });

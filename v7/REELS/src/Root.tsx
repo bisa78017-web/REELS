@@ -12,6 +12,9 @@ import { Ep07ThamLuang, Ep07QA, EP07_SHOTS, Ep07Preview20, PREVIEW_FRAMES } from
 import { EP07_TOTAL_FRAMES } from './videos/ep07_tham_luang/words';
 import { GrainBake, RockBake } from './v8/BakeComps';
 import { RigTestV9 } from './v9/RigTestV9';
+import { GalleryV9 } from './v9/GalleryV9';
+import { Ep08Virus, Ep08QA, EP08_SHOTS, Ep08Preview20, PREVIEW8_FRAMES } from './videos/ep08_virus/Ep08Virus';
+import { EP08_TOTAL_FRAMES } from './videos/ep08_virus/words';
 import { STATIC, StaticBake } from './v9/StaticV9';
 import { Ep08ValV9, Ep08PreviewV9 } from './videos/ep08_virus/ValidationV9';
 import { Ep06BancoRio } from './videos/ep06_banco_rio/Ep06BancoRio';
@@ -51,6 +54,10 @@ export const RemotionRoot: React.FC = () => {
         calculateMetadata={({ props }) => { const e = STATIC[(props as { k: string }).k]; return { width: e ? e.b[2] : 100, height: e ? e.b[3] : 100 }; }} />
       <Composition id="Ep08ValV9" component={Ep08ValV9} durationInFrames={4} fps={30} width={1080} height={1920} />
       <Composition id="Ep08PreviewV9" component={Ep08PreviewV9} durationInFrames={310} fps={30} width={1080} height={1920} />
+      <Composition id="Ep08Virus" component={Ep08Virus} durationInFrames={EP08_TOTAL_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="Ep08QA" component={Ep08QA} durationInFrames={EP08_SHOTS.length} fps={30} width={1080} height={1920} />
+      <Composition id="Ep08Preview20" component={Ep08Preview20} durationInFrames={PREVIEW8_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="GalleryV9" component={GalleryV9} durationInFrames={40} fps={30} width={1080} height={1920} />
       <Composition id="RigTestV9" component={RigTestV9} durationInFrames={60} fps={30} width={1080} height={1920} />
       <Composition id="Ep07QA" component={Ep07QA} durationInFrames={EP07_SHOTS.length} fps={30} width={1080} height={1920} />
       <Composition id="Ep07ValB" component={Ep07ValB} durationInFrames={2} fps={30} width={1080} height={1920} />

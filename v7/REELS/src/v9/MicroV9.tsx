@@ -92,3 +92,38 @@ export const MicroScene: React.FC<{ f: number; hero?: [number, number, number]; 
     {children}
   </g>
 );
+
+// ---------------------------------------------------------------- immune response & mRNA concept (stylized, conceptual — no procedure)
+/** Antibody (Y-shaped immunoglobulin). */
+export const Antibody: React.FC<{ x: number; y: number; s?: number; rot?: number; c?: string }> = ({ x, y, s = 1, rot = 0, c = '#f2d25a' }) => (
+  <g transform={`translate(${x},${y}) rotate(${rot}) scale(${s})`}>
+    {[[-1, -1], [1, -1]].map(([sx], i) => <g key={i}><path d={`M0,0 L${sx * 34},-44 L${sx * 52},-84`} stroke={INK7} strokeWidth={22} strokeLinecap="round" fill="none" /><path d={`M0,0 L${sx * 34},-44 L${sx * 52},-84`} stroke={c} strokeWidth={14} strokeLinecap="round" fill="none" /></g>)}
+    <path d="M0,0 L0,60" stroke={INK7} strokeWidth={22} strokeLinecap="round" /><path d="M0,0 L0,60" stroke={c} strokeWidth={14} strokeLinecap="round" />
+    <path d="M-30,-40 L-44,-70" stroke="#fff6c8" strokeWidth={4} strokeLinecap="round" opacity={0.7} />
+  </g>
+);
+/** mRNA strand (ribbon with base ticks), drawn along a wave; t = 0..1 reveal. */
+export const MRNA: React.FC<{ x: number; y: number; len: number; t?: number; f: number; c?: string }> = ({ x, y, len, t = 1, f, c = '#7ae0c8' }) => {
+  const n = Math.max(2, Math.round(40 * t)), P = Array.from({ length: n }, (_, i) => [x + (i / 39) * len, y + Math.sin(i * 0.5 + f * 0.08) * 26] as [number, number]);
+  const d = P.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+  return <g><path d={d} stroke={INK7} strokeWidth={14} fill="none" strokeLinecap="round" /><path d={d} stroke={c} strokeWidth={8} fill="none" strokeLinecap="round" />
+    {P.filter((_, i) => i % 2 === 0).map((p, i) => <line key={i} x1={p[0]} y1={p[1]} x2={p[0]} y2={p[1] - 22} stroke={['#f2d25a', '#e0533f', '#8fe0ff', '#c8a0f0'][i % 4]} strokeWidth={6} strokeLinecap="round" />)}</g>;
+};
+/** Cell interior wall (membrane curve) used for the mRNA concept: cell → produces spike protein copies → displays them. */
+export const CellMembrane: React.FC<{ f: number; y?: number }> = ({ f, y = 1300 }) => (
+  <g>
+    <path d={`M-500,${y} C0,${y - 60 + Math.sin(f * 0.03) * 10} 600,${y + 40} 1600,${y - 30} L1600,2600 L-500,2600 Z`} fill="#3a8a8a" opacity={0.55} />
+    <path d={`M-500,${y} C0,${y - 60 + Math.sin(f * 0.03) * 10} 600,${y + 40} 1600,${y - 30}`} stroke="#9ff0e0" strokeWidth={22} fill="none" opacity={0.8} />
+    <path d={`M-500,${y + 26} C0,${y - 34 + Math.sin(f * 0.03) * 10} 600,${y + 66} 1600,${y - 4}`} stroke="#5ac0b0" strokeWidth={10} fill="none" opacity={0.7} />
+    {Array.from({ length: 14 }, (_, i) => <ellipse key={i} cx={-400 + i * 150 + Math.sin(f * 0.02 + i) * 8} cy={y + 260 + (i % 3) * 140} rx={50} ry={30} fill="#2a6a6a" opacity={0.5} />)}
+  </g>
+);
+/** Spike protein alone (free-floating, made by the cell from the mRNA instructions). */
+export const SpikeProtein: React.FC<{ x: number; y: number; s?: number; rot?: number }> = ({ x, y, s = 1, rot = 0 }) => (
+  <g transform={`translate(${x},${y}) rotate(${rot}) scale(${s})`}><line x1={0} y1={0} x2={0} y2={-40} stroke={VPAL.spikeDark} strokeWidth={8} strokeLinecap="round" />
+    {[-1, 0, 1].map((q) => <ellipse key={q} cx={q * 14} cy={-56 - Math.abs(q) * 4} rx={16} ry={22} fill={q < 0 ? VPAL.spikeLight : VPAL.spike} stroke={INK7} strokeWidth={2.5} />)}</g>
+);
+export const VARIANT_PAL = {
+  delta: { ...VPAL, spike: '#e08a2f', spikeLight: '#ffc07a', spikeDark: '#8a4a12' },
+  omicron: { ...VPAL, spike: '#9a4ad8', spikeLight: '#d0a0ff', spikeDark: '#4a1a7a' },
+};
