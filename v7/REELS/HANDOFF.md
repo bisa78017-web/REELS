@@ -1,5 +1,13 @@
 # HANDOFF — SHADO CLIPS
 
+## Ep13 · ¿Por qué te alejas de las personas que más quieres? (V13, guion original, actuación a dos) — 4 FRAMES ENTREGADOS · ESPERANDO APROBACIÓN
+- Audio `public/audio/ep13_apego.wav` (100,18 s → 3006 fr). Sin etiquetas TTS leídas. Whisper perdió «se conoce como apego evitativo» (26,7–28,6 s): recuperado con una segunda pasada sobre el recorte.
+- Corrección de audio: «soledad» (71,5 s) sonaba «soguedad»; injertado el «soledad» de 88,8 s (misma voz y entonación, nivel igualado, fundidos de 8 ms, sin desplazar nada) → `public/audio/ep13_apego_fix.wav`. Original intacto. «Abres su» y «era arriesgado» son enlaces fonéticos (Whisper: «Abre su», «barriesgado»): el subtítulo usa el texto correcto.
+- OJO herramienta: con este WAV de 24 kHz, `ffmpeg -ss X -i` (búsqueda en la entrada) devolvió otro tramo; usar `-i … -ss X` (búsqueda en la salida) para recortes de verificación.
+- Subtítulos: `tools/make_ep13_subs.py` → `src/videos/ep13_apego/words.ts` (249/252).
+- V13: `src/v13/SetsV13.tsx` (TERRACE azotea con guirnaldas, STREET_DUSK calle en punto de fuga + `streetScale`, `Bench`), `src/v13/CastV13.tsx` (LUCIA), `src/v13/DuetV13.tsx` (`lookAt`, `evasiveGaze`, `toBody`, `leanTo`).
+- Validación: `Ep13Val` (`src/videos/ep13_apego/ValidationEp13.tsx`, `kneesUpPose`, `ChatDraft`) → `out/Ep13_validacion_4frames.jpg`.
+
 ## ✅ Ep12 · ¿Por qué cada vez tienes menos ganas de salir de casa? (V12, PSICOLOGÍA EMOCIONAL) — FINAL ENTREGADO (out/Ep12Casa.mp4: 1080×1920, 30 fps, 137,23 s, H.264 + AAC 48 kHz, -14,8 LUFS, 0 errores, 0 negros, 0 silencios; render ≈ 20 min, 4 segmentos; la concatenación dejó 4116 de 4117 fotogramas: se pierde el último, en el fundido final)
 - Composición `Ep12Casa` (30 planos, 4117 fr, 137,23 s): `src/videos/ep12_casa/Ep12Casa.tsx` (tabla `EP12_SHOTS`, QA `Ep12QA`), escenas `Scenes12A.tsx` (D01–D17: gancho, la habitación que se cierra, espejo, rumiación, cinco minutos más, el mensaje, cenital, el día que desaparece, culpa, 3 a. m.) y `Scenes12B.tsx` (D18–D30: el círculo, el giro, activación conductual, cortinas, ducha, respuesta, chaqueta, agua, llamada, la puerta), kit `Kit12.tsx` (DeskChair, BlanketCape, ChatScreen, ListPaper, TopHand, TopLight).
 - Audio: `public/audio/ep12_casa_clean.wav` (cuatro grupos de etiquetas TTS silenciados en su sitio: 54,45–56,15 / 74,65–76,35 / 88,85–91,0 / 107,15–109,85 s; original intacto en `ep12_casa.wav`) → `python3 -I tools/mix_ep12_audio.py` → `public/audio/ep12_casa_mix.mp3`.
