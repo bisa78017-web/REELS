@@ -7,13 +7,13 @@ export type Role = { L: Look7; O: Outfit7; body?: Stand7['body'] };
 const base = { hairShade: '#0a0707', hairLight: '#5a4636', iris: '#3a2416' };
 /** Protagonist (~25): medium-brown skin, tousled dark-brown hair, thick-ish brows, dusty-blue hoodie over a cream tee, dark jeans. */
 export const ELIAN: Role = {
-  L: { skin: '#d4a07c', skinShade: '#a8705a', skinDeep: '#7a4a3c', skinLight: '#f0c8a4', blush: '#cc7a64', lip: '#a45c52', ...base, hair: 'tousled', hairBase: '#2a1c14', hairLight: '#6a4e3a', browK: 1.15 } as Look7,
+  L: { skin: '#d4a07c', skinShade: '#a8705a', skinDeep: '#7a4a3c', skinLight: '#f0c8a4', blush: '#cc7a64', lip: '#a45c52', ...base, hair: 'tousled', hairBase: '#2a1c14', hairLight: '#6a4e3a', browK: 1.15, headK: 0.88 } as Look7,
   O: { top: '#5f7d98', topShade: '#3e566e', topLight: '#86a2ba', inner: '#5f7d98', innerShade: '#3e566e', bottom: '#2e3a50', bottomShade: '#1a2232', bottomLight: '#4a5a74', shoe: '#ecebe6', shoeShade: '#b8b6ae', hood: '#567290' },
-  body: { w: 0.98, h: 1.03 },
+  body: { w: 1.0, h: 1.08 },
 };
 /** Clara — the person he struggles to talk to (close friend / partner): bun, oat cardigan, attentive. */
 export const CLARA: Role = {
-  L: { skin: '#e8c0a0', skinShade: '#b88870', skinDeep: '#8a5a4c', skinLight: '#fbe0c8', blush: '#e09080', lip: '#b8605e', ...base, hair: 'bun', hairBase: '#4a2e20', hairLight: '#8a5a3e', iris: '#4a3a2a' } as Look7,
+  L: { skin: '#e8c0a0', skinShade: '#b88870', skinDeep: '#8a5a4c', skinLight: '#fbe0c8', blush: '#e09080', lip: '#b8605e', ...base, hair: 'bun', hairBase: '#4a2e20', hairLight: '#8a5a3e', iris: '#4a3a2a', headK: 0.92 } as Look7,
   O: { top: '#d8c4a4', topShade: '#ae9878', topLight: '#f0e0c4', inner: '#6a4a5a', innerShade: '#4a3040', bottom: '#3a3440', bottomShade: '#221e28', bottomLight: '#56506a', shoe: '#5a3a2a', shoeShade: '#3a2418' },
   body: { w: 0.92, h: 0.97 },
 };

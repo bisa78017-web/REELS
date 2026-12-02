@@ -1,11 +1,12 @@
 # HANDOFF — SHADO CLIPS
 
-## Ep10 · ¿Por qué te quedas callado cuando algo te duele? (V11, PSICOLOGÍA EMOCIONAL) — 4 FRAMES ENTREGADOS · ESPERANDO APROBACIÓN
-- Audio `public/audio/ep10_psico.wav` (92,31 s → 2770 fr). Whisper: `work/ep10/ep10_words.json` (266 palabras).
-- AVISO: el TTS leyó tres etiquetas en voz alta: «Serio, reflexivo» (49,22–50,30 s), «Empático, sincero» (66,10–67,30 s), «Reflectivo, heartfelt» (80,47–81,74 s). Propuesta preparada en `work/ep10/ep10_psico_clean_PROPUESTA.wav` (silenciadas en su sitio). No se usa hasta la autorización.
-- V11: `src/v11/` (SetsV11: cocina en dos luces, habitación nocturna, cafetería; CastV11: ELIAN, CLARA, FRIENDS; ActingV11: seatPose, blinkOrganic, breathe, gaze, Ghost, ThoughtWord) + rig (expresiones smile/laugh/fakeSmile/hesitant/hurt, pelo tousled, HoodV11).
-- Nueva skill: `.claude/skills/shado-psicologia-emocional/SKILL.md`.
-- Validación: `Ep10ValV11` → `out/ep10_validacion/`.
+## ✅ Ep10 · ¿Por qué te quedas callado cuando algo te duele? (V11, PSICOLOGÍA EMOCIONAL) — RENDER FINAL (out/Ep10Psico.mp4)
+- Composición `Ep10Psico` (21 planos, 2770 fr, 92,33 s): `src/videos/ep10_psico/Ep10Psico.tsx` (tabla `EP10_SHOTS`, QA `Ep10QA`, preview `Ep10Preview15`), escenas `Scenes10.tsx` (B01–B21).
+- Audio: `public/audio/ep10_psico_clean.wav` (tres etiquetas TTS silenciadas en su sitio: 49,22–50,30 / 66,10–67,30 / 80,47–81,74 s; original intacto en `ep10_psico.wav`) → mezcla `python3 -I tools/mix_ep10_audio.py` → `public/audio/ep10_psico_mix.mp3` (-14,5 LUFS).
+- Lip-sync: `src/videos/ep10_psico/voiceEnv.ts` (`tools/voice_env.py`). Subtítulos: `tools/make_ep10_subs.py` → `words.ts`.
+- V11: `src/v11/` (SetsV11: cocina tarde/dorada, habitación, café, salón, calle noche; CastV11; ActingV11). Skill: `.claude/skills/shado-psicologia-emocional/SKILL.md` §10.
+- Render: `bash tools/render_segments.sh Ep10Psico 2770 public/audio/ep10_psico_mix.mp3 1200 4` (checkpoints en `out/seg_Ep10Psico/`).
+- QA: `work/ep10/qa_sheet.jpg` (21 planos), `out/Ep10Preview15.mp4` (prueba interna de lip-sync y benchmark).
 
 ## ✅ Ep09 · Bukele y la crisis de Haití (V10.1) — FINAL ENTREGADO (out/Ep09Bukele.mp4: 1080×1920, 30 fps, 6429 fr, 214.3 s, H.264 + AAC, -14.8 LUFS, 0 errores, 0 negros, 0 silencios; render 17 min)
 - Composición `Ep09Bukele` (47 planos, 6429 fr): `src/videos/ep09_bukele/Ep09Bukele.tsx`, escenas `Scenes09A/B/C.tsx`, kit `Kit09.tsx` (XPost, PhoneCloseUp, MapRoute, RimSil, InfoCard).

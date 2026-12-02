@@ -129,3 +129,47 @@ const Cafe: React.FC = () => (
 );
 export const CAFE = registerStatic('ep10_cafe_v1', { b: B, blur: 14, C: Cafe });
 void LeafClump;
+
+// ---------------------------------------------------------------- LIVING ROOM AT NIGHT (distance scene): long sofa, TV glow, lamp, blinds
+const Living: React.FC = () => (
+  <g>
+    <MatDefs p="lv" />
+    <rect x={-400} y={-400} width={1900} height={3000} fill="#3a4258" />
+    <Tex p="lv" k="concrete" x={-400} y={-400} w={1900} h={2000} o={0.25} />
+    <rect x={-300} y={300} width={460} height={620} fill="#141c30" stroke="#1c2232" strokeWidth={12} />{Array.from({ length: 15 }, (_, i) => <rect key={i} x={-300} y={310 + i * 40} width={460} height={16} fill="#6a7aa0" opacity={0.4} />)}
+    <rect x={620} y={360} width={260} height={180} fill="#2a3040" stroke={INK7} strokeWidth={5} /><rect x={640} y={380} width={220} height={140} fill="#4a5a7a" /><rect x={940} y={330} width={200} height={260} fill="#2a3040" stroke={INK7} strokeWidth={5} /><rect x={960} y={350} width={160} height={220} fill="#6a5a7a" />
+    <rect x={1180} y={500} width={320} height={700} fill="#4a3a30" stroke={INK7} strokeWidth={4} />{[0, 1, 2, 3].map((r) => <g key={r}><rect x={1180} y={560 + r * 160} width={320} height={12} fill="#3a2a20" />{Array.from({ length: 8 }, (_, i) => <rect key={i} x={1200 + i * 34} y={490 + r * 160} width={26} height={70} fill={['#6a3a3a', '#3a5a7a', '#8a7a4a', '#4a6a4a'][(i + r) % 4]} stroke={INK7} strokeWidth={2} />)}</g>)}
+    {/* long sofa — the distance between the two sitters is the shot */}
+    <rect x={-300} y={1180} width={1500} height={220} rx={40} fill="#5a5466" stroke={INK7} strokeWidth={6} />
+    <rect x={-340} y={1300} width={1580} height={230} rx={40} fill="#4e485a" stroke={INK7} strokeWidth={6} />
+    {[100, 500, 900].map((x) => <path key={x} d={`M${x},1310 L${x},1520`} stroke="#3a3446" strokeWidth={5} />)}
+    <rect x={-380} y={1240} width={120} height={300} rx={36} fill="#5a5466" stroke={INK7} strokeWidth={5} /><rect x={1180} y={1240} width={120} height={300} rx={36} fill="#5a5466" stroke={INK7} strokeWidth={5} />
+    <path d="M-200,1200 C-200,1150 -60,1150 -50,1210 C-60,1250 -190,1250 -200,1200 Z" fill="#8a7a9a" stroke={INK7} strokeWidth={4} />
+    <g transform="translate(1340,1240)"><path d="M-60,-300 L60,-300 L40,-200 L-40,-200 Z" fill="#e8d8b8" stroke={INK7} strokeWidth={4} /><path d="M0,-200 L0,0" stroke="#2a2a2e" strokeWidth={8} /><Glow p="lv" x={0} y={-220} rx={240} ry={200} c="#ffc070" o={0.3} /></g>
+    <rect x={-400} y={1540} width={1900} height={1060} fill="#3a3430" /><Tex p="lv" k="wood" x={-400} y={1540} w={1900} h={1060} o={0.6} />
+    <ellipse cx={450} cy={1900} rx={800} ry={180} fill="#6a5a6a" opacity={0.6} />
+    <g transform="translate(450,1800)"><rect x={-300} y={-20} width={600} height={24} fill="#5a4a3e" stroke={INK7} strokeWidth={4} /><path d="M-280,4 L-280,120 M280,4 L280,120" stroke="#3a302a" strokeWidth={12} /><rect x={-120} y={-34} width={90} height={14} rx={6} fill="#1c1c20" /><g transform="translate(140,-20)"><path d="M-26,0 L-22,-56 L22,-56 L26,0 Z" fill="#c8c0b0" stroke={INK7} strokeWidth={3} /></g></g>
+    <polygon points="450,2600 -400,2600 -400,1600 300,1500" fill="#8ab0e8" opacity={0.1} />
+    <rect x={-400} y={-400} width={1900} height={3000} fill="#101a34" opacity={0.25} style={{ mixBlendMode: 'multiply' }} />
+    <Tex p="lv" k="grainy" x={-400} y={-400} w={1900} h={3000} o={0.22} />
+  </g>
+);
+export const LIVING = registerStatic('ep10_living_v1', { b: B, blur: 14, C: Living });
+
+// ---------------------------------------------------------------- STREET AT NIGHT (walk home): wet pavement, shop windows, streetlights
+const StreetNight: React.FC = () => (
+  <g>
+    <MatDefs p="sn" />
+    <linearGradient id="snsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#080c1c" /><stop offset="1" stopColor="#24304e" /></linearGradient>
+    <rect x={-400} y={-400} width={1900} height={3000} fill="url(#snsky)" />
+    {[-400, 0, 420, 860, 1200].map((x, i) => <g key={i}><rect x={x} y={500 - (i % 2) * 200} width={[380, 400, 420, 320, 300][i]} height={1100 + (i % 2) * 200} fill={['#2a2e3c', '#323646', '#282c38', '#30343e', '#2a2e3a'][i]} stroke={INK7} strokeWidth={4} />
+      {Array.from({ length: 6 }, (_, r) => Array.from({ length: 4 }, (_, c) => <rect key={`${r}${c}`} x={x + 30 + c * 90} y={560 - (i % 2) * 200 + r * 130} width={50} height={70} fill={rr(i * 31 + r * 7 + c) < 0.35 ? '#ffd890' : '#1a1e28'} opacity={0.9} />))}
+      <rect x={x + 20} y={1300} width={[380, 400, 420, 320, 300][i] - 40} height={300} fill={['#ffcf8a', '#9ad0e8', '#ffb070', '#c8a0e8', '#ffd890'][i]} opacity={0.55} stroke={INK7} strokeWidth={4} /></g>)}
+    <rect x={-400} y={1600} width={1900} height={1000} fill="#1c2030" /><Tex p="sn" k="concrete" x={-400} y={1600} w={1900} h={1000} o={0.6} />
+    {[[-100, '#ffcf8a'], [300, '#9ad0e8'], [700, '#ffb070'], [1050, '#c8a0e8']].map(([x, c], i) => <ellipse key={i} cx={Number(x)} cy={1800 + (i % 2) * 120} rx={200} ry={60} fill={String(c)} opacity={0.18} />)}
+    {[[60, 1640], [960, 1640]].map(([x, y], i) => <g key={i}><path d={`M${x},${y} L${x},${y - 900}`} stroke="#14161c" strokeWidth={14} /><path d={`M${x},${y - 900} q60,-20 100,10`} stroke="#14161c" strokeWidth={10} fill="none" /><ellipse cx={x + 100} cy={y - 880} rx={30} ry={14} fill="#ffe8b0" /><Glow p="sn" x={x + 100} y={y - 860} rx={160} ry={120} c="#ffe0a0" o={0.4} /><polygon points={`${x + 100},${y - 870} ${x - 100},${y + 10} ${x + 300},${y + 10}`} fill="#ffe0a0" opacity={0.08} /></g>)}
+    <path d="M-400,2000 L1500,2000" stroke="#3a3e4a" strokeWidth={6} />
+    <Tex p="sn" k="grainy" x={-400} y={-400} w={1900} h={3000} o={0.25} />
+  </g>
+);
+export const STREET_NIGHT = registerStatic('ep10_street_night_v1', { b: B, blur: 12, C: StreetNight });

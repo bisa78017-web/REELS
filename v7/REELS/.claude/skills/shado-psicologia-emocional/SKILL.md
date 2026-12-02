@@ -51,3 +51,14 @@ Base técnica: la skill principal `shado-clips-2d-reels` (rig, sets horneados, r
 
 ## 9. Rendimiento
 - Fondos horneados con variante desenfocada (`blur` 14) para el foco selectivo. Las figuras imaginadas usan filtros de color baratos (sin blur). La risa y la respiración son pose procedural, no fotogramas extra.
+
+## 10. Aprendizajes de producción (Ep10, cortometraje completo)
+- **Lip-sync con la voz real**: `python3 -I tools/voice_env.py <voz.wav> <frames> <out.ts> <NOMBRE>` genera una envolvente RMS por fotograma (0..1). En la escena: `talk={lip(globalFrame, a, b)}` solo dentro de la ventana de la frase dicha por el personaje (`G(f, t0)` = f + round(t0·30) − 6 por el fundido de entrada). Úsalo SOLO en las frases en primera persona («No pasa nada», «No sé cómo explicarlo…»); el resto del tiempo la boca descansa.
+- **Cuello / cabeza (definitivo)**: capucha trasera `HoodBackV11` dibujada ANTES de `NeckV9` (el cuello sale del hueco oscuro de la capucha) + `HoodV11` doblada con cordones DESPUÉS del cuello del torso; cabeza un poco menor (`Look7.headK` 0.88) y cuerpo más alto (`body.h` 1.08) = adulto joven, no niño. Versión adolescente del mismo personaje en recuerdos: `headK` ≈ 1.02, `body` 0.86/0.88, otra prenda (sin capucha).
+- **Recuerdos**: mismo set horneado + overlay `Memory` (rect `mix-blend-mode: color` violeta 0.28 + multiply + viñeta radial) — barato y coherente; un fundido a negro (`dip`) al entrar y salir de cada bloque emocional.
+- **Reflejo en la ventana** (contradicción interior/exterior): copia del personaje con OTRA expresión (`hurt`) dentro de un `clipPath` del cristal, pasada por `Ghost` y con un rect oscuro detrás; animar su opacidad (0.36→0.64) como "rack focus" emocional.
+- **Palabras que se disuelven** al tener a la persona delante: `<text>` con opacidad ↓, deriva ↑ y `letterSpacing` ↑.
+- **Escribir y borrar un mensaje**: barra de texto en la pantalla del móvil que crece (4 fr/carácter) y se borra al doble de velocidad; el móvil acaba boca abajo (`front` cambia a un rectángulo plano) + golpe sordo en la mezcla.
+- **Risa en grupo**: `expr 'laugh'`, `breathe` rápida y profunda, cabeza hacia atrás con `|sin|`, una mano a la boca/pecho; cada amigo con fase distinta.
+- **Mezcla** (`tools/mix_ep10_audio.py`): piano de ataque suave (filtrado ≤3,2 kHz) + pads; tono por bloque (La menor → Fa menor recuerdos → Re menor noche → casi nada en «No pasa nada» → Do mayor café → Fa/Do mayor final); caídas extra de −9 dB bajo las dos frases clave; reloj de pared (tic cada 1 s) para el tiempo que pasa en silencio.
+- **Rendimiento**: 21 planos, 6 decorados horneados (+ variante desenfocada), ≈0,15 s/fotograma con bundling (preview 15 s en 98 s).
