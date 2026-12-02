@@ -1,6 +1,6 @@
 # HANDOFF — SHADO CLIPS
 
-## ✅ Ep11 · Cuando tu infancia te enseñó a vivir en alerta (V12, PSICOLOGÍA EMOCIONAL) — RENDER FINAL (out/Ep11Alerta.mp4)
+## ✅ Ep11 · Cuando tu infancia te enseñó a vivir en alerta (V12, PSICOLOGÍA EMOCIONAL) — FINAL ENTREGADO (out/Ep11Alerta.mp4: 1080×1920, 30 fps, 2921 fr, 97,37 s, H.264 + AAC 48 kHz, -14,8 LUFS, 0 errores, 0 negros, 0 silencios; render ≈ 12 min, 3 segmentos)
 - Composición `Ep11Alerta` (29 planos, 2921 fr, 97,34 s): `src/videos/ep11_alerta/Ep11Alerta.tsx` (tabla `EP11_SHOTS`, QA `Ep11QA`), escenas `Scenes11A.tsx` (C01–C16: gancho, infancia, pasos) y `Scenes11B.tsx` (C17–C29: vida adulta, giro, cierre), kit `Kit11.tsx` (Armchair, KidQuilt, LightStripe, Ripple, Wash, Phone11, Laptop, Notebook, Plate, MARCO, INES).
 - Audio: `public/audio/ep11_alerta_clean.wav` (tres etiquetas TTS silenciadas en su sitio: 50,76–51,95 / 65,44–66,40 / 77,80–79,20 s; original intacto en `ep11_alerta.wav`) → `python3 -I tools/mix_ep11_audio.py` → `public/audio/ep11_alerta_mix.mp3`.
 - Subtítulos: `tools/make_ep11_subs.py` → `words.ts`. Validación aprobada: `Ep11ValV12` → `out/Ep11_validacion_4frames.jpg`.
