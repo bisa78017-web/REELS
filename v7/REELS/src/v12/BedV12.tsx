@@ -31,11 +31,11 @@ export const Blanket: React.FC<{ x0: number; x1: number; top: number; s: number;
     </g>;
   };
 /** A hand + phone on top of the blanket (the arm is under it): the phone screen lights the face. */
-export const PhoneHand: React.FC<{ x: number; y: number; s: number; L: Look7; O: Outfit7; rot?: number; glow?: number; pose?: HandPose; screen?: string }> = ({ x, y, s, L, O, rot = 0, glow = 1, pose = 'hold', screen = '#cfe4f4' }) => (
+export const PhoneHand: React.FC<{ x: number; y: number; s: number; L: Look7; O: Outfit7; rot?: number; glow?: number; pose?: HandPose; screen?: string; children?: React.ReactNode; sleeve?: boolean }> = ({ x, y, s, L, O, rot = 0, glow = 1, pose = 'hold', screen = '#cfe4f4', children, sleeve = true }) => (
   <g transform={`translate(${x},${y}) rotate(${rot}) scale(${s})`}>
-    <path d="M40,70 C70,110 130,140 210,160" stroke={INK7} strokeWidth={66} strokeLinecap="round" fill="none" /><path d="M40,70 C70,110 130,140 210,160" stroke={O.top} strokeWidth={58} strokeLinecap="round" fill="none" />
-    <path d="M60,100 C90,130 140,150 210,166" stroke={O.topShade} strokeWidth={18} strokeLinecap="round" fill="none" opacity={0.6} /><path d="M26,52 L52,84" stroke={O.topShade} strokeWidth={12} strokeLinecap="round" />
-    <g transform="rotate(-8)"><rect x={-42} y={-80} width={84} height={156} rx={12} fill="#16181c" stroke={INK7} strokeWidth={4} /><rect x={-35} y={-70} width={70} height={136} rx={6} fill={screen} opacity={0.35 + glow * 0.65} /></g>
+    {sleeve ? <><path d="M40,70 C70,110 130,140 210,160" stroke={INK7} strokeWidth={66} strokeLinecap="round" fill="none" /><path d="M40,70 C70,110 130,140 210,160" stroke={O.top} strokeWidth={58} strokeLinecap="round" fill="none" />
+    <path d="M60,100 C90,130 140,150 210,166" stroke={O.topShade} strokeWidth={18} strokeLinecap="round" fill="none" opacity={0.6} /><path d="M26,52 L52,84" stroke={O.topShade} strokeWidth={12} strokeLinecap="round" /></> : null}
+    <g transform="rotate(-8)"><rect x={-42} y={-80} width={84} height={156} rx={12} fill="#16181c" stroke={INK7} strokeWidth={4} /><rect x={-35} y={-70} width={70} height={136} rx={6} fill={screen} opacity={0.35 + glow * 0.65} />{children}</g>
     <Hand7 x={18} y={40} rot={-20} s={1} c={L.skin} sh={L.skinShade} lt={L.skinLight} pose={pose} />
   </g>
 );

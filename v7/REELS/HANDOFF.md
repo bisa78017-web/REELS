@@ -1,11 +1,11 @@
 # HANDOFF — SHADO CLIPS
 
-## Ep12 · ¿Por qué cada vez tienes menos ganas de salir de casa? (V12, PSICOLOGÍA EMOCIONAL) — 4 FRAMES ENTREGADOS · ESPERANDO APROBACIÓN
-- Audio `public/audio/ep12_casa.wav` (137,23 s → 4117 fr). Whisper: `work/ep12/ep12_words.json` (292 palabras).
-- AVISO: el TTS leyó cuatro grupos de etiquetas: «Íntimo, vulnerable» (54,5 s), «Serio, explicativo» (74,7 s), «Gentil, incurador» (88,9 s), «Cálido. Reasegurante» (107,2 s). Propuesta silenciada en su sitio: `public/audio/ep12_casa_clean.wav` (= `work/ep12/ep12_casa_clean_PROPUESTA.wav`). Original intacto.
-- Subtítulos: `tools/make_ep12_subs.py` → `src/videos/ep12_casa/words.ts` (54 bloques, 281/284; «rumiación» y «Sal a caminar» corregidos: la voz dice «rumeación» y «Sale»).
-- V12 habitación-personaje: `src/v12/RoomV12.tsx` (ROOM12 horneado + capas vivas `Daylight` (cielo por hora, haz de sol, cortinas), `DayGrade`, `RoomClock`, `Lamps`, `Mess`, `DoorOpen`, `RGlow`), `src/v12/BedV12.tsx` (`LyingPerson`, `Blanket`, `PhoneHand`).
-- Validación: `Ep12Val` (`src/videos/ep12_casa/ValidationEp12.tsx`) → `out/Ep12_validacion_4frames.jpg`.
+## ✅ Ep12 · ¿Por qué cada vez tienes menos ganas de salir de casa? (V12, PSICOLOGÍA EMOCIONAL) — RENDER FINAL (out/Ep12Casa.mp4)
+- Composición `Ep12Casa` (30 planos, 4117 fr, 137,23 s): `src/videos/ep12_casa/Ep12Casa.tsx` (tabla `EP12_SHOTS`, QA `Ep12QA`), escenas `Scenes12A.tsx` (D01–D17: gancho, la habitación que se cierra, espejo, rumiación, cinco minutos más, el mensaje, cenital, el día que desaparece, culpa, 3 a. m.) y `Scenes12B.tsx` (D18–D30: el círculo, el giro, activación conductual, cortinas, ducha, respuesta, chaqueta, agua, llamada, la puerta), kit `Kit12.tsx` (DeskChair, BlanketCape, ChatScreen, ListPaper, TopHand, TopLight).
+- Audio: `public/audio/ep12_casa_clean.wav` (cuatro grupos de etiquetas TTS silenciados en su sitio: 54,45–56,15 / 74,65–76,35 / 88,85–91,0 / 107,15–109,85 s; original intacto en `ep12_casa.wav`) → `python3 -I tools/mix_ep12_audio.py` → `public/audio/ep12_casa_mix.mp3`.
+- V12: `src/v12/RoomV12.tsx` (ROOM12, BATH12 visto desde el espejo, BEDTOP cenital; `Daylight`, `DayGrade`, `RoomClock`, `Lamps`, `Mess`, `DoorOpen`, `RGlow`, `SinkFG`, `MirrorFog`), `src/v12/BedV12.tsx` (`LyingPerson`, `Blanket`, `PhoneHand` con contenido de pantalla). Skill §13–§14.
+- Render: `bash tools/render_segments.sh Ep12Casa 4117 public/audio/ep12_casa_mix.mp3 1200 4` (checkpoints en `out/seg_Ep12Casa/`). Benchmark: plano más pesado ≈ 0,2 s/fr con bundling.
+- QA: `work/ep12/qa_sheet.jpg` (30 planos). Validación aprobada: `out/Ep12_validacion_4frames.jpg`.
 
 ## ✅ Ep11 · Cuando tu infancia te enseñó a vivir en alerta (V12, PSICOLOGÍA EMOCIONAL) — FINAL ENTREGADO (out/Ep11Alerta.mp4: 1080×1920, 30 fps, 2921 fr, 97,37 s, H.264 + AAC 48 kHz, -14,8 LUFS, 0 errores, 0 negros, 0 silencios; render ≈ 12 min, 3 segmentos)
 - Composición `Ep11Alerta` (29 planos, 2921 fr, 97,34 s): `src/videos/ep11_alerta/Ep11Alerta.tsx` (tabla `EP11_SHOTS`, QA `Ep11QA`), escenas `Scenes11A.tsx` (C01–C16: gancho, infancia, pasos) y `Scenes11B.tsx` (C17–C29: vida adulta, giro, cierre), kit `Kit11.tsx` (Armchair, KidQuilt, LightStripe, Ripple, Wash, Phone11, Laptop, Notebook, Plate, MARCO, INES).
