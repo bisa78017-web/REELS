@@ -1,6 +1,6 @@
 # HANDOFF — SHADO CLIPS
 
-## ✅ Ep13 · ¿Por qué te alejas de las personas que más quieres? (V13, guion original, actuación a dos) — RENDER FINAL (out/Ep13Apego.mp4)
+## ✅ Ep13 · ¿Por qué te alejas de las personas que más quieres? (V13, guion original, actuación a dos) — FINAL ENTREGADO (out/Ep13Apego.mp4: 1080×1920, 30 fps, 3006 fr exactos, 100,2 s, H.264 + AAC 48 kHz, -14,8 LUFS, 0 errores, 0 negros, 0 silencios; render ≈ 13 min, 3 segmentos)
 - Composición `Ep13Apego` (26 planos, 3006 fr, 100,18 s): `src/videos/ep13_apego/Ep13Apego.tsx` (tabla `EP13_SHOTS`, QA `Ep13QA`), escenas `Scenes13A.tsx` (E01–E14: el mensaje borrado, la azotea, apego evitativo, el niño a un brazo de distancia, la madre ocupada, las lágrimas que se seca solo, las cajas, el café, la despedida en la puerta) y `Scenes13B.tsx` (E15–E26: la noche, la capucha, el amanecer, el mensaje enviado, la ayuda aceptada, la foto, la calle, la última tarde), kit `Kit13.tsx` (EL_HOOD, ChatHistory, ChatSend, Boxes, PastGrade, DawnWindow).
 - Audio: `public/audio/ep13_apego_fix.wav` («soledad» injertado en 71,5 s) → `python3 -I tools/mix_ep13_audio.py` → `public/audio/ep13_apego_mix.mp3`.
 - Rig: `Look7.hoodUp` (capucha de sudadera levantada: concha trasera + borde que enmarca la cara). V13: SetsV13, CastV13 (LUCIA), DuetV13. Skill §15–§16.
