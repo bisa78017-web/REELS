@@ -1,6 +1,6 @@
 # HANDOFF — SHADO CLIPS
 
-## ✅ Ep12 · ¿Por qué cada vez tienes menos ganas de salir de casa? (V12, PSICOLOGÍA EMOCIONAL) — RENDER FINAL (out/Ep12Casa.mp4)
+## ✅ Ep12 · ¿Por qué cada vez tienes menos ganas de salir de casa? (V12, PSICOLOGÍA EMOCIONAL) — FINAL ENTREGADO (out/Ep12Casa.mp4: 1080×1920, 30 fps, 137,23 s, H.264 + AAC 48 kHz, -14,8 LUFS, 0 errores, 0 negros, 0 silencios; render ≈ 20 min, 4 segmentos; la concatenación dejó 4116 de 4117 fotogramas: se pierde el último, en el fundido final)
 - Composición `Ep12Casa` (30 planos, 4117 fr, 137,23 s): `src/videos/ep12_casa/Ep12Casa.tsx` (tabla `EP12_SHOTS`, QA `Ep12QA`), escenas `Scenes12A.tsx` (D01–D17: gancho, la habitación que se cierra, espejo, rumiación, cinco minutos más, el mensaje, cenital, el día que desaparece, culpa, 3 a. m.) y `Scenes12B.tsx` (D18–D30: el círculo, el giro, activación conductual, cortinas, ducha, respuesta, chaqueta, agua, llamada, la puerta), kit `Kit12.tsx` (DeskChair, BlanketCape, ChatScreen, ListPaper, TopHand, TopLight).
 - Audio: `public/audio/ep12_casa_clean.wav` (cuatro grupos de etiquetas TTS silenciados en su sitio: 54,45–56,15 / 74,65–76,35 / 88,85–91,0 / 107,15–109,85 s; original intacto en `ep12_casa.wav`) → `python3 -I tools/mix_ep12_audio.py` → `public/audio/ep12_casa_mix.mp3`.
 - V12: `src/v12/RoomV12.tsx` (ROOM12, BATH12 visto desde el espejo, BEDTOP cenital; `Daylight`, `DayGrade`, `RoomClock`, `Lamps`, `Mess`, `DoorOpen`, `RGlow`, `SinkFG`, `MirrorFog`), `src/v12/BedV12.tsx` (`LyingPerson`, `Blanket`, `PhoneHand` con contenido de pantalla). Skill §13–§14.
