@@ -17,6 +17,7 @@ export interface Look7 {
   beard?: string; // V10: short trimmed beard colour (jaw + chin, mouth left clear)
   browK?: number; // V10: brow thickness multiplier (1 = default)
   headK?: number; // V11: head size relative to body (1 = default; 0.88–0.92 = adult proportions)
+  hoodUp?: string; // V13: hoodie hood pulled UP over the head (fabric colour): back shell + rim framing the face
   child?: boolean; // V12: child face (rounder jaw, larger/lower eyes, small nose & mouth, fine brows) — same identity, younger age
 }
 
@@ -380,6 +381,7 @@ export const Head7: React.FC<{
   return (
     <g transform={`${flip ? 'scale(-1,1) ' : ''}scale(1.03,0.97)`}>
       <clipPath id={`${id}_face`}><path d={F} /></clipPath>
+      {showBack && L.hoodUp ? <path d="M-206,190 C-250,0 -232,-262 -36,-310 C130,-336 256,-224 246,-16 C242,90 218,180 186,230 L-176,230 Z" fill={L.hoodUp} stroke={INK7} strokeWidth={6} strokeLinejoin="round" /> : null}
       {showBack ? <Hair L={L} part="back" lit={lit} id={id} /> : null}
       {showBack && !noNeck ? <>
       {/* neck (legacy: head-attached; bodies now use NeckV9 anchored to the torso) */}
@@ -467,6 +469,12 @@ export const Head7: React.FC<{
       {/* face outline */}
       <path d={F} fill="none" stroke={INK7} strokeWidth={6.5} strokeLinejoin="round" />
       <Hair L={L} part="front" lit={lit} id={id} />
+      {L.hoodUp ? <g>
+        <path d="M-206,170 C-250,-10 -228,-262 -34,-312 C132,-338 258,-224 246,-10 C242,80 226,150 204,186 L186,130 C202,0 172,-166 4,-214 C-140,-190 -168,-70 -170,150 Z" fill={L.hoodUp} stroke={INK7} strokeWidth={6} strokeLinejoin="round" />
+        <path d="M-170,150 C-168,-70 -140,-190 4,-214 C172,-166 202,0 186,130" fill="none" stroke="#000" strokeOpacity={0.28} strokeWidth={16} />
+        <path d="M-120,-270 C-40,-300 60,-300 140,-260" fill="none" stroke="#fff" strokeOpacity={0.14} strokeWidth={10} />
+        <path d="M-150,40 C-160,120 -156,180 -150,230 M176,60 C186,130 184,190 176,236" fill="none" stroke="#e8e4dc" strokeWidth={5} strokeLinecap="round" />
+      </g> : null}
       {L.mask ? <g>
         <path d="M-118,50 C-60,32 80,28 150,42 L152,138 C112,192 -40,204 -112,152 Z" fill={L.mask} />
         <path d="M-112,120 C-40,160 80,160 152,110 L152,138 C112,192 -40,204 -112,152 Z" fill="#000" opacity={0.14} />
