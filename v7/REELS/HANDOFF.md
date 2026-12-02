@@ -1,6 +1,6 @@
 # HANDOFF — SHADO CLIPS
 
-## ✅ Ep10 · ¿Por qué te quedas callado cuando algo te duele? (V11, PSICOLOGÍA EMOCIONAL) — RENDER FINAL (out/Ep10Psico.mp4)
+## ✅ Ep10 · ¿Por qué te quedas callado cuando algo te duele? (V11, PSICOLOGÍA EMOCIONAL) — FINAL ENTREGADO (out/Ep10Psico.mp4: 1080×1920, 30 fps, 2770 fr, 92,33 s, H.264 + AAC 48 kHz, -14,8 LUFS, 0 errores, 0 negros, 0 silencios; render ≈ 10 min, 3 segmentos)
 - Composición `Ep10Psico` (21 planos, 2770 fr, 92,33 s): `src/videos/ep10_psico/Ep10Psico.tsx` (tabla `EP10_SHOTS`, QA `Ep10QA`, preview `Ep10Preview15`), escenas `Scenes10.tsx` (B01–B21).
 - Audio: `public/audio/ep10_psico_clean.wav` (tres etiquetas TTS silenciadas en su sitio: 49,22–50,30 / 66,10–67,30 / 80,47–81,74 s; original intacto en `ep10_psico.wav`) → mezcla `python3 -I tools/mix_ep10_audio.py` → `public/audio/ep10_psico_mix.mp3` (-14,5 LUFS).
 - Lip-sync: `src/videos/ep10_psico/voiceEnv.ts` (`tools/voice_env.py`). Subtítulos: `tools/make_ep10_subs.py` → `words.ts`.
