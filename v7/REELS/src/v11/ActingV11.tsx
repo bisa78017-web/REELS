@@ -45,3 +45,8 @@ export const ThoughtWord: React.FC<{ text: string; x: number; y: number; f: numb
   const o = Math.sin(t * Math.PI) * 0.85;
   return <text x={x + t * 20} y={y - t * 30} fontSize={size} fontFamily="Georgia, serif" fontStyle="italic" fill={c} opacity={o} letterSpacing={1}>{text}</text>;
 };
+/** V12 secondary motion for hand targets: a slow, per-character drift (body units) so arms never freeze in place. Add to wr/hand targets. */
+export const sway = (f: number, seed: number, amp = 8): P2 => [Math.sin(f * 0.043 + seed * 1.3) * amp + Math.sin(f * 0.11 + seed) * amp * 0.3, Math.sin(f * 0.037 + seed * 2.1) * amp * 0.7];
+export const addP = (a: P2, b: P2): P2 => [a[0] + b[0], a[1] + b[1]];
+/** V12 seat integration: SeatedPerson y so the hips rest ON a surface whose top is at seatTop (sink = cushion give, body units). */
+export const seatY = (seatTop: number, s: number, sink = 12) => seatTop + (250 - sink) * s;

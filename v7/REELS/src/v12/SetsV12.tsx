@@ -222,3 +222,29 @@ const HomeGold: React.FC = () => (
   </g>
 );
 export const HOME_GOLD = registerStatic('ep11_home_gold_v1', { b: B, blur: 14, C: HomeGold });
+
+// ---------------------------------------------------------------- THERAPY ROOM (calm, neutral-warm daylight): two armchairs, rug, plants, tissues
+const Therapy: React.FC = () => (
+  <g>
+    <MatDefs p="th" />
+    <rect x={-400} y={-400} width={1900} height={3000} fill="#d8ccb8" />
+    <Tex p="th" k="concrete" x={-400} y={-400} w={1900} h={1900} o={0.18} />
+    <linearGradient id="thsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e8e0c8" /><stop offset="1" stopColor="#f8f0dc" /></linearGradient>
+    <rect x={300} y={260} width={520} height={760} fill="url(#thsky)" stroke="#6a5a48" strokeWidth={10} />
+    <path d="M300,760 C420,720 560,760 680,730 C740,716 790,724 820,720 L820,1020 L300,1020 Z" fill="#a8b890" opacity={0.6} />
+    <rect x={552} y={260} width={14} height={760} fill="#6a5a48" />
+    <path d="M260,240 C300,500 270,780 300,1050 L380,1050 C350,780 380,500 340,240 Z" fill="#f4ecdc" opacity={0.85} /><path d="M860,240 C820,500 850,780 820,1050 L740,1050 C770,780 740,500 780,240 Z" fill="#f4ecdc" opacity={0.85} />
+    <Plant x={200} y={1600} s={1.4} pot="#c8b8a0" leaf={['#4a7a4a', '#6a9a5a']} />
+    <rect x={960} y={360} width={420} height={1240} fill="#a88a68" stroke={INK7} strokeWidth={5} />
+    {[0, 1, 2, 3].map((r) => <g key={r}><rect x={960} y={620 + r * 240} width={420} height={14} fill="#7a5e44" />{Array.from({ length: 8 }, (_, i) => <rect key={i} x={980 + i * 46} y={530 + r * 240 + (i % 3) * 8} width={38} height={90 - (i % 3) * 8} fill={['#8a6a5a', '#6a7a8a', '#c8b080', '#7a8a6a', '#a88a9a'][(i + r) % 5]} stroke={INK7} strokeWidth={2} />)}</g>)}
+    <PhotoFrame x={-260} y={420} w={300} h={220} kind="beach" frame="#c8b090" />
+    <rect x={-400} y={1600} width={1900} height={1000} fill="#a88a6a" /><Tex p="th" k="wood" x={-400} y={1600} w={1900} h={1000} o={0.5} />
+    <ellipse cx={540} cy={1900} rx={760} ry={200} fill="#c8a888" stroke={INK7} strokeWidth={4} /><ellipse cx={540} cy={1900} rx={660} ry={160} fill="none" stroke="#e8d8c0" strokeWidth={8} />
+    <g transform="translate(540,1760)"><rect x={-90} y={-160} width={180} height={20} fill="#7a5e44" stroke={INK7} strokeWidth={4} /><path d="M-70,-140 L-70,0 M70,-140 L70,0" stroke="#5a4434" strokeWidth={10} /><rect x={-40} y={-210} width={80} height={50} rx={6} fill="#f4f4f0" stroke={INK7} strokeWidth={3} /><path d="M-10,-210 C-20,-250 20,-250 10,-210" fill="#ffffff" stroke={INK7} strokeWidth={2} /><g transform="translate(60,-160)"><path d="M-14,0 L-10,-40 L10,-40 L14,0 Z" fill="#e8e0d0" stroke={INK7} strokeWidth={2} /></g></g>
+    <polygon points="300,260 820,260 1300,2600 -200,2600" fill="#fff4dc" opacity={0.1} />
+    <Glow p="th" x={560} y={640} rx={420} ry={420} c="#fff0d0" o={0.25} />
+    <rect x={-400} y={-400} width={1900} height={3000} fill="#ffb060" opacity={0.05} style={{ mixBlendMode: 'multiply' }} />
+    <Tex p="th" k="grainy" x={-400} y={-400} w={1900} h={3000} o={0.18} />
+  </g>
+);
+export const THERAPY = registerStatic('ep11_therapy_v1', { b: B, blur: 14, C: Therapy });

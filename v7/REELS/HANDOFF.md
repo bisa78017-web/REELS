@@ -1,11 +1,12 @@
 # HANDOFF — SHADO CLIPS
 
-## Ep11 · Cuando tu infancia te enseñó a vivir en alerta (V12, PSICOLOGÍA EMOCIONAL) — 4 FRAMES ENTREGADOS · ESPERANDO APROBACIÓN
-- Audio `public/audio/ep11_alerta.wav` (97,34 s → 2921 fr). Whisper: `work/ep11/ep11_words.json` (304 palabras), `transcript.txt`.
-- AVISO: el TTS leyó tres etiquetas: «Serio, íntimo» (50,8–51,7 s), «Soft sadness» (65,5–66,1 s), «Empathetic reassuring» (77,9–78,8 s). Propuesta silenciada en su sitio (sin desplazar nada): `public/audio/ep11_alerta_clean.wav` (= `work/ep11/ep11_alerta_clean_PROPUESTA.wav`). Original intacto.
-- Subtítulos: `tools/make_ep11_subs.py` → `src/videos/ep11_alerta/words.ts` (50 bloques, 297/298 palabras; «vínculos» corregido; el troceado ya no corta tras artículos/conjunciones).
-- V12: `src/v12/SetsV12.tsx` (HOME_DAY/HOME_DUSK hogar de infancia, KID_ROOM noche con puerta entreabierta, OFFICE día, HOME_GOLD salón adulto; PhotoFrame, Toys), `src/v12/CastV12.tsx` (ELIAN_KID, ELIAN_KID_PJ, MOTHER, FATHER, NADIA), rig `Look7.child` (cara infantil), `Ghost warm`.
-- Validación: `Ep11ValV12` (`src/videos/ep11_alerta/ValidationV12.tsx`) → `out/Ep11_validacion_4frames.jpg`.
+## ✅ Ep11 · Cuando tu infancia te enseñó a vivir en alerta (V12, PSICOLOGÍA EMOCIONAL) — RENDER FINAL (out/Ep11Alerta.mp4)
+- Composición `Ep11Alerta` (29 planos, 2921 fr, 97,34 s): `src/videos/ep11_alerta/Ep11Alerta.tsx` (tabla `EP11_SHOTS`, QA `Ep11QA`), escenas `Scenes11A.tsx` (C01–C16: gancho, infancia, pasos) y `Scenes11B.tsx` (C17–C29: vida adulta, giro, cierre), kit `Kit11.tsx` (Armchair, KidQuilt, LightStripe, Ripple, Wash, Phone11, Laptop, Notebook, Plate, MARCO, INES).
+- Audio: `public/audio/ep11_alerta_clean.wav` (tres etiquetas TTS silenciadas en su sitio: 50,76–51,95 / 65,44–66,40 / 77,80–79,20 s; original intacto en `ep11_alerta.wav`) → `python3 -I tools/mix_ep11_audio.py` → `public/audio/ep11_alerta_mix.mp3`.
+- Subtítulos: `tools/make_ep11_subs.py` → `words.ts`. Validación aprobada: `Ep11ValV12` → `out/Ep11_validacion_4frames.jpg`.
+- V12: `src/v12/SetsV12.tsx` (HOME_DAY, HOME_DUSK, KID_ROOM, OFFICE, HOME_GOLD, THERAPY), `src/v12/CastV12.tsx`, rig `Look7.child`, `ActingV11` + `sway`/`addP`/`seatY`, `Ghost warm`. Skill: `.claude/skills/shado-psicologia-emocional/SKILL.md` §11–§12.
+- Render: `bash tools/render_segments.sh Ep11Alerta 2921 public/audio/ep11_alerta_mix.mp3 1200 4` (checkpoints en `out/seg_Ep11Alerta/`; relanzar reanuda).
+- QA: `work/ep11/qa_sheet.jpg` (29 planos).
 
 ## ✅ Ep10 · ¿Por qué te quedas callado cuando algo te duele? (V11, PSICOLOGÍA EMOCIONAL) — FINAL ENTREGADO (out/Ep10Psico.mp4: 1080×1920, 30 fps, 2770 fr, 92,33 s, H.264 + AAC 48 kHz, -14,8 LUFS, 0 errores, 0 negros, 0 silencios; render ≈ 10 min, 3 segmentos)
 - Composición `Ep10Psico` (21 planos, 2770 fr, 92,33 s): `src/videos/ep10_psico/Ep10Psico.tsx` (tabla `EP10_SHOTS`, QA `Ep10QA`, preview `Ep10Preview15`), escenas `Scenes10.tsx` (B01–B21).

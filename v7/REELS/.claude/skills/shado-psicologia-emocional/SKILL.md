@@ -73,3 +73,30 @@ Base técnica: la skill principal `shado-clips-2d-reels` (rig, sets horneados, r
 - **Posturas**: `floorPose` (en `ValidationV12`) = `seatPose` con el torso bajado al suelo y las rodillas abiertas, para niños sentados en la alfombra. En sofás, la `y` del personaje debe dejar las caderas sobre el cojín (si no, parecen sentados delante del sofá).
 - **Subtítulos**: el generador evita cortar tras palabras débiles (artículos, preposiciones, «y», «no», «puede») y no separa pares como «apego desorganizado» o «emociones ajenas».
 - **Herramienta**: `scripts/render_stills.mjs` NO sobrescribe stills existentes; borra la carpeta antes de re-renderizar.
+
+## 12. Aprendizajes de producción del EP11 (episodio completo, 29 planos)
+### Consistencia de personaje entre edades
+- Ancla de identidad = **piel + pelo (forma y color) + color firma** (azul polvoriento). La edad la cambian la cara (`Look7.child`), `headK` y `body`; la ropa cambia por época (jersey / pijama / sudadera) pero mantiene el color firma. Nunca cambiar el tono de piel ni el peinado entre edades.
+- Escala relativa niño/adulto ≈ 0,7 de `s` (niño de pie s 0,62–0,72 junto a adultos de s 0,86–0,94).
+- Padres con edad legible: `headK` 0,9–0,92, barba corta en el padre y ropa de casa. Cada uno tiene su gesto: el del padre, mirar el móvil; el de la madre, el paño de cocina y los hombros tensos.
+### Transiciones temporales y match cuts (recetas)
+- **Disolución de rostro adulto → rostro infantil con el mismo encuadre** (C04): dos `S8` apilados en un `AbsoluteFill`, opacidad cruzada de 1 s solo durante el cruce (fuera de él se pinta uno solo). La cámara del niño empieza con el mismo `zoom` y la misma posición en pantalla que la del adulto y después se abre.
+- **Ojo del niño → ojo del adulto** (C16 → C17): el plano del niño termina con un empuje a `zoom` 3,2 sobre su ojo (en el silencio de la etiqueta silenciada) y el del adulto empieza a `zoom` 3,1 sobre su ojo y se abre a la reunión. Fundido de 6 fotogramas.
+- **Misma ventana, luz que cambia** (C24): el niño en la ventana del hogar; con «no determina», el set `HOME_DUSK` se funde en `HOME_DAY` (mismo encuadre, dos `S8`). El cambio de luz cuenta el giro sin texto.
+- **Objeto puente**: el coche rojo aparece en el regazo del niño (C04), en la alfombra (C05), en la habitación (set) y en el cierre (C29).
+- **Dos versiones de un mismo recuerdo** (C09 abrazo / C10 «no»): mismo sillón, mismo encuadre, luz cálida o violeta, transición `flash` para la cálida y `cut` seco para la fría. La impredecibilidad se entiende por la repetición del encuadre.
+### Actuación infantil
+- Cuerpo pequeño y expresivo: hombros arriba (`shrug` 16–20) para el miedo, manos al pecho (`fist`) al asustarse, peluche apretado, manta hasta la nariz (`KidQuilt quiltY`), mirada hacia arriba a los adultos (`look y` −14 a −18), ojos húmedos (`wet`) al buscar consuelo.
+- Sacadas rápidas para «observarlo todo» (C12): un objetivo nuevo cada 13 fotogramas y alternando `headFlip` (puerta, cocina, padre).
+- Respiración contenida mientras pasan los pasos: `breathe(depth × (1 − 0,8·passing))` y sin parpadeo mientras la sombra cruza.
+- Caída: rotación del grupo alrededor de los pies (70° en 6 fotogramas) más una sacudida de cámara; después, sentado en el suelo (`floorPose`) agarrándose la rodilla.
+### Hipervigilancia sin terror
+- La habitación sigue siendo acogedora. Lo inquietante es la atención: la sombra de los pies bajo la puerta (`bgExtra`), la rendija que se oscurece, la puerta que se cierra (panel que tapa la rendija y la cuña de luz) y voces amortiguadas (ruido 180–700 Hz modulado por sílabas). En la mezcla la música casi desaparece de 41,5 a 47 s: los pasos son pisadas graves amortiguadas (70 Hz + clic de madera) y quedan unos 10–17 dB por encima del fondo en 50–200 Hz.
+- Sin violencia: el «grito» es una madre agobiada (mano en la frente y palma abierta de «ahora no») y el niño que se frena. Si un brazo levantado puede leerse como golpe, rehacer el gesto.
+### Metáfora de las emociones propias (C21)
+- Cada mensaje del móvil emite una onda de color (naranja, violeta, verde) y su cara responde a cada una; después sale de su pecho una onda azul pequeña y tenue que él no mira. Son círculos baratos, sin filtros (`Ripple`).
+### Integración física (corrección importante)
+- Los sets horneados están en una capa con `bgDepth` 0,88: al mover la cámara se desplazan respecto a los personajes. **Cuando un personaje toca un mueble horneado (sillón, sofá, cama), el plano usa `bgDepth={1}`** y la profundidad la da el primer término. `seatY(seatTop, s)` coloca las caderas sobre el cojín. Asientos medidos: sillón del hogar 1400, sofá dorado 1310, sofá del salón del EP10 1300, cama del EP10 ≈1390, sillones de terapia (en la capa media) `y − 180·s`.
+- Las manos nunca quietas: `sway(f, seed, amp)` suma una deriva lenta a los objetivos de las manos; además, cada plano usa gestos distintos (sostener, señalar, puño, abierta, relajada) según la intención, nunca la misma postura de manos dos planos seguidos.
+### Reutilización
+- El EP11 reutiliza cinco sets del EP10 (cocina en dos luces, habitación, salón, café) para la vida adulta y añade seis sets V12. Coste: 29 planos con 11 sets horneados.
