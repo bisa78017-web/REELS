@@ -2,7 +2,7 @@
 // without foot sliding, standing characters, new cast looks and a seated-crowd generator.
 import React from 'react';
 import { INK7, P2, TP, Tube } from './GeometryV7';
-import { CollarV9, Expr, Hand7, HandPose, Head7, Lit, Look7, NeckV9, Outfit7, Pose7, Shoe } from './RigV7';
+import { CollarV9, HoodV11, Expr, Hand7, HandPose, Head7, Lit, Look7, NeckV9, Outfit7, Pose7, Shoe } from './RigV7';
 
 // ---------------------------------------------------------------- procedural life
 /** 0..1 lid closure; natural irregular blinks per seed (6-frame blink). */
@@ -160,6 +160,7 @@ export const StandingPerson: React.FC<{
         </g>
         <path d={torso} fill="none" stroke={INK7} strokeWidth={sw} strokeLinejoin="round" />
         <CollarV9 O={O} cx={cx} topY={topY} />
+        <HoodV11 O={O} cx={cx} topY={topY} />
         {O.vest || O.pressVest ? (() => { const vc = O.pressVest ? '#2a4a7a' : O.vest!, vs = O.vestShade ?? '#000'; const d = `M${cx - 96 * BW},${topY + 20} C${cx - 70},${topY - 30} ${cx - 54},${topY - 20} ${cx - 40},${topY + 40} L${cx + 40},${topY + 40} C${cx + 54},${topY - 20} ${cx + 70},${topY - 30} ${cx + 96 * BW},${topY + 20} L${cx + 92 * BW},${hipY - 20} L${cx - 92 * BW},${hipY - 20} Z`;
           return <g><path d={d} fill={vc} /><path d={d} fill={vs} opacity={O.vestShade ? 0 : 0.0} />{O.pressVest ? <><rect x={cx - 70} y={topY + 90} width={140} height={44} rx={6} fill="#f4f4f0" /><text x={cx} y={topY + 124} fontSize={34} fontFamily="Arial Black, Arial, sans-serif" fontWeight="bold" fill="#1c2a44" textAnchor="middle">PRESS</text></> :
             [-1, 1].map((sd) => <g key={sd}>{[0, 1].map((k) => <rect key={k} x={cx + sd * 30 + (sd < 0 ? -60 : 0) + k * 0} y={topY + 140 + k * 84} width={60} height={70} rx={8} fill="#000" opacity={0.2} stroke={INK7} strokeWidth={2.5} />)}</g>)}

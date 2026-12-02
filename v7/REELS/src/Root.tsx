@@ -14,6 +14,8 @@ import { GrainBake, RockBake } from './v8/BakeComps';
 import { RigTestV9 } from './v9/RigTestV9';
 import { GalleryV9 } from './v9/GalleryV9';
 import { Ep09ValV10 } from './videos/ep09_bukele/ValidationV10';
+import { Ep10ValV11 } from './videos/ep10_psico/ValidationV11';
+import './v11/SetsV11';
 import { Ep09Bukele, Ep09QA, EP09_SHOTS, Ep09Preview15, PREVIEW9_FRAMES } from './videos/ep09_bukele/Ep09Bukele';
 import { EP09_TOTAL_FRAMES } from './videos/ep09_bukele/words';
 import { Ep08Virus, Ep08QA, EP08_SHOTS, Ep08Preview20, PREVIEW8_FRAMES } from './videos/ep08_virus/Ep08Virus';
@@ -63,6 +65,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Ep09Bukele" component={Ep09Bukele} durationInFrames={EP09_TOTAL_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Ep09QA" component={Ep09QA} durationInFrames={EP09_SHOTS.length} fps={30} width={1080} height={1920} />
       <Composition id="Ep09Preview15" component={Ep09Preview15} durationInFrames={PREVIEW9_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="Ep10ValV11" component={Ep10ValV11} durationInFrames={4} fps={30} width={1080} height={1920} />
       <Composition id="Ep09ValV10" component={Ep09ValV10} durationInFrames={4} fps={30} width={1080} height={1920} />
       <Composition id="GalleryV9" component={GalleryV9} durationInFrames={40} fps={30} width={1080} height={1920} />
       <Composition id="RigTestV9" component={RigTestV9} durationInFrames={60} fps={30} width={1080} height={1920} />

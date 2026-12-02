@@ -6,8 +6,8 @@ import React from 'react';
 import { INK7, P2, TP, Tube } from './GeometryV7';
 
 export type Lit = 'near' | 'far';
-export type Expr = 'worried' | 'calmConcern' | 'downcast' | 'neutral' | 'startled' | 'moved' | 'listen' | 'resolve';
-export type HairStyle = 'quiff' | 'wrap' | 'hood' | 'curly' | 'mariaWavy' | 'husbandGrey' | 'employeeShort' | 'bun' | 'bob' | 'cap' | 'buzz' | 'spiky' | 'helmet';
+export type Expr = 'worried' | 'calmConcern' | 'downcast' | 'neutral' | 'startled' | 'moved' | 'listen' | 'resolve' | 'smile' | 'laugh' | 'fakeSmile' | 'hesitant' | 'hurt';
+export type HairStyle = 'tousled' | 'quiff' | 'wrap' | 'hood' | 'curly' | 'mariaWavy' | 'husbandGrey' | 'employeeShort' | 'bun' | 'bob' | 'cap' | 'buzz' | 'spiky' | 'helmet';
 
 export interface Look7 {
   skin: string; skinShade: string; skinDeep: string; skinLight: string; blush: string; lip: string;
@@ -87,6 +87,17 @@ const Brow: React.FC<{ x0: number; y0: number; x1: number; y1: number; arch: num
 
 const Hair: React.FC<{ L: Look7; part: 'back' | 'front'; lit: Lit; id: string }> = ({ L, part, lit, id }) => {
   const sheenNear = lit === 'near';
+  if (L.hair === 'tousled') {
+    // V11: young-adult messy hair: volume on top, irregular locks falling over the forehead, ear half covered
+    if (part === 'back') return <g><path d="M-168,-30 C-200,-170 -120,-290 10,-298 C150,-300 230,-190 210,-40 C206,0 190,30 170,24 C172,0 160,-10 150,-12 L-150,-12 C-162,-12 -170,-20 -168,-30 Z" fill={L.hairBase} stroke={INK7} strokeWidth={6} strokeLinejoin="round" />{void id}</g>;
+    const d = 'M-160,-30 C-176,-140 -130,-250 -30,-288 C60,-318 170,-280 206,-180 C222,-120 212,-70 196,-30 C188,-60 178,-84 160,-96 C164,-70 158,-50 150,-40 C138,-80 120,-104 96,-112 C100,-84 92,-62 80,-52 C70,-90 50,-112 22,-118 C24,-90 14,-70 0,-62 C-6,-96 -24,-114 -50,-116 C-48,-90 -58,-70 -72,-60 C-80,-90 -96,-108 -118,-110 C-120,-80 -132,-56 -146,-46 Z';
+    return <g>
+      <path d={d} fill={L.hairBase} stroke={INK7} strokeWidth={6} strokeLinejoin="round" />
+      {['M-120,-200 C-80,-160 -60,-130 -50,-116', 'M-40,-250 C-10,-190 10,-150 22,-118', 'M50,-262 C80,-200 92,-150 96,-112', 'M130,-230 C150,-180 160,-130 160,-96', 'M-150,-140 C-130,-120 -120,-114 -118,-110'].map((dd, i) => <path key={i} d={dd} fill="none" stroke={L.hairShade} strokeWidth={5} strokeLinecap="round" opacity={0.8} />)}
+      <path d="M-60,-268 C0,-292 80,-290 140,-256" fill="none" stroke={L.hairLight} strokeWidth={9} strokeLinecap="round" opacity={sheenNear ? 0.7 : 0.3} />
+      <path d="M150,-40 C160,-10 160,20 150,40" fill="none" stroke={L.hairBase} strokeWidth={16} strokeLinecap="round" />
+    </g>;
+  }
   if (L.hair === 'quiff') {
     // V10: short tapered sides, longer top brushed up and back (forehead tuft), clean hairline
     if (part === 'back') return <g><path d="M-160,-40 C-190,-170 -110,-268 20,-272 C150,-272 214,-180 196,-50 C190,-20 176,-6 160,-10 L-150,-10 C-160,-14 -164,-24 -160,-40 Z" fill={L.hairBase} stroke={INK7} strokeWidth={6} strokeLinejoin="round" />{void id}</g>;
@@ -339,13 +350,18 @@ export const Head7: React.FC<{
 }> = ({ id, L, expr, look = [-6, 0], lit, flip, neck, neckShade, layer = 'all', blink = 0, talk = 0, wet, noNeck }) => {
   const showBack = layer !== 'front', showFront = layer !== 'back';
   const shadow = lit === 'near' ? SHADOW_NEAR_LIT : SHADOW_FAR_LIT;
-  const baseLid = ({ downcast: 0.42, calmConcern: 0.18, neutral: 0.1, startled: 0, moved: 0.22, listen: 0.06, resolve: 0.2, worried: 0.04 } as Record<Expr, number>)[expr];
+  const baseLid = ({ downcast: 0.42, calmConcern: 0.18, neutral: 0.1, startled: 0, moved: 0.22, listen: 0.06, resolve: 0.2, worried: 0.04, smile: 0.24, laugh: 0.55, fakeSmile: 0.14, hesitant: 0.08, hurt: 0.32 } as Record<Expr, number>)[expr];
   const lid = Math.min(1, baseLid + (1 - baseLid) * blink);
   // brows: worried/moved = inner ends lifted, startled = both high, resolve = level & low
-  const bIn = ({ worried: -76, moved: -78, startled: -84, listen: -70, calmConcern: -64, resolve: -60, neutral: -64, downcast: -60 } as Record<Expr, number>)[expr];
-  const bOut = ({ worried: -54, moved: -52, startled: -76, listen: -60, calmConcern: -62, resolve: -60, neutral: -60, downcast: -50 } as Record<Expr, number>)[expr];
+  const bIn = ({ worried: -76, moved: -78, startled: -84, listen: -70, calmConcern: -64, resolve: -60, neutral: -64, downcast: -60, smile: -66, laugh: -72, fakeSmile: -78, hesitant: -75, hurt: -82 } as Record<Expr, number>)[expr];
+  const bOut = ({ worried: -54, moved: -52, startled: -76, listen: -60, calmConcern: -62, resolve: -60, neutral: -60, downcast: -50, smile: -62, laugh: -66, fakeSmile: -52, hesitant: -58, hurt: -48 } as Record<Expr, number>)[expr];
   const browC = L.hair === 'husbandGrey' || L.hair === 'bun' ? '#7a6f66' : L.hair === 'employeeShort' || L.hair === 'cap' ? '#1c110d' : L.hair === 'bob' ? '#5a2e1c' : '#2e1a13';
-  const mouth = expr === 'worried'
+  const mouth = expr === 'smile' ? 'M-66,106 C-50,124 -20,128 8,108'
+    : expr === 'laugh' ? 'M-68,102 C-46,98 -12,98 10,102 C2,142 -52,148 -68,102 Z'
+    : expr === 'fakeSmile' ? 'M-62,113 C-46,119 -22,119 4,109'
+    : expr === 'hesitant' ? 'M-52,114 C-42,109 -24,109 -14,113 C-22,121 -42,121 -52,114 Z'
+    : expr === 'hurt' ? 'M-64,117 C-48,114 -26,113 -8,114 C-2,115 2,118 6,123'
+    : expr === 'worried'
     ? 'M-70,114 C-56,108 -36,106 -16,108 C-6,109 2,112 8,117'
     : expr === 'calmConcern'
       ? 'M-66,112 C-48,110 -26,110 -2,111 C4,112 8,113 10,116'
@@ -416,7 +432,10 @@ export const Head7: React.FC<{
           <path d={`M-62,112 C-44,${108 - talk * 4} -16,${108 - talk * 4} 4,114 C-6,${114 + talk * 26} -48,${114 + talk * 26} -62,112 Z`} fill="#4a1e22" stroke={INK7} strokeWidth={4.5} strokeLinejoin="round" />
           <path d={`M-48,${116 + talk * 16} C-36,${112 + talk * 10} -20,${112 + talk * 10} -10,${116 + talk * 16}`} fill="#b45a5c" opacity={0.8} />
         </g>
-      ) : <path d={mouth} fill={expr === 'startled' ? '#4a1e22' : 'none'} stroke={INK7} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />}
+      ) : <g><path d={mouth} fill={expr === 'startled' || expr === 'hesitant' || expr === 'laugh' ? '#4a1e22' : 'none'} stroke={INK7} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
+        {expr === 'laugh' ? <><path d="M-62,104 C-40,101 -12,101 4,104 L2,114 C-20,112 -42,112 -60,114 Z" fill="#f8f4ee" /><path d="M-46,132 C-34,126 -16,126 -6,132" fill="#c86a6a" opacity={0.85} /></> : null}
+        {expr === 'smile' || expr === 'laugh' ? <><path d="M14,38 C34,28 64,28 84,40" fill="none" stroke={L.skinDeep} strokeWidth={4} strokeLinecap="round" opacity={0.55} /><path d="M-118,36 C-104,30 -88,30 -76,36" fill="none" stroke={L.skinDeep} strokeWidth={3.5} strokeLinecap="round" opacity={0.45} /><path d="M10,96 C16,104 18,112 14,118" fill="none" stroke={L.skinDeep} strokeWidth={3.5} opacity={0.5} /></> : null}
+        {expr === 'hurt' ? <path d="M-58,124 C-42,128 -22,128 -6,124" fill="none" stroke={L.skinDeep} strokeWidth={3} opacity={0.6} /> : null}</g>}
       {wet ? <g><path d="M10,12 C30,20 54,20 72,10" fill="none" stroke="#ffffff" strokeWidth={4} opacity={0.75} strokeLinecap="round" /><path d="M-104,10 C-94,15 -80,15 -70,10" fill="none" stroke="#ffffff" strokeWidth={3} opacity={0.65} strokeLinecap="round" /></g> : null}
       <path d="M-50,136 C-38,142 -24,142 -14,138" fill="none" stroke={L.skinDeep} strokeWidth={3.5} strokeLinecap="round" opacity={0.7} />
       {L.beard ? <g>
@@ -502,6 +521,7 @@ export interface Outfit7 {
   bottom: string; bottomShade: string; bottomLight: string; shoe: string; shoeShade: string; tie?: string; badge?: boolean;
   // V10 garment layers
   skirt?: string; skirtShade?: string; camo?: [string, string, string]; vest?: string; vestShade?: string; lanyard?: string; pressVest?: boolean;
+  hood?: string; // V11: hoodie hood bunched around the neck + drawstrings
 }
 export const OUT_MARIA: Outfit7 = { top: '#5f8f86', topShade: '#36575a', topLight: '#8fb9a9', inner: '#efe2cc', innerShade: '#c0a990', bottom: '#2f3550', bottomShade: '#1c2036', bottomLight: '#4d5579', shoe: '#6b3d2a', shoeShade: '#3b2016' };
 export const OUT_HUSBAND: Outfit7 = { top: '#c9b48c', topShade: '#8f7b5c', topLight: '#e6d6b0', inner: '#a9c4dc', innerShade: '#7a93ad', bottom: '#5b4636', bottomShade: '#3a2b21', bottomLight: '#7d6450', shoe: '#2c201b', shoeShade: '#160f0c' };
@@ -567,6 +587,7 @@ export const SeatedPerson: React.FC<{
       </g>
       <path d={torso} fill="none" stroke={INK7} strokeWidth={sw} strokeLinejoin="round" />
       <CollarV9 O={O} cx={cxT} topY={topY} />
+      <HoodV11 O={O} cx={cxT} topY={topY} />
       {afterTorso}
       {/* face + front hair over the neckline */}
       <g transform={`translate(${p.headAt[0]},${p.headAt[1]}) rotate(${p.headTilt}) scale(0.9)`}>
@@ -625,6 +646,14 @@ export const NeckV9: React.FC<{ id: string; L: Look7; headAt: P2; tilt: number; 
   );
 };
 /** Shirt collar band hugging the neck base (draw AFTER the torso): rib band + contact shadow on the neck. */
+export const HoodV11: React.FC<{ O: Outfit7; cx: number; topY: number }> = ({ O, cx, topY }) => O.hood ? (
+  <g>
+    {/* smooth hood arch lying behind/around the neck (no scallops), soft inner shadow, two drawstrings */}
+    <path d={`M${cx - 106},${topY - 22} C${cx - 112},${topY - 96} ${cx - 62},${topY - 124} ${cx},${topY - 124} C${cx + 62},${topY - 124} ${cx + 112},${topY - 96} ${cx + 106},${topY - 22} L${cx + 70},${topY - 34} C${cx + 64},${topY - 82} ${cx + 34},${topY - 96} ${cx},${topY - 96} C${cx - 34},${topY - 96} ${cx - 64},${topY - 82} ${cx - 70},${topY - 34} Z`} fill={O.hood} stroke={INK7} strokeWidth={5} strokeLinejoin="round" />
+    <path d={`M${cx - 70},${topY - 36} C${cx - 64},${topY - 82} ${cx - 34},${topY - 94} ${cx},${topY - 94}`} fill="none" stroke="#000" strokeOpacity={0.22} strokeWidth={7} />
+    {[-22, 22].map((dx, i) => <g key={i}><path d={`M${cx + dx},${topY - 26} C${cx + dx * 1.15},${topY + 40} ${cx + dx * 0.9},${topY + 100} ${cx + dx * 1.05},${topY + 140}`} fill="none" stroke="#e8e4da" strokeWidth={5} strokeLinecap="round" /><rect x={cx + dx * 1.05 - 4} y={topY + 136} width={8} height={16} rx={3} fill="#c8c0b0" stroke={INK7} strokeWidth={2} /></g>)}
+  </g>
+) : null;
 export const CollarV9: React.FC<{ O: Outfit7; cx: number; topY: number; vneck?: boolean }> = ({ O, cx, topY }) => {
   const A = `M${cx - 64},${topY - 58} C${cx - 42},${topY - 18} ${cx + 42},${topY - 18} ${cx + 64},${topY - 58}`;
   const band = `${A} L${cx + 76},${topY - 52} C${cx + 50},${topY - 2} ${cx - 50},${topY - 2} ${cx - 76},${topY - 52} Z`;
