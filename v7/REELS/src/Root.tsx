@@ -15,6 +15,8 @@ import { RigTestV9 } from './v9/RigTestV9';
 import { GalleryV9 } from './v9/GalleryV9';
 import { Ep09ValV10 } from './videos/ep09_bukele/ValidationV10';
 import { Ep10ValV11 } from './videos/ep10_psico/ValidationV11';
+import { Ep11ValV12 } from './videos/ep11_alerta/ValidationV12';
+import './v12/SetsV12';
 import { Ep10Psico, Ep10QA, EP10_SHOTS, Ep10Preview15, PREVIEW10_FRAMES } from './videos/ep10_psico/Ep10Psico';
 import { EP10_TOTAL_FRAMES } from './videos/ep10_psico/words';
 import './v11/SetsV11';
@@ -70,6 +72,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Ep10Psico" component={Ep10Psico} durationInFrames={EP10_TOTAL_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Ep10QA" component={Ep10QA} durationInFrames={EP10_SHOTS.length} fps={30} width={1080} height={1920} />
       <Composition id="Ep10Preview15" component={Ep10Preview15} durationInFrames={PREVIEW10_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="Ep11ValV12" component={Ep11ValV12} durationInFrames={4} fps={30} width={1080} height={1920} />
       <Composition id="Ep10ValV11" component={Ep10ValV11} durationInFrames={4} fps={30} width={1080} height={1920} />
       <Composition id="Ep09ValV10" component={Ep09ValV10} durationInFrames={4} fps={30} width={1080} height={1920} />
       <Composition id="GalleryV9" component={GalleryV9} durationInFrames={40} fps={30} width={1080} height={1920} />

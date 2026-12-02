@@ -32,9 +32,9 @@ export const gaze = (f: number, seed: number, base: P2, amp = 4): P2 => {
   return [base[0] + (((k * 7919 + seed) % 7) - 3) / 3 * amp, base[1] + (((k * 104729 + seed) % 5) - 2) / 2 * amp * 0.5];
 };
 /** Imagined presence: translucent, cool-tinted copy of a character (cheap flood filter + opacity, no blur). */
-export const Ghost: React.FC<{ id: string; o?: number; c?: string; children: React.ReactNode }> = ({ id, o = 0.35, c = '#9ac0ff', children }) => (
+export const Ghost: React.FC<{ id: string; o?: number; c?: string; warm?: boolean; children: React.ReactNode }> = ({ id, o = 0.35, c = '#9ac0ff', warm, children }) => (
   <g opacity={o}>
-    <defs><filter id={`${id}_g`} x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix type="matrix" values="0.25 0.25 0.25 0 0  0.3 0.3 0.3 0 0.08  0.4 0.4 0.4 0 0.25  0 0 0 1 0" /></filter></defs>
+    <defs><filter id={`${id}_g`} x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix type="matrix" values={warm ? "0.55 0.3 0.1 0 0.12  0.35 0.4 0.1 0 0.06  0.15 0.2 0.25 0 0  0 0 0 1 0" : "0.25 0.25 0.25 0 0  0.3 0.3 0.3 0 0.08  0.4 0.4 0.4 0 0.25  0 0 0 1 0"} /></filter></defs>
     <g filter={`url(#${id}_g)`}>{children}</g>
     <g opacity={0.25} style={{ mixBlendMode: 'screen' }}><rect x={-2000} y={-2000} width={0} height={0} fill={c} /></g>
   </g>

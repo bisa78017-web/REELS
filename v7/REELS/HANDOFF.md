@@ -1,5 +1,12 @@
 # HANDOFF — SHADO CLIPS
 
+## Ep11 · Cuando tu infancia te enseñó a vivir en alerta (V12, PSICOLOGÍA EMOCIONAL) — 4 FRAMES ENTREGADOS · ESPERANDO APROBACIÓN
+- Audio `public/audio/ep11_alerta.wav` (97,34 s → 2921 fr). Whisper: `work/ep11/ep11_words.json` (304 palabras), `transcript.txt`.
+- AVISO: el TTS leyó tres etiquetas: «Serio, íntimo» (50,8–51,7 s), «Soft sadness» (65,5–66,1 s), «Empathetic reassuring» (77,9–78,8 s). Propuesta silenciada en su sitio (sin desplazar nada): `public/audio/ep11_alerta_clean.wav` (= `work/ep11/ep11_alerta_clean_PROPUESTA.wav`). Original intacto.
+- Subtítulos: `tools/make_ep11_subs.py` → `src/videos/ep11_alerta/words.ts` (50 bloques, 297/298 palabras; «vínculos» corregido; el troceado ya no corta tras artículos/conjunciones).
+- V12: `src/v12/SetsV12.tsx` (HOME_DAY/HOME_DUSK hogar de infancia, KID_ROOM noche con puerta entreabierta, OFFICE día, HOME_GOLD salón adulto; PhotoFrame, Toys), `src/v12/CastV12.tsx` (ELIAN_KID, ELIAN_KID_PJ, MOTHER, FATHER, NADIA), rig `Look7.child` (cara infantil), `Ghost warm`.
+- Validación: `Ep11ValV12` (`src/videos/ep11_alerta/ValidationV12.tsx`) → `out/Ep11_validacion_4frames.jpg`.
+
 ## ✅ Ep10 · ¿Por qué te quedas callado cuando algo te duele? (V11, PSICOLOGÍA EMOCIONAL) — FINAL ENTREGADO (out/Ep10Psico.mp4: 1080×1920, 30 fps, 2770 fr, 92,33 s, H.264 + AAC 48 kHz, -14,8 LUFS, 0 errores, 0 negros, 0 silencios; render ≈ 10 min, 3 segmentos)
 - Composición `Ep10Psico` (21 planos, 2770 fr, 92,33 s): `src/videos/ep10_psico/Ep10Psico.tsx` (tabla `EP10_SHOTS`, QA `Ep10QA`, preview `Ep10Preview15`), escenas `Scenes10.tsx` (B01–B21).
 - Audio: `public/audio/ep10_psico_clean.wav` (tres etiquetas TTS silenciadas en su sitio: 49,22–50,30 / 66,10–67,30 / 80,47–81,74 s; original intacto en `ep10_psico.wav`) → mezcla `python3 -I tools/mix_ep10_audio.py` → `public/audio/ep10_psico_mix.mp3` (-14,5 LUFS).

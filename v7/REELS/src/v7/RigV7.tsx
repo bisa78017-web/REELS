@@ -17,6 +17,7 @@ export interface Look7 {
   beard?: string; // V10: short trimmed beard colour (jaw + chin, mouth left clear)
   browK?: number; // V10: brow thickness multiplier (1 = default)
   headK?: number; // V11: head size relative to body (1 = default; 0.88–0.92 = adult proportions)
+  child?: boolean; // V12: child face (rounder jaw, larger/lower eyes, small nose & mouth, fine brows) — same identity, younger age
 }
 
 export const MARIA: Look7 = {
@@ -38,6 +39,11 @@ const FACE =
   'C-34,190 -12,194 6,190 C50,180 104,142 138,82 C158,32 166,-40 156,-108 C140,-178 70,-212 0,-212 ' +
   'C-70,-212 -124,-178 -136,-120 Z';
 
+// V12 child face: fuller cheeks, softer short chin, same silhouette language so identities read across ages
+const FACE_CHILD =
+  'M-140,-118 C-150,-80 -140,-52 -148,-22 C-158,22 -152,74 -132,112 C-110,150 -70,176 -28,184 ' +
+  'C-6,188 18,186 44,176 C96,156 134,120 152,70 C168,22 170,-46 158,-108 C142,-178 70,-212 0,-212 ' +
+  'C-70,-212 -128,-178 -140,-118 Z';
 // far-side plane in shadow (light from ear side)
 const SHADOW_NEAR_LIT =
   'M-14,-240 C-36,-160 -58,-96 -56,-40 C-54,-10 -62,22 -74,48 C-64,64 -48,74 -46,92 ' +
@@ -369,9 +375,11 @@ export const Head7: React.FC<{
       : expr === 'startled' ? 'M-46,112 C-40,104 -26,104 -20,112 C-26,122 -40,122 -46,112 Z'
       : expr === 'resolve' || expr === 'neutral' || expr === 'listen' ? 'M-62,114 C-46,113 -26,112 -6,113 C0,113 4,114 8,116'
       : 'M-64,116 C-48,112 -30,111 -12,113 C-4,114 2,117 6,121';
+  const F = L.child ? FACE_CHILD : FACE, C = !!L.child;
+  const nose = C ? 'translate(-48,30) scale(0.7) translate(48,-30)' : undefined, mth = C ? 'translate(-28,112) scale(0.8) translate(28,-118)' : undefined;
   return (
     <g transform={`${flip ? 'scale(-1,1) ' : ''}scale(1.03,0.97)`}>
-      <clipPath id={`${id}_face`}><path d={FACE} /></clipPath>
+      <clipPath id={`${id}_face`}><path d={F} /></clipPath>
       {showBack ? <Hair L={L} part="back" lit={lit} id={id} /> : null}
       {showBack && !noNeck ? <>
       {/* neck (legacy: head-attached; bodies now use NeckV9 anchored to the torso) */}
@@ -390,7 +398,7 @@ export const Head7: React.FC<{
         {L.earring ? <g><circle cx={160} cy={66} r={7} fill="#e3b45a" stroke={INK7} strokeWidth={2.5} /><circle cx={158} cy={64} r={2.2} fill="#fff6d8" /></g> : null}
       </g>
       {/* face base + designed shading */}
-      <path d={FACE} fill={L.skin} />
+      <path d={F} fill={L.skin} />
       <g clipPath={`url(#${id}_face)`}>
         <path d={shadow} fill={L.skinShade} opacity={0.82} />
         {/* soft terminator bleed */}
@@ -415,17 +423,22 @@ export const Head7: React.FC<{
         {L.hair !== 'husbandGrey' ? <path d="M180,-60 C150,-96 110,-112 70,-120 C30,-128 -20,-122 -60,-100 C-96,-80 -120,-50 -134,-10 L-200,-200 L200,-200 Z" fill={L.skinDeep} opacity={0.4} transform="translate(0,22)" /> : null}
       </g>
       {/* nose (3/4) */}
+      <g transform={nose}>
       <path d="M-36,-14 C-44,10 -58,32 -66,48 C-70,58 -62,66 -50,64" fill="none" stroke={INK7} strokeWidth={4.5} strokeLinecap="round" />
       <path d="M-28,60 C-32,54 -40,54 -44,60" fill="none" stroke={INK7} strokeWidth={4} strokeLinecap="round" />
       <path d={lit === 'near' ? 'M-66,50 C-74,62 -70,74 -52,74 C-60,68 -62,60 -66,50 Z' : 'M-30,40 C-14,48 -10,64 -24,72 C-26,62 -26,52 -30,40 Z'} fill={L.skinDeep} opacity={0.6} />
       <path d="M-40,-6 C-46,14 -54,30 -60,42" fill="none" stroke={L.skinLight} strokeWidth={5} strokeLinecap="round" opacity={0.7} />
-      {/* eyes */}
-      <Eye id={`${id}_eF`} cx={-88} cy={-10} w={46} h={42} look={[look[0] * 0.8, look[1]]} lid={lid} L={L} far />
-      <Eye id={`${id}_eN`} cx={42} cy={-12} w={72} h={48} look={look} lid={lid} L={L} />
+      </g>
+      {/* eyes (child: larger, a little lower — the forehead grows, the face shortens) */}
+      <Eye id={`${id}_eF`} cx={C ? -90 : -88} cy={C ? 2 : -10} w={C ? 54 : 46} h={C ? 50 : 42} look={[look[0] * 0.8, look[1]]} lid={lid} L={L} far />
+      <Eye id={`${id}_eN`} cx={C ? 44 : 42} cy={C ? 0 : -12} w={C ? 82 : 72} h={C ? 58 : 48} look={look} lid={lid} L={L} />
       {/* brows */}
-      <Brow x0={-52} y0={bIn + 2} x1={-122} y1={bOut + 6} arch={6} th={9 * (L.browK ?? 1)} c={browC} />
-      <Brow x0={2} y0={bIn} x1={86} y1={bOut} arch={8} th={11 * (L.browK ?? 1)} c={browC} />
+      <g transform={C ? 'translate(0,8)' : undefined}>
+      <Brow x0={-52} y0={bIn + 2} x1={-122} y1={bOut + 6} arch={6} th={9 * (L.browK ?? 1) * (C ? 0.7 : 1)} c={browC} />
+      <Brow x0={2} y0={bIn} x1={86} y1={bOut} arch={8} th={11 * (L.browK ?? 1) * (C ? 0.7 : 1)} c={browC} />
+      </g>
       {expr !== 'downcast' ? <path d={`M-30,${bIn + 2} C-26,${bIn + 14} -24,${bIn + 22} -22,${bIn + 30}`} fill="none" stroke={L.skinDeep} strokeWidth={3} strokeLinecap="round" opacity={0.6} /> : null}
+      <g transform={mth}>
       {/* mouth */}
       {L.mustache ? null : <path d="M-62,122 C-44,132 -20,134 -2,126 C-14,140 -46,142 -62,122 Z" fill={L.lip} opacity={0.55} />}
       {talk > 0.06 ? (
@@ -437,6 +450,7 @@ export const Head7: React.FC<{
         {expr === 'laugh' ? <><path d="M-62,104 C-40,101 -12,101 4,104 L2,114 C-20,112 -42,112 -60,114 Z" fill="#f8f4ee" /><path d="M-46,132 C-34,126 -16,126 -6,132" fill="#c86a6a" opacity={0.85} /></> : null}
         {expr === 'smile' || expr === 'laugh' ? <><path d="M14,38 C34,28 64,28 84,40" fill="none" stroke={L.skinDeep} strokeWidth={4} strokeLinecap="round" opacity={0.55} /><path d="M-118,36 C-104,30 -88,30 -76,36" fill="none" stroke={L.skinDeep} strokeWidth={3.5} strokeLinecap="round" opacity={0.45} /><path d="M10,96 C16,104 18,112 14,118" fill="none" stroke={L.skinDeep} strokeWidth={3.5} opacity={0.5} /></> : null}
         {expr === 'hurt' ? <path d="M-58,124 C-42,128 -22,128 -6,124" fill="none" stroke={L.skinDeep} strokeWidth={3} opacity={0.6} /> : null}</g>}
+      </g>
       {wet ? <g><path d="M10,12 C30,20 54,20 72,10" fill="none" stroke="#ffffff" strokeWidth={4} opacity={0.75} strokeLinecap="round" /><path d="M-104,10 C-94,15 -80,15 -70,10" fill="none" stroke="#ffffff" strokeWidth={3} opacity={0.65} strokeLinecap="round" /></g> : null}
       <path d="M-50,136 C-38,142 -24,142 -14,138" fill="none" stroke={L.skinDeep} strokeWidth={3.5} strokeLinecap="round" opacity={0.7} />
       {L.beard ? <g>
@@ -451,7 +465,7 @@ export const Head7: React.FC<{
         </g>
       ) : null}
       {/* face outline */}
-      <path d={FACE} fill="none" stroke={INK7} strokeWidth={6.5} strokeLinejoin="round" />
+      <path d={F} fill="none" stroke={INK7} strokeWidth={6.5} strokeLinejoin="round" />
       <Hair L={L} part="front" lit={lit} id={id} />
       {L.mask ? <g>
         <path d="M-118,50 C-60,32 80,28 150,42 L152,138 C112,192 -40,204 -112,152 Z" fill={L.mask} />
