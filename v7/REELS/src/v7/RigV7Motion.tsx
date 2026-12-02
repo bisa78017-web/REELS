@@ -2,7 +2,7 @@
 // without foot sliding, standing characters, new cast looks and a seated-crowd generator.
 import React from 'react';
 import { INK7, P2, TP, Tube } from './GeometryV7';
-import { CollarV9, HoodV11, Expr, Hand7, HandPose, Head7, Lit, Look7, NeckV9, Outfit7, Pose7, Shoe } from './RigV7';
+import { CollarV9, HoodBackV11, HoodV11, Expr, Hand7, HandPose, Head7, Lit, Look7, NeckV9, Outfit7, Pose7, Shoe } from './RigV7';
 
 // ---------------------------------------------------------------- procedural life
 /** 0..1 lid closure; natural irregular blinks per seed (6-frame blink). */
@@ -121,7 +121,8 @@ export const StandingPerson: React.FC<{
   const armU = (sh: P2, e: P2): TP[] => [[sh[0], sh[1] + 24, 36 * TW], [e[0], e[1], 29 * TW]];
   const armF = (e: P2, h: P2): TP[] => [[e[0], e[1], 29 * TW], [h[0], h[1], 22]];
   const tilt = st.headTilt ?? 0;
-  const headAt: P2 = [cx + (headFlip ? 6 : -6), shY - 40 - 241 + (st.shrug ?? 0) * 0.6];
+  const HK = 0.9 * (L.headK ?? 1);
+  const headAt: P2 = [cx + (headFlip ? 6 : -6), shY - 40 - 241 + (st.shrug ?? 0) * 0.6 + (0.9 - HK) * 190];
   const chest = (st.chest ?? 0) + (walking ? -Math.sin(ph) * 1.5 * facing : 0);
   const fang = (e: P2, h: P2) => (Math.atan2(h[1] - e[1], h[0] - e[0]) * 180) / Math.PI - 90;
   const body = (
@@ -139,10 +140,11 @@ export const StandingPerson: React.FC<{
         return <g><path d={d} fill={O.skirt} /><path d={`M${cx + (light[0] < 0 ? 10 : -10)},${hipY} L${cx + (light[0] < 0 ? 40 : -40) + sw2},${hipY + len + 8} L${(light[0] < 0 ? hipR[0] + 84 * BW : hipL[0] - 84 * BW) + sw2},${hipY + len} L${light[0] < 0 ? hipR[0] + 44 * BW : hipL[0] - 44 * BW},${hipY - 10} Z`} fill={O.skirtShade ?? '#000'} opacity={O.skirtShade ? 0.9 : 0.2} />
           {[-1, 0, 1].map((k) => <path key={k} d={`M${cx + k * 34},${hipY + 10} L${cx + k * 52 + sw2},${hipY + len}`} stroke="#000" strokeOpacity={0.18} strokeWidth={4} />)}<path d={d} fill="none" stroke={INK7} strokeWidth={sw} strokeLinejoin="round" /></g>; })() : null}
       <g transform={`rotate(${chest},${cx},${hipY})`}>
-        <g transform={`translate(${headAt[0]},${headAt[1]}) rotate(${tilt}) scale(0.9)`}>
+        <g transform={`translate(${headAt[0]},${headAt[1]}) rotate(${tilt}) scale(${HK})`}>
           <Head7 id={id} L={L} expr={expr} look={look} lit={lit} flip={headFlip} layer="back" noNeck />
         </g>
-        <NeckV9 id={id} L={L} headAt={headAt} tilt={tilt} flip={headFlip} cx={cx} topY={topY} shadeX={shadeX} />
+        <HoodBackV11 O={O} cx={cx} topY={topY} />
+        <NeckV9 id={id} L={L} headAt={headAt} tilt={tilt} flip={headFlip} cx={cx} topY={topY} shadeX={shadeX} k={HK} />
         <Tube pts={armU(shL, elL)} fill={O.top} shade={O.topShade} light={O.topLight} L={light} sw={sw} />
         <Tube pts={armU(shR, elR)} fill={O.top} shade={O.topShade} light={O.topLight} L={light} sw={sw} />
         <clipPath id={`${id}_st`}><path d={torso} /></clipPath>
@@ -166,7 +168,7 @@ export const StandingPerson: React.FC<{
             [-1, 1].map((sd) => <g key={sd}>{[0, 1].map((k) => <rect key={k} x={cx + sd * 30 + (sd < 0 ? -60 : 0) + k * 0} y={topY + 140 + k * 84} width={60} height={70} rx={8} fill="#000" opacity={0.2} stroke={INK7} strokeWidth={2.5} />)}</g>)}
             <path d={d} fill="none" stroke={INK7} strokeWidth={sw} strokeLinejoin="round" /></g>; })() : null}
         {O.lanyard ? <g><path d={`M${cx - 40},${topY - 40} L${cx - 6},${topY + 150} L${cx + 6},${topY + 150} L${cx + 40},${topY - 40}`} fill="none" stroke={O.lanyard} strokeWidth={8} /><rect x={cx - 34} y={topY + 146} width={68} height={86} rx={6} fill="#f8f8f4" stroke={INK7} strokeWidth={3} /><rect x={cx - 24} y={topY + 160} width={48} height={12} fill={O.lanyard} /></g> : null}
-        <g transform={`translate(${headAt[0]},${headAt[1]}) rotate(${tilt}) scale(0.9)`}>
+        <g transform={`translate(${headAt[0]},${headAt[1]}) rotate(${tilt}) scale(${HK})`}>
           <Head7 id={id} L={L} expr={expr} look={look} lit={lit} flip={headFlip} layer="front" blink={blink} talk={talk} wet={wet} noNeck />
         </g>
         <Tube pts={armF(elL, hL)} fill={O.top} shade={O.topShade} light={O.topLight} L={light} sw={sw} />

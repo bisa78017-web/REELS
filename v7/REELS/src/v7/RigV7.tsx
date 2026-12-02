@@ -16,6 +16,7 @@ export interface Look7 {
   mask?: string; shield?: boolean; // V9: surgical/cloth mask colour, clear face shield
   beard?: string; // V10: short trimmed beard colour (jaw + chin, mouth left clear)
   browK?: number; // V10: brow thickness multiplier (1 = default)
+  headK?: number; // V11: head size relative to body (1 = default; 0.88–0.92 = adult proportions)
 }
 
 export const MARIA: Look7 = {
@@ -540,7 +541,8 @@ export const SeatedPerson: React.FC<{
   id: string; x: number; y: number; s: number; L: Look7; O: Outfit7; pose: Pose7; expr: Expr; look?: P2;
   light: P2; headFlip?: boolean; afterTorso?: React.ReactNode; blink?: number; talk?: number; wet?: boolean; front?: React.ReactNode;
 }> = ({ id, x, y, s, L, O, pose, expr, look, light, headFlip, afterTorso, blink = 0, talk = 0, wet, front }) => {
-  const p = pose;
+  const p0 = pose, HK = 0.9 * (L.headK ?? 1);
+  const p = { ...p0, headAt: [p0.headAt[0], p0.headAt[1] + (0.9 - HK) * 190] as P2 };
   const lit: Lit = ((light[0] < 0) !== !!headFlip) ? 'far' : 'near';
   const sw = 5.5;
   const thigh = (h: P2, k: P2): TP[] => [[h[0], h[1], 58], [(h[0] + k[0]) / 2, (h[1] + k[1]) / 2, 55], [k[0], k[1], 46]];
@@ -555,10 +557,11 @@ export const SeatedPerson: React.FC<{
       {/* contact shadow on the floor */}
       <ellipse cx={0} cy={6} rx={230} ry={34} fill="#120c10" opacity={0.42} />
       <ellipse cx={-light[0] * 60} cy={10} rx={300} ry={46} fill="#120c10" opacity={0.16} />
-      <g transform={`translate(${p.headAt[0]},${p.headAt[1]}) rotate(${p.headTilt}) scale(0.9)`}>
+      <g transform={`translate(${p.headAt[0]},${p.headAt[1]}) rotate(${p.headTilt}) scale(${HK})`}>
         <Head7 id={id} L={L} expr={expr} look={look} lit={lit} flip={headFlip} layer="back" noNeck />
       </g>
-      <NeckV9 id={id} L={L} headAt={p.headAt} tilt={p.headTilt} flip={headFlip} cx={cxT} topY={topY} shadeX={light[0] < 0 ? 1 : -1} />
+      <HoodBackV11 O={O} cx={cxT} topY={topY} />
+      <NeckV9 id={id} L={L} headAt={p.headAt} tilt={p.headTilt} flip={headFlip} cx={cxT} topY={topY} shadeX={light[0] < 0 ? 1 : -1} k={HK} />
       {/* upper arms first: the torso's shoulder line overlaps their root */}
       <Tube pts={[[p.shL[0] + 10, p.shL[1] + 26, 38], [(p.shL[0] + p.elL[0]) / 2, (p.shL[1] + p.elL[1]) / 2 + 12, 35], [p.elL[0], p.elL[1], 30]]} fill={O.top} shade={O.topShade} light={O.topLight} L={light} sw={sw} />
       {p.armRBehind ? null : <Tube pts={[[p.shR[0] - 10, p.shR[1] + 26, 38], [(p.shR[0] + p.elR[0]) / 2, (p.shR[1] + p.elR[1]) / 2 + 12, 35], [p.elR[0], p.elR[1], 30]]} fill={O.top} shade={O.topShade} light={O.topLight} L={light} sw={sw} />}
@@ -590,7 +593,7 @@ export const SeatedPerson: React.FC<{
       <HoodV11 O={O} cx={cxT} topY={topY} />
       {afterTorso}
       {/* face + front hair over the neckline */}
-      <g transform={`translate(${p.headAt[0]},${p.headAt[1]}) rotate(${p.headTilt}) scale(0.9)`}>
+      <g transform={`translate(${p.headAt[0]},${p.headAt[1]}) rotate(${p.headTilt}) scale(${HK})`}>
         <Head7 id={id} L={L} expr={expr} look={look} lit={lit} flip={headFlip} layer="front" blink={blink} talk={talk} wet={wet} noNeck />
       </g>
       {/* thighs then shins (shins are nearest to camera) */}
@@ -619,16 +622,16 @@ export const SeatedPerson: React.FC<{
 
 // ================================================================== V9 anatomy: torso-anchored neck + collar, organic hands
 /** Head-local point → body space for a head drawn with translate(headAt) rotate(tilt) scale(0.9) + Head7's own flip/scale. */
-export const headToBody = (headAt: P2, tilt: number, flip: boolean | undefined, x: number, y: number): P2 => {
-  const hx = (flip ? -1 : 1) * 1.03 * x * 0.9, hy = 0.97 * y * 0.9, a = (tilt * Math.PI) / 180;
+export const headToBody = (headAt: P2, tilt: number, flip: boolean | undefined, x: number, y: number, k = 0.9): P2 => {
+  const hx = (flip ? -1 : 1) * 1.03 * x * k, hy = 0.97 * y * k, a = (tilt * Math.PI) / 180;
   return [headAt[0] + Math.cos(a) * hx - Math.sin(a) * hy, headAt[1] + Math.sin(a) * hx + Math.cos(a) * hy];
 };
 /** Neck anchored to the collar (never rotates out of the shirt): top follows the jaw, base sits inside the neckline.
  *  Includes side shade (away from the light) and a soft shadow under the jaw. Draw BEFORE the torso. */
-export const NeckV9: React.FC<{ id: string; L: Look7; headAt: P2; tilt: number; flip?: boolean; cx: number; topY: number; shadeX: number }> = ({ id, L, headAt, tilt, flip, cx, topY, shadeX }) => {
-  let a = headToBody(headAt, tilt, flip, -54, 128), b = headToBody(headAt, tilt, flip, 86, 120);
+export const NeckV9: React.FC<{ id: string; L: Look7; headAt: P2; tilt: number; flip?: boolean; cx: number; topY: number; shadeX: number; k?: number }> = ({ id, L, headAt, tilt, flip, cx, topY, shadeX, k = 0.9 }) => {
+  let a = headToBody(headAt, tilt, flip, -54, 128, k), b = headToBody(headAt, tilt, flip, 86, 120, k);
   if (a[0] > b[0]) [a, b] = [b, a];
-  const chin = headToBody(headAt, tilt, flip, 14, 150), top = headToBody(headAt, tilt, flip, 14, 60);
+  const chin = headToBody(headAt, tilt, flip, 14, 150, k), top = headToBody(headAt, tilt, flip, 14, 60, k);
   const my = (Math.min(a[1], b[1]) + topY) / 2;
   const d = `M${a[0]},${a[1]} C${a[0] - 2},${my} ${cx - 58},${topY - 46} ${cx - 70},${topY - 4} L${cx + 70},${topY - 4} C${cx + 58},${topY - 46} ${b[0] + 2},${my} ${b[0]},${b[1]} Q${top[0]},${top[1]} ${a[0]},${a[1]} Z`;
   const mx = (a[0] + b[0]) / 2;
@@ -646,11 +649,18 @@ export const NeckV9: React.FC<{ id: string; L: Look7; headAt: P2; tilt: number; 
   );
 };
 /** Shirt collar band hugging the neck base (draw AFTER the torso): rib band + contact shadow on the neck. */
+/** Hood lying BEHIND the neck (draw before NeckV9): the neck emerges from the hood opening, so the head never floats. */
+export const HoodBackV11: React.FC<{ O: Outfit7; cx: number; topY: number }> = ({ O, cx, topY }) => O.hood ? (
+  <g>
+    <path d={`M${cx - 112},${topY + 10} C${cx - 122},${topY - 92} ${cx - 66},${topY - 128} ${cx},${topY - 128} C${cx + 66},${topY - 128} ${cx + 122},${topY - 92} ${cx + 112},${topY + 10} Z`} fill={O.hood} stroke={INK7} strokeWidth={5} strokeLinejoin="round" />
+    <path d={`M${cx - 80},${topY} C${cx - 84},${topY - 70} ${cx - 44},${topY - 104} ${cx},${topY - 104} C${cx + 44},${topY - 104} ${cx + 84},${topY - 70} ${cx + 80},${topY} Z`} fill="#000" opacity={0.32} />
+  </g>
+) : null;
+/** Hood front details (draw after the collar): drawstrings and the folded hood edges resting on the shoulders. */
 export const HoodV11: React.FC<{ O: Outfit7; cx: number; topY: number }> = ({ O, cx, topY }) => O.hood ? (
   <g>
-    {/* smooth hood arch lying behind/around the neck (no scallops), soft inner shadow, two drawstrings */}
-    <path d={`M${cx - 106},${topY - 22} C${cx - 112},${topY - 96} ${cx - 62},${topY - 124} ${cx},${topY - 124} C${cx + 62},${topY - 124} ${cx + 112},${topY - 96} ${cx + 106},${topY - 22} L${cx + 70},${topY - 34} C${cx + 64},${topY - 82} ${cx + 34},${topY - 96} ${cx},${topY - 96} C${cx - 34},${topY - 96} ${cx - 64},${topY - 82} ${cx - 70},${topY - 34} Z`} fill={O.hood} stroke={INK7} strokeWidth={5} strokeLinejoin="round" />
-    <path d={`M${cx - 70},${topY - 36} C${cx - 64},${topY - 82} ${cx - 34},${topY - 94} ${cx},${topY - 94}`} fill="none" stroke="#000" strokeOpacity={0.22} strokeWidth={7} />
+    {[-1, 1].map((sd) => <path key={sd} d={`M${cx + sd * 66},${topY - 56} C${cx + sd * 96},${topY - 60} ${cx + sd * 112},${topY - 34} ${cx + sd * 110},${topY - 6}`} fill="none" stroke={O.hood} strokeWidth={16} strokeLinecap="round" />)}
+    {[-1, 1].map((sd) => <path key={`o${sd}`} d={`M${cx + sd * 66},${topY - 64} C${cx + sd * 100},${topY - 68} ${cx + sd * 120},${topY - 38} ${cx + sd * 118},${topY - 4}`} fill="none" stroke={INK7} strokeWidth={4} strokeLinecap="round" />)}
     {[-22, 22].map((dx, i) => <g key={i}><path d={`M${cx + dx},${topY - 26} C${cx + dx * 1.15},${topY + 40} ${cx + dx * 0.9},${topY + 100} ${cx + dx * 1.05},${topY + 140}`} fill="none" stroke="#e8e4da" strokeWidth={5} strokeLinecap="round" /><rect x={cx + dx * 1.05 - 4} y={topY + 136} width={8} height={16} rx={3} fill="#c8c0b0" stroke={INK7} strokeWidth={2} /></g>)}
   </g>
 ) : null;
