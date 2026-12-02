@@ -1,5 +1,12 @@
 # HANDOFF — SHADO CLIPS
 
+## Ep12 · ¿Por qué cada vez tienes menos ganas de salir de casa? (V12, PSICOLOGÍA EMOCIONAL) — 4 FRAMES ENTREGADOS · ESPERANDO APROBACIÓN
+- Audio `public/audio/ep12_casa.wav` (137,23 s → 4117 fr). Whisper: `work/ep12/ep12_words.json` (292 palabras).
+- AVISO: el TTS leyó cuatro grupos de etiquetas: «Íntimo, vulnerable» (54,5 s), «Serio, explicativo» (74,7 s), «Gentil, incurador» (88,9 s), «Cálido. Reasegurante» (107,2 s). Propuesta silenciada en su sitio: `public/audio/ep12_casa_clean.wav` (= `work/ep12/ep12_casa_clean_PROPUESTA.wav`). Original intacto.
+- Subtítulos: `tools/make_ep12_subs.py` → `src/videos/ep12_casa/words.ts` (54 bloques, 281/284; «rumiación» y «Sal a caminar» corregidos: la voz dice «rumeación» y «Sale»).
+- V12 habitación-personaje: `src/v12/RoomV12.tsx` (ROOM12 horneado + capas vivas `Daylight` (cielo por hora, haz de sol, cortinas), `DayGrade`, `RoomClock`, `Lamps`, `Mess`, `DoorOpen`, `RGlow`), `src/v12/BedV12.tsx` (`LyingPerson`, `Blanket`, `PhoneHand`).
+- Validación: `Ep12Val` (`src/videos/ep12_casa/ValidationEp12.tsx`) → `out/Ep12_validacion_4frames.jpg`.
+
 ## ✅ Ep11 · Cuando tu infancia te enseñó a vivir en alerta (V12, PSICOLOGÍA EMOCIONAL) — FINAL ENTREGADO (out/Ep11Alerta.mp4: 1080×1920, 30 fps, 2921 fr, 97,37 s, H.264 + AAC 48 kHz, -14,8 LUFS, 0 errores, 0 negros, 0 silencios; render ≈ 12 min, 3 segmentos)
 - Composición `Ep11Alerta` (29 planos, 2921 fr, 97,34 s): `src/videos/ep11_alerta/Ep11Alerta.tsx` (tabla `EP11_SHOTS`, QA `Ep11QA`), escenas `Scenes11A.tsx` (C01–C16: gancho, infancia, pasos) y `Scenes11B.tsx` (C17–C29: vida adulta, giro, cierre), kit `Kit11.tsx` (Armchair, KidQuilt, LightStripe, Ripple, Wash, Phone11, Laptop, Notebook, Plate, MARCO, INES).
 - Audio: `public/audio/ep11_alerta_clean.wav` (tres etiquetas TTS silenciadas en su sitio: 50,76–51,95 / 65,44–66,40 / 77,80–79,20 s; original intacto en `ep11_alerta.wav`) → `python3 -I tools/mix_ep11_audio.py` → `public/audio/ep11_alerta_mix.mp3`.
