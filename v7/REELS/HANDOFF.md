@@ -1,5 +1,12 @@
 # HANDOFF — SHADO CLIPS
 
+## ✅ Ep14 · Yamaguchi, el hombre que sobrevivió a Hiroshima y Nagasaki (histórico, producción rápida) — out/Ep14Yamaguchi.mp4
+- Composición `Ep14Yamaguchi` (19 planos, 2302 fr, 76,73 s): `src/videos/ep14_yamaguchi/Ep14Yamaguchi.tsx` (todo en un archivo; QA `Ep14QA`).
+- Audio `public/audio/ep14_yamaguchi.wav`: limpio (sin etiquetas TTS; transcripción idéntica al texto). Subtítulos `tools/make_ep14_subs.py` (196/196). Mezcla `python3 -I tools/mix_ep14_audio.py` → `ep14_yamaguchi_mix.mp3`.
+- Datos verificados (Wikipedia, NPR, Hiroshima Peace Media): reconocido doble hibakusha en marzo de 2009; murió el 4-1-2010 a los 93 años; esposa e hijo sobrevivieron a Nagasaki.
+- Sets V14 (`src/v14/SetsV14.tsx`): calle de Hiroshima (intacta/arrasada), oficina Mitsubishi Nagasaki, bahía de Nagasaki, campo con tren, Cúpula de la Bomba (atardecer/noche) + `MushroomCloud` (silueta lejana), `Train`, `Lantern`; reparto 1945/2009. Sin violencia gráfica (destello blanco, nube lejana, polvo, vendas).
+- Render: `bash tools/render_segments.sh Ep14Yamaguchi 2302 public/audio/ep14_yamaguchi_mix.mp3 1200 4`.
+
 ## ✅ Ep13 · ¿Por qué te alejas de las personas que más quieres? (V13, guion original, actuación a dos) — FINAL ENTREGADO (out/Ep13Apego.mp4: 1080×1920, 30 fps, 3006 fr exactos, 100,2 s, H.264 + AAC 48 kHz, -14,8 LUFS, 0 errores, 0 negros, 0 silencios; render ≈ 13 min, 3 segmentos)
 - Composición `Ep13Apego` (26 planos, 3006 fr, 100,18 s): `src/videos/ep13_apego/Ep13Apego.tsx` (tabla `EP13_SHOTS`, QA `Ep13QA`), escenas `Scenes13A.tsx` (E01–E14: el mensaje borrado, la azotea, apego evitativo, el niño a un brazo de distancia, la madre ocupada, las lágrimas que se seca solo, las cajas, el café, la despedida en la puerta) y `Scenes13B.tsx` (E15–E26: la noche, la capucha, el amanecer, el mensaje enviado, la ayuda aceptada, la foto, la calle, la última tarde), kit `Kit13.tsx` (EL_HOOD, ChatHistory, ChatSend, Boxes, PastGrade, DawnWindow).
 - Audio: `public/audio/ep13_apego_fix.wav` («soledad» injertado en 71,5 s) → `python3 -I tools/mix_ep13_audio.py` → `public/audio/ep13_apego_mix.mp3`.
