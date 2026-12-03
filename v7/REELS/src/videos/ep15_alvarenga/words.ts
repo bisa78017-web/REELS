@@ -1,0 +1,43 @@
+import { SubChunk } from '../../components/Subtitles';
+
+export const EP15_FPS = 30;
+export const EP15_TOTAL_FRAMES = 2576; // 85.86 s
+
+export const EP15_SUBTITLES: SubChunk[] = [
+  { startFrame: 0, endFrame: 89, text: "Este hombre salió a pescar durante un día,", highlight: "un día" },
+  { startFrame: 90, endFrame: 159, text: "pero tardó 438 días", highlight: "438 días" },
+  { startFrame: 160, endFrame: 215, text: "en regresar a tierra firme.", highlight: "tierra firme" },
+  { startFrame: 247, endFrame: 302, text: "En noviembre de 2012,", highlight: "noviembre de 2012" },
+  { startFrame: 305, endFrame: 366, text: "José Salvador Alvarenga salió de la costa", highlight: "José Salvador Alvarenga" },
+  { startFrame: 367, endFrame: 447, text: "de México acompañado de otro pescador.", highlight: "otro pescador" },
+  { startFrame: 462, endFrame: 507, text: "Lo que parecía una jornada normal" },
+  { startFrame: 508, endFrame: 572, text: "se convirtió en una pesadilla.", highlight: "pesadilla" },
+  { startFrame: 590, endFrame: 663, text: "Una tormenta los arrastró mar adentro.", highlight: "tormenta" },
+  { startFrame: 664, endFrame: 705, text: "El motor dejó de funcionar", highlight: "motor" },
+  { startFrame: 706, endFrame: 776, text: "y perdieron la comunicación con tierra.", highlight: "comunicación" },
+  { startFrame: 788, endFrame: 920, text: "Estaban completamente solos en medio del océano Pacífico.", highlight: "completamente solos" },
+  { startFrame: 921, endFrame: 957, text: "Para sobrevivir," },
+  { startFrame: 958, endFrame: 1012, text: "capturaban peces y aves con sus propias" },
+  { startFrame: 1013, endFrame: 1094, text: "manos y recogían agua de lluvia.", highlight: "agua de lluvia" },
+  { startFrame: 1102, endFrame: 1146, text: "Pero después de varios meses," },
+  { startFrame: 1147, endFrame: 1202, text: "su compañero murió.", highlight: "compañero murió" },
+  { startFrame: 1209, endFrame: 1281, text: "Alvarenga quedó completamente solo.", highlight: "completamente solo" },
+  { startFrame: 1295, endFrame: 1340, text: "Sin saber dónde estaba," },
+  { startFrame: 1341, endFrame: 1397, text: "comenzó a imaginar conversaciones con otras", highlight: "imaginar conversaciones" },
+  { startFrame: 1398, endFrame: 1467, text: "personas para soportar la soledad.", highlight: "soledad" },
+  { startFrame: 1468, endFrame: 1524, text: "Pasaron los días," },
+  { startFrame: 1525, endFrame: 1588, text: "las semanas y los meses.", highlight: "los meses" },
+  { startFrame: 1598, endFrame: 1620, text: "Hasta que en enero" },
+  { startFrame: 1621, endFrame: 1731, text: "de 2014 divisó una pequeña isla.", highlight: "pequeña isla" },
+  { startFrame: 1732, endFrame: 1815, text: "Abandonó su embarcación y consiguió llegar a tierra," },
+  { startFrame: 1816, endFrame: 1888, text: "donde fue encontrado por una pareja.", highlight: "una pareja" },
+  { startFrame: 1894, endFrame: 1954, text: "Había llegado a las Islas Marshall,", highlight: "Islas Marshall" },
+  { startFrame: 1959, endFrame: 1986, text: "a miles de kilómetros", highlight: "miles de kilómetros" },
+  { startFrame: 1987, endFrame: 2046, text: "del lugar donde comenzó su viaje." },
+  { startFrame: 2068, endFrame: 2124, text: "Su historia parecía tan increíble" },
+  { startFrame: 2125, endFrame: 2190, text: "que muchas personas dudaron de ella.", highlight: "dudaron" },
+  { startFrame: 2207, endFrame: 2308, text: "Pero las investigaciones posteriores respaldaron su relato.", highlight: "respaldaron" },
+  { startFrame: 2313, endFrame: 2463, text: "Había sobrevivido 438 días en una pequeña embarcación,", highlight: "438 días" },
+  { startFrame: 2464, endFrame: 2520, text: "rodeado de agua y sin saber" },
+  { startFrame: 2521, endFrame: 2575, text: "si volvería a ver tierra firme.", highlight: "tierra firme" },
+];

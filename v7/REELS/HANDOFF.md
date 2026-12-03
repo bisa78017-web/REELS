@@ -1,5 +1,12 @@
 # HANDOFF — SHADO CLIPS
 
+## ✅ Ep15 · Alvarenga, 438 días a la deriva en el Pacífico (histórico, producción rápida) — out/Ep15Alvarenga.mp4
+- Composición `Ep15Alvarenga` (17 planos, 2576 fr, 85,86 s): `src/videos/ep15_alvarenga/Ep15Alvarenga.tsx` (todo en un archivo; QA `Ep15QA`).
+- Audio `public/audio/ep15_alvarenga.wav`: limpio (sin etiquetas TTS). Subtítulos `tools/make_ep15_subs.py` (198/198). Mezcla `python3 -I tools/mix_ep15_audio.py` → `ep15_alvarenga_mix.mp3`.
+- Datos verificados (Wikipedia; J. Franklin, «438 Days», 2015): salida de Costa Azul (Chiapas) el 17-11-2012 con Ezequiel Córdoba; llegada al islote Tile del atolón de Ebon (Islas Marshall) el 30-1-2014; lo encontró una pareja local; la distancia varía según la fuente (> 10.000 km).
+- Reutilizable: océano EN VIVO (`Ocean` con 6 estados de cielo + filas de olas animadas, `Rain`, `Lightning`), `Panga` (los personajes van DENTRO: pies a y=+40 bajo la borda), `Tally`, dos playas horneadas (Chiapas, Ebon).
+- Render: `bash tools/render_segments.sh Ep15Alvarenga 2576 public/audio/ep15_alvarenga_mix.mp3 1200 4`.
+
 ## ✅ Ep14 · Yamaguchi, el hombre que sobrevivió a Hiroshima y Nagasaki (histórico, producción rápida) — FINAL (out/Ep14Yamaguchi.mp4: 1080×1920, 30 fps, 2302 fr, 76,7 s, H.264 + AAC, verificado)
 - Composición `Ep14Yamaguchi` (19 planos, 2302 fr, 76,73 s): `src/videos/ep14_yamaguchi/Ep14Yamaguchi.tsx` (todo en un archivo; QA `Ep14QA`).
 - Audio `public/audio/ep14_yamaguchi.wav`: limpio (sin etiquetas TTS; transcripción idéntica al texto). Subtítulos `tools/make_ep14_subs.py` (196/196). Mezcla `python3 -I tools/mix_ep14_audio.py` → `ep14_yamaguchi_mix.mp3`.
