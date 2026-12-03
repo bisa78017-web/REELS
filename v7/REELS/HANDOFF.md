@@ -1,5 +1,12 @@
 # HANDOFF — SHADO CLIPS
 
+## ✅ Ep16 · Nasseri, 18 años viviendo en el aeropuerto de París (histórico, producción rápida) — out/Ep16Nasseri.mp4
+- Composición `Ep16Nasseri` (17 planos, 2629 fr, 87,63 s): `src/videos/ep16_nasseri/Ep16Nasseri.tsx` (todo en un archivo; QA `Ep16QA`).
+- Audio `public/audio/ep16_nasseri.wav`: limpio (sin etiquetas TTS; Whisper escribe «Naseri», subtítulos «Nasseri»). Subtítulos `tools/make_ep16_subs.py` (222/222). Mezcla `python3 -I tools/mix_ep16_audio.py` → `ep16_nasseri_mix.mp3`.
+- Datos verificados (Al Jazeera, NBC, VOA, Wikipedia): Terminal 1 de CDG 1988–2006; papeles ofrecidos en 1999 y rechazados; hospitalizado en 2006; «La terminal» (2004, Spielberg); volvió en sept. 2022 y murió en el aeropuerto el 12-11-2022.
+- Reutilizable: set horneado CDG T1 (atrio circular + tubos de escaleras), `Corner` (banco rojo, carrito, cajas que crecen con los años), `Board` (panel de salidas vivo), `Travellers` (flujo de viajeros con maleta, con estela de time-lapse; detrás del protagonista para no taparlo), 4 edades del protagonista (`AGE`). Reutiliza AIRPORT (EP08) para 2022 y BATH12 (EP12).
+- Render: `bash tools/render_segments.sh Ep16Nasseri 2629 public/audio/ep16_nasseri_mix.mp3 1200 4`.
+
 ## ✅ Ep15 · Alvarenga, 438 días a la deriva en el Pacífico (histórico, producción rápida) — FINAL (out/Ep15Alvarenga.mp4: 1080×1920, 30 fps, 2576 fr, 85,9 s, H.264 + AAC, verificado)
 - Composición `Ep15Alvarenga` (17 planos, 2576 fr, 85,86 s): `src/videos/ep15_alvarenga/Ep15Alvarenga.tsx` (todo en un archivo; QA `Ep15QA`).
 - Audio `public/audio/ep15_alvarenga.wav`: limpio (sin etiquetas TTS). Subtítulos `tools/make_ep15_subs.py` (198/198). Mezcla `python3 -I tools/mix_ep15_audio.py` → `ep15_alvarenga_mix.mp3`.

@@ -23,6 +23,8 @@ import './v12/RoomV12';
 import './v13/SetsV13';
 import { Ep13Val } from './videos/ep13_apego/ValidationEp13';
 import './v14/SetsV14';
+import { Ep16Nasseri, Ep16QA, EP16_N } from './videos/ep16_nasseri/Ep16Nasseri';
+import { EP16_TOTAL_FRAMES } from './videos/ep16_nasseri/words';
 import { Ep15Alvarenga, Ep15QA, EP15_N } from './videos/ep15_alvarenga/Ep15Alvarenga';
 import { EP15_TOTAL_FRAMES } from './videos/ep15_alvarenga/words';
 import { Ep14Yamaguchi, Ep14QA, EP14_SHOTS } from './videos/ep14_yamaguchi/Ep14Yamaguchi';
@@ -87,6 +89,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Ep10Psico" component={Ep10Psico} durationInFrames={EP10_TOTAL_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Ep10QA" component={Ep10QA} durationInFrames={EP10_SHOTS.length} fps={30} width={1080} height={1920} />
       <Composition id="Ep10Preview15" component={Ep10Preview15} durationInFrames={PREVIEW10_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="Ep16Nasseri" component={Ep16Nasseri} durationInFrames={EP16_TOTAL_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="Ep16QA" component={Ep16QA} durationInFrames={EP16_N} fps={30} width={1080} height={1920} />
       <Composition id="Ep15Alvarenga" component={Ep15Alvarenga} durationInFrames={EP15_TOTAL_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Ep15QA" component={Ep15QA} durationInFrames={EP15_N} fps={30} width={1080} height={1920} />
       <Composition id="Ep14Yamaguchi" component={Ep14Yamaguchi} durationInFrames={EP14_TOTAL_FRAMES} fps={30} width={1080} height={1920} />
