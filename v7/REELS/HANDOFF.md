@@ -1,6 +1,6 @@
 # HANDOFF — SHADO CLIPS
 
-## ✅ Ep16 · Nasseri, 18 años viviendo en el aeropuerto de París (histórico, producción rápida) — out/Ep16Nasseri.mp4
+## ✅ Ep16 · Nasseri, 18 años viviendo en el aeropuerto de París (histórico, producción rápida) — FINAL (out/Ep16Nasseri.mp4: 1080×1920, 30 fps, 2629 fr, 87,6 s, H.264 + AAC, -14,8 LUFS, 0 errores; único negro = fundido intencionado a «2022»)
 - Composición `Ep16Nasseri` (17 planos, 2629 fr, 87,63 s): `src/videos/ep16_nasseri/Ep16Nasseri.tsx` (todo en un archivo; QA `Ep16QA`).
 - Audio `public/audio/ep16_nasseri.wav`: limpio (sin etiquetas TTS; Whisper escribe «Naseri», subtítulos «Nasseri»). Subtítulos `tools/make_ep16_subs.py` (222/222). Mezcla `python3 -I tools/mix_ep16_audio.py` → `ep16_nasseri_mix.mp3`.
 - Datos verificados (Al Jazeera, NBC, VOA, Wikipedia): Terminal 1 de CDG 1988–2006; papeles ofrecidos en 1999 y rechazados; hospitalizado en 2006; «La terminal» (2004, Spielberg); volvió en sept. 2022 y murió en el aeropuerto el 12-11-2022.
