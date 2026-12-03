@@ -1,6 +1,6 @@
 # HANDOFF — SHADO CLIPS
 
-## ✅ Ep15 · Alvarenga, 438 días a la deriva en el Pacífico (histórico, producción rápida) — out/Ep15Alvarenga.mp4
+## ✅ Ep15 · Alvarenga, 438 días a la deriva en el Pacífico (histórico, producción rápida) — FINAL (out/Ep15Alvarenga.mp4: 1080×1920, 30 fps, 2576 fr, 85,9 s, H.264 + AAC, verificado)
 - Composición `Ep15Alvarenga` (17 planos, 2576 fr, 85,86 s): `src/videos/ep15_alvarenga/Ep15Alvarenga.tsx` (todo en un archivo; QA `Ep15QA`).
 - Audio `public/audio/ep15_alvarenga.wav`: limpio (sin etiquetas TTS). Subtítulos `tools/make_ep15_subs.py` (198/198). Mezcla `python3 -I tools/mix_ep15_audio.py` → `ep15_alvarenga_mix.mp3`.
 - Datos verificados (Wikipedia; J. Franklin, «438 Days», 2015): salida de Costa Azul (Chiapas) el 17-11-2012 con Ezequiel Córdoba; llegada al islote Tile del atolón de Ebon (Islas Marshall) el 30-1-2014; lo encontró una pareja local; la distancia varía según la fuente (> 10.000 km).
