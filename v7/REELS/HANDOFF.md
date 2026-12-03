@@ -1,6 +1,6 @@
 # HANDOFF — SHADO CLIPS
 
-## ✅ Ep14 · Yamaguchi, el hombre que sobrevivió a Hiroshima y Nagasaki (histórico, producción rápida) — out/Ep14Yamaguchi.mp4
+## ✅ Ep14 · Yamaguchi, el hombre que sobrevivió a Hiroshima y Nagasaki (histórico, producción rápida) — FINAL (out/Ep14Yamaguchi.mp4: 1080×1920, 30 fps, 2302 fr, 76,7 s, H.264 + AAC, verificado)
 - Composición `Ep14Yamaguchi` (19 planos, 2302 fr, 76,73 s): `src/videos/ep14_yamaguchi/Ep14Yamaguchi.tsx` (todo en un archivo; QA `Ep14QA`).
 - Audio `public/audio/ep14_yamaguchi.wav`: limpio (sin etiquetas TTS; transcripción idéntica al texto). Subtítulos `tools/make_ep14_subs.py` (196/196). Mezcla `python3 -I tools/mix_ep14_audio.py` → `ep14_yamaguchi_mix.mp3`.
 - Datos verificados (Wikipedia, NPR, Hiroshima Peace Media): reconocido doble hibakusha en marzo de 2009; murió el 4-1-2010 a los 93 años; esposa e hijo sobrevivieron a Nagasaki.
