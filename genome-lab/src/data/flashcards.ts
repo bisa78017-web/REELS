@@ -1,0 +1,50 @@
+export interface Flashcard {
+  id: string;
+  front: string;
+  back: string;
+  topic: string;
+}
+
+export const FLASHCARDS: Flashcard[] = [
+  { id: 'fc-chargaff', topic: 'ADN', front: '¿Qué establecen las reglas de Chargaff en el ADN bicatenario?', back: 'A = T y G = C, por lo que purinas = pirimidinas (A+G = T+C). Son consecuencia del emparejamiento de bases.' },
+  { id: 'fc-antiparalelo', topic: 'ADN', front: '¿Qué significa que las hebras del ADN son antiparalelas?', back: 'Una va 5′→3′ y la complementaria 3′→5′. Los extremos 5′-fosfato de una se alinean con los 3′-OH de la otra.' },
+  { id: 'fc-hbonds', topic: 'ADN', front: '¿Cuántos puentes de hidrógeno forman A·T y G·C?', back: 'A·T forma 2 y G·C forma 3. Por eso el ADN rico en GC tiende a ser más estable.' },
+  { id: 'fc-formaB', topic: 'ADN', front: 'Parámetros de la doble hélice en forma B', back: 'Dextrógira, ≈10,5 pb/vuelta, 0,34 nm por par, ≈2 nm de diámetro, con surco mayor y menor.' },
+  { id: 'fc-dnarna', topic: 'ARN', front: 'Tres diferencias químicas entre ADN y ARN', back: 'ARN: ribosa (2′-OH) en vez de desoxirribosa; uracilo en vez de timina; habitualmente monocatenario.' },
+  { id: 'fc-semiconservativa', topic: 'Replicación', front: '¿Qué demostró el experimento de Meselson-Stahl?', back: 'Que la replicación del ADN es semiconservativa: cada molécula hija conserva una hebra parental.' },
+  { id: 'fc-okazaki', topic: 'Replicación', front: '¿Por qué la hebra retrasada se sintetiza en fragmentos de Okazaki?', back: 'Porque la ADN polimerasa solo sintetiza 5′→3′; en la hebra cuyo molde se expone 5′→3′ debe sintetizar en tramos cortos en dirección opuesta al avance de la horquilla.' },
+  { id: 'fc-helicasa', topic: 'Replicación', front: 'Función de la helicasa y de la topoisomerasa', back: 'La helicasa abre la doble hélice rompiendo los puentes de hidrógeno; la topoisomerasa alivia el superenrollamiento que se acumula por delante de la horquilla.' },
+  { id: 'fc-primer', topic: 'Replicación', front: '¿Por qué se necesita la primasa?', back: 'Las ADN polimerasas no inician cadenas de novo: necesitan un extremo 3′-OH. La primasa sintetiza un cebador de ARN que lo aporta.' },
+  { id: 'fc-ligasa', topic: 'Replicación', front: 'Función de la ADN ligasa', back: 'Sella las mellas formando el enlace fosfodiéster entre fragmentos de Okazaki contiguos tras sustituir los cebadores de ARN por ADN.' },
+  { id: 'fc-codon', topic: 'Expresión', front: '¿Qué es un codón y cuántos existen?', back: 'Un triplete de nucleótidos del ARNm que codifica un aminoácido. Hay 64 codones: 61 con sentido y 3 de terminación.' },
+  { id: 'fc-degenerado', topic: 'Expresión', front: '¿Qué significa que el código genético es degenerado?', back: 'Que la mayoría de aminoácidos están codificados por varios codones sinónimos (pero cada codón codifica un solo aminoácido: no es ambiguo).' },
+  { id: 'fc-start', topic: 'Expresión', front: 'Codón de inicio y codones de terminación', back: 'Inicio: AUG (metionina). Terminación: UAA, UAG, UGA.' },
+  { id: 'fc-splicing', topic: 'Expresión', front: 'Regla GU-AG del empalme', back: 'La mayoría de los intrones empiezan por GU (GT en el ADN) en el extremo 5′ (donante) y terminan en AG en el 3′ (aceptor).' },
+  { id: 'fc-transcripcion', topic: 'Expresión', front: '¿Qué hebra copia la ARN polimerasa y en qué sentido?', back: 'Lee la hebra molde en sentido 3′→5′ y sintetiza ARN 5′→3′. El transcrito es idéntico a la hebra codificante con U en lugar de T.' },
+  { id: 'fc-capcola', topic: 'Expresión', front: 'Modificaciones del pre-ARNm eucariota', back: 'Caperuza de 7-metilguanosina en 5′, empalme (eliminación de intrones) y cola de poli(A) en 3′ tras la señal AAUAAA.' },
+  { id: 'fc-mendel1', topic: 'Herencia', front: '1.ª ley de Mendel (uniformidad)', back: 'El cruce de dos líneas puras que difieren en un carácter produce una F1 uniforme que muestra el fenotipo dominante.' },
+  { id: 'fc-mendel2', topic: 'Herencia', front: '2.ª ley de Mendel (segregación)', back: 'Los dos alelos de un gen se separan durante la formación de los gametos, de modo que cada gameto recibe uno solo.' },
+  { id: 'fc-mendel3', topic: 'Herencia', front: '3.ª ley de Mendel (distribución independiente)', back: 'Los alelos de genes distintos se reparten de forma independiente en los gametos (si están en cromosomas diferentes o muy alejados).' },
+  { id: 'fc-abo', topic: 'Herencia', front: 'Genética del sistema ABO', back: 'Alelos IA e IB codominantes entre sí y dominantes sobre i (recesivo). Genotipos: A (IAIA, IAi), B (IBIB, IBi), AB (IAIB), O (ii).' },
+  { id: 'fc-rh', topic: 'Herencia', front: '¿Cuándo hay riesgo de enfermedad hemolítica del recién nacido por Rh?', back: 'Madre Rh− (dd) con feto Rh+. El contacto con sangre fetal la sensibiliza; en embarazos posteriores los anticuerpos anti-D cruzan la placenta. Se previene con inmunoglobulina anti-D.' },
+  { id: 'fc-xlink', topic: 'Herencia', front: 'Rasgos de la herencia recesiva ligada al X', back: 'Afecta más a varones; no hay transmisión varón-varón; un varón afectado transmite el alelo a todas sus hijas (portadoras); las portadoras transmiten a la mitad de su descendencia.' },
+  { id: 'fc-hw', topic: 'Herencia', front: 'Ecuaciones de Hardy-Weinberg', back: 'p + q = 1 y p² + 2pq + q² = 1. p² = homocigotos dominantes, 2pq = heterocigotos, q² = homocigotos recesivos (afectados en enfermedad recesiva).' },
+  { id: 'fc-codominancia', topic: 'Herencia', front: 'Diferencia entre dominancia incompleta y codominancia', back: 'Incompleta: el heterocigoto muestra un fenotipo intermedio (rojo × blanco → rosa). Codominancia: se expresan ambos alelos a la vez (AB, MN).' },
+  { id: 'fc-nodisyuncion', topic: 'Clínica', front: '¿Qué es la no disyunción y qué produce?', back: 'El fallo en la separación de homólogos (meiosis I) o de cromátidas hermanas (meiosis II). Produce gametos con un cromosoma de más o de menos → aneuploidías (trisomías, monosomías).' },
+  { id: 'fc-down', topic: 'Clínica', front: 'Cariotipo y mecanismo más frecuente del síndrome de Down', back: '47,XX,+21 o 47,XY,+21. ≈95 % por trisomía libre (no disyunción, sobre todo materna en meiosis I); el riesgo aumenta con la edad materna.' },
+  { id: 'fc-turner', topic: 'Clínica', front: 'Cariotipo y rasgos del síndrome de Turner', back: '45,X. Talla baja, disgenesia gonadal, cuello alado, coartación aórtica. Es la única monosomía completa viable.' },
+  { id: 'fc-klinefelter', topic: 'Clínica', front: 'Cariotipo y rasgos del síndrome de Klinefelter', back: '47,XXY. Hipogonadismo, testículos pequeños, infertilidad, talla alta, a veces ginecomastia.' },
+  { id: 'fc-missense', topic: 'Clínica', front: 'Tipos de mutación puntual por su efecto', back: 'Silenciosa (sinónima, no cambia el aminoácido), de sentido erróneo (missense, cambia el aminoácido), sin sentido (nonsense, crea un stop prematuro).' },
+  { id: 'fc-frameshift', topic: 'Clínica', front: '¿Qué es una mutación de desplazamiento del marco (frameshift)?', back: 'Inserción o deleción de un número de nucleótidos no múltiplo de 3: cambia todos los codones posteriores y suele generar un stop prematuro.' },
+  { id: 'fc-sickle', topic: 'Clínica', front: 'Mutación de la anemia falciforme', back: 'c.20A>T en HBB (GAG→GTG), p.Glu6Val (Glu7Val contando la Met). Es una mutación de sentido erróneo.' },
+  { id: 'fc-f508', topic: 'Clínica', front: 'Mutación más frecuente de la fibrosis quística', back: 'F508del (c.1521_1523delCTT): deleción en marco de 3 nucleótidos que elimina la fenilalanina 508 de la proteína CFTR.' },
+  { id: 'fc-pcr', topic: 'Biotecnología', front: 'Tres etapas de cada ciclo de PCR y sus temperaturas', back: 'Desnaturalización (~95 °C), hibridación de cebadores (~50–65 °C) y extensión (~72 °C, Taq polimerasa).' },
+  { id: 'fc-gel', topic: 'Biotecnología', front: '¿Hacia qué polo migra el ADN en electroforesis y por qué?', back: 'Hacia el ánodo (+): el esqueleto de fosfatos tiene carga negativa. Los fragmentos pequeños migran más rápido.' },
+  { id: 'fc-sanger', topic: 'Biotecnología', front: 'Fundamento de la secuenciación de Sanger', back: 'Terminación de cadena con didesoxinucleótidos (ddNTP) que carecen de 3′-OH. Los fragmentos se separan por tamaño y se lee la secuencia.' },
+  { id: 'fc-crispr', topic: 'Biotecnología', front: 'Componentes del sistema CRISPR-Cas9 y el PAM', back: 'Un ARN guía dirige la nucleasa Cas9 a una secuencia de 20 nt seguida de un PAM (NGG en SpCas9). Cas9 produce un corte romo ~3 nt 5′ del PAM.' },
+  { id: 'fc-nhej', topic: 'Biotecnología', front: 'Diferencia entre reparación por NHEJ y por HDR tras un corte de Cas9', back: 'NHEJ: une los extremos, propensa a indels → inactivación del gen (knockout). HDR: usa una plantilla con brazos de homología para cambios precisos (knock-in), pero es menos eficiente.' },
+  { id: 'fc-nucleosoma', topic: 'Atlas', front: 'Composición de un nucleosoma', back: '≈147 pb de ADN enrollados ≈1,65 vueltas alrededor de un octámero de histonas (2 copias de H2A, H2B, H3 y H4). La H1 se une al ADN espaciador.' },
+  { id: 'fc-telomero', topic: 'Atlas', front: '¿Qué son los telómeros y qué enzima los mantiene?', back: 'Repeticiones TTAGGG en los extremos de los cromosomas que los protegen del acortamiento. La telomerasa los alarga en células germinales y madre.' },
+  { id: 'fc-wobble', topic: 'Expresión', front: '¿Qué es el balanceo (wobble)?', back: 'La flexibilidad en el emparejamiento de la tercera base del codón con la primera del anticodón, que permite a un mismo ARNt reconocer varios codones sinónimos.' },
+  { id: 'fc-anticipacion', topic: 'Clínica', front: '¿Qué es la anticipación genética?', back: 'La aparición más temprana o grave de una enfermedad en generaciones sucesivas, típica de las expansiones de repeticiones (Huntington, X frágil).' },
+];
